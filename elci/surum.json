@@ -1,15 +1,15 @@
 {
-  "android": {
-    "surum": "1.1.0",
-    "kod": 4,
-    "url": "https://muhammedkilinckaya119-design.github.io/elci/indir/Elci.apk",
-    "notlar": "Grup kurma (kuran kişi yönetici olur)\nDosya gönderme (PDF, belge vb., en fazla 5 MB)\nProfil ve grup fotoğrafı\nBildirime basınca doğrudan sohbete girer\nFotoğraflar KaiOS'ta daha hızlı açılır"
-  },
-  "web": {
-    "surum": "1.1.0",
-    "notlar": "Grup, dosya gönderme ve profil fotoğrafı eklendi."
-  },
-  "kaios": {
-    "surum": "2.1.0"
-  }
+ "android": {
+  "surum": "1.1.0",
+  "kod": 4,
+  "url": "https://muhammedkilinckaya119-design.github.io/elci/indir/Elci.apk",
+  "notlar": "Grup kurma (kuran kişi yönetici olur)\nDosya gönderme (PDF, belge vb., en fazla 5 MB)\nProfil ve grup fotoğrafı\nBildirime basınca doğrudan sohbete girer\nFotoğraflar KaiOS'ta daha hızlı açılır"
+ },
+ "web": {
+  "surum": "1.1.0",
+  "notlar": "Grup, dosya gönderme ve profil fotoğrafı eklendi."
+ },
+ "kaios": {
+  "surum": "2.1.1"
+ }
 }

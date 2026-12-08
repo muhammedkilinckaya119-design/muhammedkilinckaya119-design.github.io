@@ -230,7 +230,8 @@ function startHome(){if(H.st)H.st.close();H.first=true;
   for(k in tree)if(tree[k]&&tree[k].o){tree[k].cid=k;arr.push(tree[k])}
   arr.sort(function(a,b){return(b.t||0)-(a.t||0)});H.items=arr;
   var nt=+LS.getItem('nt')||0,mx=nt;
-  for(i=0;i<arr.length;i++){var c=arr[i];if(c.f&&c.f!=S.uid&&c.t>nt){
+  for(i=0;i<arr.length;i++){var c=arr[i];if(c.c>0&&c.i&&c.f!=S.uid&&(LS.getItem('rd_'+c.cid)||'')>=c.i)db('PATCH','uchats/'+S.uid+'/'+c.cid,{c:0}); /* son mesaj zaten okunduysa (sayaç sonradan arttıysa) rozeti sıfırla */
+   if(c.f&&c.f!=S.uid&&c.t>nt){
     if(c.t>mx)mx=c.t;
     if(c.i)db('PATCH','chats/'+c.cid+'/s/'+S.uid,{d:c.i});
     if(!H.first){if(VIS){if(!(CH&&CH.cid==c.cid)){vib(c.k=='x'?200:[200,100,200]);if(scr!='home'&&!wide())toast(c.n+': '+(c.g&&c.sn?c.sn+': ':'')+preview(c),3000)}}else if(WEB)webNotify(c)}}}

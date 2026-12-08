@@ -197,3 +197,6 @@ svg{display:block}
  .fn b{font-size:10px}.fn small{font-size:8px}#ml{max-height:110px}#ml .ck{width:9px;height:9px;margin-right:4px}
 }
 @media (max-width:180px){.abtn{height:20px;line-height:20px;font-size:11px;margin:4px 0 2px}#ask .abtn{margin:0 4px 5px}}
+/* taslak */
+.r2 .dr{font-style:normal;color:#c62828;font-weight:bold}
+.it.on .r2 .dr{color:#ffcdd2}

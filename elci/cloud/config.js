@@ -1,6 +1,6 @@
 // Elçi – Cloud Phone ayarları (KaiOS / Android ile aynı sunucu)
 var CONFIG = {
-  VERSION: "2.1.0-cloud",
+  VERSION: "2.1.1-cloud",
 
   DB_URL: "https://elci-c6abe-default-rtdb.europe-west1.firebasedatabase.app",
   API_KEY: "AIzaSyASEhSv9Aq3VlSH7b2d9vcAjOqDeQn4jvc",
