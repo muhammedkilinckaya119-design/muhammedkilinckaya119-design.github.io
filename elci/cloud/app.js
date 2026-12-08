@@ -147,14 +147,19 @@ function refresh(){if(scr=='home')drawHome();else if(scr=='chat')drawChat();else
 var AU={reg:!LS.getItem('wasUser'),sel:0};
 function authFields(){return AU.reg?['fname','fphone','fpass']:['fphone','fpass']}
 function goAuth(){show('auth');AU.sel=0;drawAuth()}
+/* Cloud Phone: yazı kutusundayken OK telefonun yazı ekranını açar; bu yüzden
+   gönderme işi kutulardan ayrı, seçilebilir bir düğmede (#abtn). */
 function drawAuth(){$('atitle').textContent=AU.reg?'Kayıt ol':'Giriş yap';
  $('lname').className=AU.reg?'':'hide';
- $('adesc').textContent=AU.reg?'Adın ve numaranla kayıt ol; arkadaşların seni bulsun.':'Daha önce kayıt olduğun numara ve şifrenle giriş yap.';
+ $('adesc').textContent=(AU.reg?'Adın ve numaranla kayıt ol.':'Kayıtlı numaran ve şifrenle giriş yap.')+' Kutuya gelip OK ile yaz; bitince aşağı inip düğmeye bas.';
+ $('abtn').textContent=AU.reg?'Kayıt ol':'Giriş yap';
  var f=authFields(),labels=D.querySelectorAll('.form label');
  for(var i=0;i<labels.length;i++)labels[i].className=labels[i].className.replace(/\bon\b/,'').trim();
- if(AU.sel>=f.length)AU.sel=f.length-1;
- var el=$(f[AU.sel]);el.parentNode.className=(el.parentNode.className+' on').trim();if(!ovl)el.focus();
- sk('Seçenekler',AU.reg?'KAYIT OL':'GİRİŞ','Kapat')}
+ if(AU.sel>f.length)AU.sel=f.length;var fm=D.querySelector('#s-auth .form');
+ if(AU.sel==f.length){blurAll();$('abtn').className='abtn on';scrollTo(fm,$('abtn'));return sk('Seçenekler',AU.reg?'KAYIT OL':'GİRİŞ','Kapat')}
+ $('abtn').className='abtn';
+ var el=$(f[AU.sel]);el.parentNode.className=(el.parentNode.className+' on').trim();if(!ovl)el.focus();scrollTo(fm,el.parentNode);
+ sk('Seçenekler','YAZ','Kapat')}
 function authErr(m){m=String(m||'');
  if(m.indexOf('EMAIL_EXISTS')==0)return 'Bu numara zaten kayıtlı. Sol tuş > Giriş yap.';
  if(m.indexOf('INVALID_LOGIN')==0||m.indexOf('INVALID_PASSWORD')==0||m.indexOf('EMAIL_NOT_FOUND')==0)return 'Numara veya şifre hatalı.';
@@ -182,9 +187,9 @@ function saveProfile(name,ph){if(name.length<2){busy(false);return toast('Adın�
  db('PATCH','',o,function(e2){busy(false);if(e2)return toast('Profil kaydedilemedi ('+e2+')');
   AU.needProfile=false;S.name=name;LS.setItem('nm',name);$('fpass').value='';goHome(true)})}
 function authKey(k,e){var f=authFields();
- if(k=='ArrowDown'||k=='ArrowUp'){AU.sel=Math.max(0,Math.min(f.length-1,AU.sel+(k=='ArrowUp'?-1:1)));drawAuth();e.preventDefault()}
- else if(k=='Enter'){e.preventDefault();if(AU.sel<f.length-1){AU.sel++;drawAuth()}else submitAuth()}
- else if(k=='LSK'){e.preventDefault();menu('Seçenekler',[{t:AU.reg?'Hesabım var: Giriş yap':'Yeni hesap: Kayıt ol',f:function(){AU.reg=!AU.reg;AU.needProfile=false;AU.sel=0;drawAuth()}},{t:'Gizlilik',f:privacy},{t:'Hakkında',f:about}])}}
+ if(k=='ArrowDown'||k=='ArrowUp'){AU.sel=Math.max(0,Math.min(f.length,AU.sel+(k=='ArrowUp'?-1:1)));drawAuth();e.preventDefault()}
+ else if(k=='Enter'){e.preventDefault();if(AU.sel<f.length){AU.sel++;drawAuth()}else submitAuth()}
+ else if(k=='LSK'){e.preventDefault();menu('Seçenekler',[{t:AU.reg?'Kayıt ol (gönder)':'Giriş yap (gönder)',f:submitAuth},{t:AU.reg?'Hesabım var: Giriş yap':'Yeni hesap: Kayıt ol',f:function(){AU.reg=!AU.reg;AU.needProfile=false;AU.sel=0;drawAuth()}},{t:'Gizlilik',f:privacy},{t:'Hakkında',f:about}])}}
 
 /* ================= Sohbet listesi ================= */
 var H={st:null,items:[],sel:0,ad:null,adAt:-1,online:false,first:true},hb=null;
@@ -254,11 +259,11 @@ var F={q:'',res:[],sel:-1,tm:0,n:0,msg:''};
 function goFind(){show('find');F.q='';F.res=[];F.sel=-1;F.msg='';$('q').value='';drawFind();$('q').focus()}
 function drawFind(){var h=[],i;
  for(i=0;i<F.res.length;i++){var u=F.res[i];picCheck(u.uid);h.push('<div class="it'+(i==F.sel?' on':'')+'">'+avatar(u.n,u.uid)+'<div class="cb"><div class="r1"><b>'+esc(u.n)+'</b></div><div class="r2"><span>'+esc(u.p||'')+'</span></div></div></div>')}
- if(!F.res.length)h.push('<p class="hint">'+esc(F.msg||'Arkadaşının adını ya da telefon numarasını yaz. (Örnek: ayşe ya da 05321234567)')+'</p>');
+ if(!F.res.length)h.push('<p class="hint">'+esc(F.msg||'OK ile adını ya da numarasını yaz (ör. ayşe, 05321234567). Sonuç çıkınca aşağı inip seç.')+'</p>');
  $('rlist').innerHTML=h.join('');$('q').parentNode.className='sbox'+(F.sel<0?' on':'');
  var on=$('rlist').querySelector('.on');if(on)scrollTo($('rlist'),on);else $('rlist').scrollTop=0;
  if(F.sel<0){if(!ovl)$('q').focus()}else blurAll();
- sk('',F.sel>=0?'SOHBET':'ARA','Geri')}
+ sk('',F.sel>=0?'SOHBET':'YAZ','Geri')}
 function search(q){q=q.trim();var n=++F.n;F.q=q;var ph=/^[+\d][\d\s()-]{6,}$/.test(q)?normPhone(q):'';
  if(!q){F.res=[];F.msg='';return drawFind()}
  if(ph){F.msg='Aranıyor…';drawFind();
@@ -282,7 +287,7 @@ var CH=null,rec=null,playing=null,cache={},recT=0;
 function openChat(o,n,g){if(!o||o==S.uid)return;closeChat();g=!!g;
  CH={o:o,g:g,n:n||'',cid:g?o:cidOf(S.uid,o),msgs:{},order:[],known:{},sel:-1,limit:30,pend:[],peer:{},s:{},blocked:false,blockedMe:false,unreadFrom:null,first:true,lastSeen:0,grp:null,at:Date.now()};
  show('chat');$('txt').value='';drawAv();
- drawChat();$('txt').focus();
+ drawChat();
  chatStreams(CH);picCheck(o,g);
  if(!g){peerPoll();CH.pt=setInterval(peerPoll,40000);
   db('GET','blocks/'+S.uid+'/'+o,null,function(e,v){if(CH&&CH.o==o)CH.blocked=!!v})}}
@@ -359,26 +364,31 @@ function drawChat(){if(!CH)return;drawHead();var c=CH,L=$('list'),h=[],last='',p
  L.innerHTML=h.join('');scrollTo(L,L.querySelector('.sel'));
  $('bar').className=rec?'recording':'';$('recui').className=rec?'':'hide';$('inp').className=rec?'hide':'';
  var t=$('txt').value;$('fab').innerHTML=ic(rec||t?P.send:P.mic,18);
- if(!ovl&&!rec)$('txt').focus();
+ $('inp').className=rec?'hide':c.sel==-2?'on':'';$('fab').className=!rec&&c.sel==-1?'on':'';
+ if(!ovl&&!rec&&c.sel==-2)$('txt').focus();else if(D.activeElement==$('txt'))blurAll();
  chatSK()}
 function chatSK(){var c=CH,m=c&&c.msgs[c.order[c.sel]],t='KAYDET';
  if(rec)return sk('','GÖNDER','İptal');
- if($('txt').value)t='GÖNDER';else if(m)t=m.k=='a'?(playing&&playing.id==m.id&&!playing.paused?'DURDUR':'OYNAT'):m.k=='i'||m.k=='d'?'AÇ':'';
+ if(c&&c.sel==-2)t='YAZ';else if($('txt').value)t='GÖNDER';else if(m)t=m.k=='a'?(playing&&playing.id==m.id&&!playing.paused?'DURDUR':'OYNAT'):m.k=='i'||m.k=='d'?'AÇ':'';
  sk('Seçenekler',t,'Geri')}
 function chatKey(k,e){var c=CH;
  if(rec){if(k=='LSK')stopRec(false);else if(k=='Enter')stopRec(true);e.preventDefault();return}
+ /* alt çubuk: -1 = gönder/kayıt düğmesi, -2 = yazı kutusu (OK telefonun yazı ekranını açar) */
+ if(c.sel<0&&(k=='ArrowLeft'||k=='ArrowRight')){e.preventDefault();c.sel=k=='ArrowLeft'?-2:-1;return drawChat()}
  if(k=='ArrowUp'||k=='ArrowDown'){e.preventDefault();
-  if(c.sel<0){if(k=='ArrowUp'&&c.order.length)c.sel=c.order.length-1}
+  if(c.sel==-1&&k=='ArrowDown')c.sel=-2;
+  else if(c.sel<0){if(k=='ArrowUp'&&c.order.length)c.sel=c.order.length-1;else if(k=='ArrowUp')c.sel=-1}
   else if(k=='ArrowUp'&&c.sel==0&&c.order.length>=c.limit){loadMore();return}
   else{c.sel+=k=='ArrowUp'?-1:1;if(c.sel<0)c.sel=0;if(c.sel>=c.order.length)c.sel=-1}
   return drawChat()}
  if(k=='Enter'){e.preventDefault();var t=$('txt').value.trim();
   if(e.repeat||Date.now()-(c.at||0)<900)return; /* sohbete girerken basılı kalan OK tuşu kaydı başlatmasın */
-  if(t){if(t.length>2000)t=t.slice(0,2000);post('x',t);$('txt').value=''}
+  if(t){if(t.length>2000)t=t.slice(0,2000);post('x',t);$('txt').value='';c.sel=-1;drawChat()}
+  else if(c.sel==-2)return;
   else if(c.sel>=0)openMsg(c.order[c.sel]);else startRec();return}
  if(k=='LSK'){e.preventDefault();chatMenu()}}
 function loadMore(){var c=CH;c.limit+=30;c.ms.close();c.first=false;c.ms=msgStream();toast('Eski mesajlar yükleniyor…');c.sel=0}
-function chatMenu(){var c=CH,m=c.msgs[c.order[c.sel]],it=[{t:'Fotoğraf gönder',f:function(){pickFile('image/*',shrink)}}];
+function chatMenu(){var c=CH,m=c.msgs[c.order[c.sel]],it=$('txt').value.trim()?[{t:'Mesajı gönder',f:function(){var t=$('txt').value.trim().slice(0,2000);if(!t)return;post('x',t);$('txt').value='';CH.sel=-1;drawChat()}}]:[];it=it.concat([{t:'Fotoğraf gönder',f:function(){pickFile('image/*',shrink)}}]);
  if(m&&(m.f==S.uid||(c.g&&c.grp&&c.grp.a==S.uid)))it.push({t:'Mesajı herkesten sil',red:true,f:function(){confirmBox('Mesaj silinsin mi?','Sil',function(){delMsg(m.id)})}});
  if(c.g){it.push({t:'Grup bilgisi',f:groupInfo});return menu('Seçenekler',it)}
  it.push({t:'Kişi bilgisi',f:function(){page(c.n,'<div class="ab">'+avatar(c.n,c.o).replace('class="av','style="width:56px;height:56px;line-height:56px;font-size:26px;margin:0 auto;background:'+AVC[hash(c.o)%AVC.length]+'" class="av')+'<h2>'+esc(c.n)+'</h2><small>'+esc(c.peer.p||'')+'</small></div><p>'+esc(peerStatus())+'</p>')}});
@@ -560,9 +570,13 @@ function vib(c){if(navigator.vibrate)navigator.vibrate(c.k=='x'?200:[200,100,200
 
 /* ================= Yazı sorma (prompt() yerine) ================= */
 var ASK=null;
-function ask(title,val,cb){ASK={cb:cb};blurAll();$('aqt').textContent=title;$('ain').value=val||'';$('ask').className='ov dim';ovl='ask';$('ain').focus();sk('Vazgeç','KAYDET','Geri');sync()}
+function ask(title,val,cb){ASK={cb:cb,sel:0};blurAll();$('aqt').textContent=title;$('ain').value=val||'';$('ask').className='ov dim';ovl='ask';drawAsk();sync()}
+function drawAsk(){var b=ASK.sel==1;$('abt').className='abtn'+(b?' on':'');$('ask').querySelector('.sbox').className='sbox'+(b?'':' on');
+ if(b)blurAll();else $('ain').focus();sk('Kaydet',b?'KAYDET':'YAZ','Geri')}
 function closeAsk(){$('ask').className='ov dim hide';ovl=null;ASK=null;refresh()}
-function askKey(k,e){if(k=='Enter'){e.preventDefault();var cb=ASK&&ASK.cb,v=$('ain').value;closeAsk();if(cb)cb(v)}else if(k=='LSK'){e.preventDefault();closeAsk()}}
+function askDone(){var cb=ASK&&ASK.cb,v=$('ain').value;closeAsk();if(cb)cb(v)}
+function askKey(k,e){if(k=='ArrowDown'||k=='ArrowUp'){e.preventDefault();ASK.sel=k=='ArrowDown'?1:0;drawAsk()}
+ else if(k=='Enter'||k=='LSK'){e.preventDefault();askDone()}}
 
 /* ================= Sağ tuş = geri (Cloud Phone) =================
    Sağ tuş tuş olayı göndermez; tarayıcının "geri"si gibi çalışır.
@@ -604,6 +618,10 @@ addEventListener('keydown',function(e){var k=e.key;
  else if(scr=='chat')chatKey(k,e);
  sync()});
 $('txt').addEventListener('input',function(){if(CH){$('fab').innerHTML=ic($('txt').value?P.send:P.mic,18);chatSK()}});
+/* Cloud Phone yazı ekranı onaylanınca 'change' gelir: gönderme düğmesine geç */
+['fname','fphone','fpass'].forEach(function(id){$(id).addEventListener('change',function(){var f=authFields();if(scr=='auth'&&!ovl&&f[AU.sel]==id&&$(id).value){AU.sel++;drawAuth()}})});
+$('txt').addEventListener('change',function(){if(CH&&scr=='chat'&&!ovl&&CH.sel==-2&&$('txt').value.trim()){CH.sel=-1;drawChat()}});
+$('ain').addEventListener('change',function(){if(ovl=='ask'&&ASK&&ASK.sel==0&&$('ain').value.trim()){ASK.sel=1;drawAsk()}});
 $('q').addEventListener('input',function(){F.sel=-1;clearTimeout(F.tm);var v=$('q').value;F.tm=setTimeout(function(){search(v)},700)});
 D.addEventListener('visibilitychange',function(){if(!S.uid||!scr)return;
  if(D.hidden){if(H.st){H.st.close();H.st=null}if(CH){closeStreams(CH);CH.paused=true}clearInterval(hb);stopRec(false)}

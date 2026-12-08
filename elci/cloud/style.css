@@ -46,7 +46,7 @@ svg{display:block}
 .small{font-size:10px}
 
 /* ---- Form ---- */
-.form{flex:1;overflow:hidden;padding:2px 10px}
+.form{flex:1;overflow:hidden;position:relative;padding:2px 10px 6px}
 .form label{display:block;font-size:11px;color:#46617c;margin-top:6px;padding:3px 6px;border-radius:6px}
 .form label.on{background:#dceafa;color:#0D47A1}
 .form input{display:block;width:100%;height:28px;margin-top:2px;border:1px solid #b7c9dc;border-radius:5px;padding:0 7px;background:#fff;outline:0}
@@ -163,6 +163,12 @@ svg{display:block}
 #ml .ck.y:after{content:"";position:absolute;left:3px;top:0;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #pc .gm{padding:5px 2px;border-bottom:1px solid #eef1f4;margin:0}
 #pc .gm small{color:#1565C0}
+/* ---- Cloud Phone: yazı kutusundan ayrı düğmeler ---- */
+.abtn{margin:9px 0 4px;height:30px;line-height:30px;text-align:center;border-radius:15px;background:#e3edf7;color:#1565C0;font-weight:bold;font-size:14px}
+.abtn.on{background:#1E88E5;color:#fff;box-shadow:0 0 0 2px #0D47A1}
+#ask .abtn{margin:0 8px 10px}
+#inp.on{box-shadow:0 0 0 2px #1E88E5}
+#fab.on{box-shadow:0 0 0 3px #90CAF9}
 /* ---- QQVGA (128x160) küçük ekranlar ---- */
 @media (max-width:180px){
  body,input{font-size:11px}
@@ -190,3 +196,4 @@ svg{display:block}
  .snd{font-size:9px;max-width:100px}.fl{min-width:90px;max-width:110px}.fi{width:20px;height:24px;margin-right:3px}.fi svg{width:18px;height:18px}
  .fn b{font-size:10px}.fn small{font-size:8px}#ml{max-height:110px}#ml .ck{width:9px;height:9px;margin-right:4px}
 }
+@media (max-width:180px){.abtn{height:20px;line-height:20px;font-size:11px;margin:4px 0 2px}#ask .abtn{margin:0 4px 5px}}
