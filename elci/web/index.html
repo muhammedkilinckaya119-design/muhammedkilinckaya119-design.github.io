@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Elçi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1565C0">
+<meta name="description" content="Elçi: KaiOS, Android, iPhone ve bilgisayar arasında sesli mesaj, yazı ve fotoğraf.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Elçi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+
+<div id="pane"><img src="logo.svg" alt=""><h2>Elçi</h2><p>Soldan bir sohbet seç ya da yeni sohbet başlat.<br>KaiOS, Android, iPhone ve bilgisayardaki arkadaşlarınla aynı sohbetler.</p></div>
+
+<!-- Kayıt / Giriş -->
+<section id="s-auth" class="scr hide">
+ <div class="hero"><img src="logo.svg" alt=""><h1>Elçi</h1><p>Haberin güvercini</p></div>
+ <div class="card">
+  <h2 id="atitle">Kayıt ol</h2>
+  <p id="adesc" class="hint"></p>
+  <label id="lname">Adın<input id="fname" type="text" maxlength="40" placeholder="Ad Soyad" autocomplete="name"></label>
+  <label>Telefon numaran<input id="fphone" type="tel" maxlength="18" placeholder="05xx xxx xx xx" autocomplete="tel"></label>
+  <label>Şifre (en az 6 karakter)<input id="fpass" type="password" maxlength="40" placeholder="••••••"></label>
+  <button id="asub" class="btn">KAYIT OL</button>
+  <button id="aswap" class="lnk"></button>
+ </div>
+</section>
+
+<!-- Sohbet listesi -->
+<section id="s-home" class="scr hide">
+ <header class="top"><img class="lg" src="logo.svg" alt=""><div class="tt"><b>Elçi</b><small id="hst"></small></div>
+  <button class="ib" id="hfind" aria-label="Ara"></button><button class="ib" id="hmenu" aria-label="Menü"></button></header>
+ <div id="clist" class="lst"></div>
+ <button id="newc" class="fab" aria-label="Yeni sohbet"></button>
+</section>
+
+<!-- Kişi bul -->
+<section id="s-find" class="scr hide">
+ <header class="top"><button class="ib back" aria-label="Geri"></button><input id="q" type="search" placeholder="İsim veya telefon no" autocomplete="off"></header>
+ <div id="rlist" class="lst"></div>
+</section>
+
+<!-- Sohbet -->
+<section id="s-chat" class="scr hide">
+ <header class="top"><button class="ib back" aria-label="Geri"></button><div id="av" class="av"></div>
+  <div class="tt" id="hdt"><b id="title"></b><small id="st"></small></div><button class="ib" id="cmenu" aria-label="Menü"></button></header>
+ <div id="list"></div>
+ <div id="bar">
+  <div id="inp"><button class="ib" id="bgal" aria-label="Galeri"></button><textarea id="txt" rows="1" placeholder="Mesaj"></textarea><button class="ib" id="bcam" aria-label="Kamera"></button></div>
+  <div id="recui" class="hide"><button class="ib" id="rdel" aria-label="İptal"></button><i class="dot"></i><b id="sec">0:00</b><span id="recwv" class="wv"></span></div>
+  <button id="fab" class="send" aria-label="Gönder"></button>
+ </div>
+</section>
+
+<!-- Katmanlar -->
+<div id="view" class="ov hide"><img id="big" alt=""><div class="vbar"><button class="ib" id="vclose" aria-label="Kapat"></button><span></span><button class="ib" id="vsave" aria-label="Kaydet"></button></div></div>
+<div id="camv" class="ov hide"><video id="vid" autoplay playsinline muted></video>
+ <div class="cbar"><button class="ib" id="cclose" aria-label="Kapat"></button><button id="shut" aria-label="Çek"></button><button class="ib" id="cflip" aria-label="Çevir"></button></div></div>
+<div id="page" class="ov hide"><header class="top"><button class="ib back" aria-label="Geri"></button><div class="tt"><b id="pt"></b></div></header><div id="pc"></div></div>
+<div id="menu" class="ov dim hide"><div class="sheet"><h4 id="mt"></h4><div id="ml"></div></div></div>
+<div id="busy" class="ov dim hide"><div class="spin"></div></div>
+<div id="splash"><img src="logo.svg" alt=""><h1>Elçi</h1></div>
+<div id="toast"></div>
+<input id="gal" type="file" accept="image/*" hidden>
+
+<script src="config.js"></script>
+<script src="ogg.js"></script>
+<script src="app.js?v=1"></script>
+</body></html>
