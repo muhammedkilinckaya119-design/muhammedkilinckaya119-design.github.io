@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elçi — İndir</title>
+<link rel="icon" href="../img/icon.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(160deg,#42A5F5,#1565C0 50%,#0D47A1);min-height:100vh;color:#1b2733;line-height:1.5}
+  .wrap{max-width:560px;margin:0 auto;padding:28px 16px 40px}
+  header{display:flex;align-items:center;gap:14px;color:#fff;margin-bottom:22px}
+  header img{width:64px;height:64px}
+  h1{margin:0;font-size:30px}
+  header p{margin:0;color:#d6e9ff}
+  .card{background:#fff;border-radius:18px;padding:18px 18px 16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(5,30,70,.25)}
+  .card h2{margin:0 0 2px;font-size:19px;color:#0D47A1;display:flex;align-items:center;gap:8px}
+  .ver{font-size:12.5px;font-weight:600;color:#1565C0;background:#e3effc;border-radius:10px;padding:1px 8px}
+  .card p{margin:6px 0 12px;color:#46607a;font-size:15px}
+  .btn{display:block;text-align:center;background:#1E88E5;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;font-size:16px}
+  .btn:active{background:#1565C0}
+  .btn.off{background:#b8c9db;pointer-events:none}
+  ol{margin:10px 0 0;padding-left:20px;color:#46607a;font-size:14px}
+  li{margin:3px 0}
+  .new{background:#f3f8fe;border-radius:12px;padding:10px 14px;font-size:14px;color:#34495e}
+  .new b{color:#0D47A1}
+  footer{color:#cfe3fb;font-size:13px;text-align:center;margin-top:10px}
+  footer a{color:#ffd54f}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="../img/icon.png" alt=""><div><h1>Elçi</h1><p>KaiOS, Android, iPhone ve bilgisayar — aynı sohbetler</p></div></header>
+
+  <div class="card">
+    <h2>Android <span class="ver">1.1.0</span></h2>
+    <p>Android telefonlar için uygulama (APK).</p>
+    <a class="btn" href="Elci.apk" download>APK'yı indir</a>
+    <ol>
+      <li>İnen <b>Elci.apk</b> dosyasına dokun.</li>
+      <li>"Bilinmeyen uygulamalar" uyarısı çıkarsa <b>Ayarlar → Bu kaynağa izin ver</b> de, geri dön.</li>
+      <li><b>Yükle</b> (eski sürüm varsa <b>Güncelle</b>) de. Mesajların silinmez.</li>
+    </ol>
+    <p style="margin:10px 0 0;font-size:13.5px">Bu sürümden sonra yeni sürüm çıkınca uygulama kendisi haber verir.</p>
+  </div>
+
+  <div class="card">
+    <h2>KaiOS (tuşlu telefon) <span class="ver">2.1.0</span></h2>
+    <p>Telefonundaki <b>KaiStore</b>'u aç, <b>Elçi</b> diye arat ve yükle. Güncellemeleri KaiStore kendisi getirir.</p>
+    <a class="btn off" id="kaistore" href="#">KaiStore'da Elçi'yi ara</a>
+  </div>
+
+  <div class="card">
+    <h2>iPhone ve bilgisayar <span class="ver">Web</span></h2>
+    <p>Kurulum gerekmez, tarayıcıda açılır. iPhone'da Safari'de aç, <b>Paylaş → Ana Ekrana Ekle</b> ile uygulama gibi kullan.</p>
+    <a class="btn" href="../web/">Web sürümünü aç</a>
+  </div>
+
+  <div class="card new">
+    <b>Bu sürümde yeni:</b> grup kurma (kuran kişi yönetici olur, grubu o siler), dosya gönderme, profil ve grup fotoğrafı, bildirime basınca doğrudan sohbete giriş, uygulama içi güncelleme bildirimi.
+  </div>
+
+  <footer><a href="../">Elçi hakkında</a> · <a href="../gizlilik.html">Gizlilik</a></footer>
+</div>
+</body>
+</html>
