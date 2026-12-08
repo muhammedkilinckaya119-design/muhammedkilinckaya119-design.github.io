@@ -141,9 +141,28 @@ svg{display:block}
 #splash h1{margin:8px 0 0;font-size:30px;letter-spacing:1px}
 #splash p{margin:2px 0 0;font-size:13px;color:#cfe3fb}
 #toast{position:absolute;bottom:72px;left:14px;right:14px;background:rgba(27,39,51,.92);color:#fff;padding:5px 8px;text-align:center;border-radius:14px;display:none;z-index:60;font-size:12px}
-#splash .tst{display:inline-block;margin-top:14px;font-size:10px;font-weight:900;letter-spacing:1px;background:#FFCA28;color:#0D47A1;padding:2px 8px;border-radius:8px}
 #ask .sbox{padding:10px 8px 14px;background:#fff}
 
+/* ---- 2.1: profil fotoğrafı, grup, dosya ---- */
+.av.pic{overflow:hidden;background:#cfdcea!important}
+.av.pic img{width:100%;height:100%;display:block;border-radius:50%}
+.r1 .gi{flex:none;margin-right:3px}.r1 .gi svg{fill:#5b7da3}
+.it.on .r1 .gi svg{fill:#e3f0ff}
+.snd{font-size:11px;font-weight:bold;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.fl{display:flex;align-items:center;min-width:140px;max-width:180px}
+.fi{position:relative;flex:none;width:28px;height:32px;display:flex;align-items:center;justify-content:center;margin-right:6px}
+.fi svg{fill:#1E88E5}
+.fi i{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-style:normal;font-size:7px;font-weight:bold;color:#fff}
+.fn{flex:1;min-width:0}
+.fn b{display:block;font-size:12px;word-wrap:break-word;max-height:30px;overflow:hidden}
+.fn small{display:block;font-size:10px;color:#6b7f93}
+#ml{max-height:226px;overflow:hidden}
+#ml .ck{display:inline-block;width:13px;height:13px;border:2px solid #8fa3b8;border-radius:3px;margin:0 8px -2px 0;position:relative}
+#ml .ck.y{background:#1E88E5;border-color:#1E88E5}
+#ml div.on .ck{border-color:#fff}
+#ml .ck.y:after{content:"";position:absolute;left:3px;top:0;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#pc .gm{padding:5px 2px;border-bottom:1px solid #eef1f4;margin:0}
+#pc .gm small{color:#1565C0}
 /* ---- QQVGA (128x160) küçük ekranlar ---- */
 @media (max-width:180px){
  body,input{font-size:11px}
@@ -166,4 +185,8 @@ svg{display:block}
  #pc{padding:3px 5px;font-size:10px}#pc h3{font-size:11px}#pc .ab img{width:32px;height:32px}
  #splash{padding-top:20px}#splash img{width:48px;height:48px}#splash h1{font-size:18px}#splash p{font-size:9px}
  #toast{bottom:24px;left:4px;right:4px;font-size:9px;padding:2px 4px}
+}
+@media (max-width:180px){
+ .snd{font-size:9px;max-width:100px}.fl{min-width:90px;max-width:110px}.fi{width:20px;height:24px;margin-right:3px}.fi svg{width:18px;height:18px}
+ .fn b{font-size:10px}.fn small{font-size:8px}#ml{max-height:110px}#ml .ck{width:9px;height:9px;margin-right:4px}
 }

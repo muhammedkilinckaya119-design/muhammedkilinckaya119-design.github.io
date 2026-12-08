@@ -1,19 +1,21 @@
-# Elçi – Cloud Phone TEST sürümü
+# Elçi – Cloud Phone sürümü
 
-Bu klasördeki dosyalar Elçi'nin Nokia 235 4G (Cloud Phone) için test sürümüdür.
-Gerçek sunucuya bağlanmaz: Ayşe, Mehmet ve Zeynep örnek sohbetleriyle sahte bir sunucuda çalışır.
-Ayşe'ye mesaj atarsan birkaç saniyede otomatik cevap verir.
+Nokia 235 4G gibi Cloud Phone telefonlar için Elçi. KaiOS, Android ve web sürümleriyle
+**aynı sunucuyu** kullanır: aynı numara ve şifreyle giriş yapılır, herkes birbirini bulur.
+
+Widget adresi: https://muhammedkilinckaya119-design.github.io/elci/cloud/
 
 ## Tuşlar
 | Tuş | Görevi |
 |---|---|
-| Sol tuş | Seçenekler menüsü |
+| Sol tuş | Seçenekler menüsü (çoklu seçimde: Tamam) |
 | Sağ tuş | Geri (ana ekranda: uygulamayı kapatır) |
 | Orta tuş (OK) | Aç / Gönder / boşken sesli mesaj kaydı |
 | Yukarı / Aşağı | Listede ve mesajlarda gezinme |
-| `#` | Yeni sohbet (kişi ara: "zey" ya da 05321234567) |
+| `#` | Yeni sohbet |
 | `*` | Seçenekler (sol tuş çalışmazsa yedek) |
 
-## Gerçek sürüme geçerken
-1. `index.html` içindeki `mock.js` satırını ve altındaki `<script>` satırını sil.
-2. `config.js` dosyasına KaiOS sürümündeki `DB_URL` ve `API_KEY` değerlerini yaz.
+## Özellikler
+Yazılı, sesli ve fotoğraflı mesaj; gruplar (kuran kişi yönetici); profil ve grup fotoğrafı;
+gelen dosyalar (resim ve ses açılır). Cloud Phone uygulaması arka planda çalışmadığı için
+uygulama kapalıyken bildirim gelmez.
