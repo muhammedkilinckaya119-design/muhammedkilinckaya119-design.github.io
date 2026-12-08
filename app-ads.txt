@@ -279,3 +279,4 @@ yahoo.com, 58935, RESELLER, e1a5b5b6e3255540
 lemmatechnologies.com, 188, RESELLER, 7829010c5bebd1fb
 appnexus.com, 13227, RESELLER
 kaiads.com, 3409f07b-eae6-4b04-bed7-dc34d23b2c5c, DIRECT
+kaiads.com, d5c6728d-4ef9-495d-a844-86c8c5800b98, DIRECT
