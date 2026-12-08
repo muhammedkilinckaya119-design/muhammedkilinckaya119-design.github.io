@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Elçi</title>
+<link rel="icon" href="icons/icon-80.png">
+<meta name="viewport" content="width=device-width,user-scalable=no">
+<meta name="theme-color" content="#0D47A1">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="scr">
+
+ <!-- Kayıt / Giriş -->
+ <section id="s-auth" class="scr hide">
+  <div class="ph1"><img src="icons/logo.svg" alt=""><span id="atitle">Kayıt ol</span></div>
+  <div class="form">
+   <p id="adesc" class="hint"></p>
+   <label id="lname">Adın<input id="fname" type="text" maxlength="40" placeholder="Ad Soyad"></label>
+   <label>Telefon numaran<input id="fphone" type="tel" maxlength="18" placeholder="05xx xxx xx xx"></label>
+   <label>Şifre (en az 6 karakter)<input id="fpass" type="password" maxlength="40" placeholder="••••••"></label>
+   <p class="hint small">Devam ederek Gizlilik Politikası'nı kabul etmiş olursun (Sol tuş &gt; Gizlilik).</p>
+  </div>
+ </section>
+
+ <!-- Sohbet listesi -->
+ <section id="s-home" class="scr hide">
+  <div class="ph1"><img src="icons/logo.svg" alt=""><span>Elçi</span><small id="hst"></small></div>
+  <div id="clist" class="lst"></div>
+ </section>
+
+ <!-- Kişi bul -->
+ <section id="s-find" class="scr hide">
+  <div class="ph1"><span>Yeni sohbet</span></div>
+  <div class="sbox"><input id="q" type="text" placeholder="İsim veya telefon no" autocomplete="off"></div>
+  <div id="rlist" class="lst"></div>
+ </section>
+
+ <!-- Sohbet -->
+ <section id="s-chat" class="scr hide">
+  <div id="hd"><div id="av" class="av"></div><div id="hdt"><b id="title"></b><small id="st"></small></div></div>
+  <div id="list"></div>
+  <div id="bar">
+   <div id="inp"><input id="txt" type="text" placeholder="Mesaj" autocomplete="off"></div>
+   <div id="recui" class="hide"><i class="dot"></i><b id="sec">0:00</b><span id="recwv" class="wv"></span><small>Geri: iptal</small></div>
+   <div id="fab"></div>
+  </div>
+ </section>
+
+ <div id="view" class="ov hide"><img id="big" alt=""></div>
+ <div id="page" class="ov hide"><div class="ph1"><span id="pt"></span></div><div id="pc"></div></div>
+ <div id="menu" class="ov dim hide"><div class="sheet"><h4 id="mt"></h4><div id="ml"></div></div></div>
+ <div id="ask" class="ov dim hide"><div class="sheet"><h4 id="aqt"></h4><div class="sbox on"><input id="ain" type="text" maxlength="40" autocomplete="off"></div></div></div>
+ <div id="busy" class="ov dim hide"><div class="spin"></div></div>
+</div>
+<div id="sk"><span id="skl"></span><b id="skc"></b><span id="skr"></span></div>
+<div id="splash"><img src="icons/logo.svg" alt=""><h1>Elçi</h1><p>Haberin güvercini</p><small class="tst">TEST SÜRÜMÜ</small></div>
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<!-- TEST: sahte sunucu + örnek veriler. Gerçek sürümde bu iki satır silinecek. -->
+<script src="mock.js"></script><script>(function(){var u=localStorage.getItem("uid");if(!u&&!localStorage.getItem("wasUser"))u=MOCK.login("Ahmet Öztürk","905551112233");MOCK.seed(u)})()</script>
+<script src="app.js"></script>
+</body></html>
