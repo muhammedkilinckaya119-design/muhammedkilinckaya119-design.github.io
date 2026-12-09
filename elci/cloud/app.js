@@ -70,11 +70,23 @@ function toast(t,ms){var e=$('toast');e.textContent=t;e.style.display='block';cl
 function busy(on){$('busy').className=on?'ov dim':'ov dim hide'}
 function sk(l,c,r){$('skl').textContent=l||'';$('skc').textContent=c||'';$('skr').textContent=r||''}
 function blurAll(){if(D.activeElement&&D.activeElement.blur)D.activeElement.blur()}
-/* Seçili öğe görünsün. Konum listeye göre ölçülür (offsetTop başlık yüksekliğini de sayardı: üst satır yarım kalıyordu) */
-function scrollTo(list,el){if(!el){list.scrollTop=list.scrollHeight;return}
- var top=el.getBoundingClientRect().top-list.getBoundingClientRect().top+list.scrollTop,h=el.offsetHeight,ch=list.clientHeight;
- if(top<list.scrollTop||h>ch)list.scrollTop=Math.max(0,top-4);
- else if(top+h>list.scrollTop+ch)list.scrollTop=top+h-ch+4}
+/* Seçili öğe görünsün. Konum listeye göre ölçülür (offsetTop başlık yüksekliğini de sayardı).
+   snap: liste bütün satırlar halinde kayar, en üstteki satır hiç yarım görünmez (ana liste, arama, menü). */
+function scrollTo(list,el,snap){var sp=list.querySelector('.sp');if(sp)list.removeChild(sp);
+ if(!el){list.scrollTop=list.scrollHeight;return}
+ var lt=list.getBoundingClientRect().top,top=el.getBoundingClientRect().top-lt+list.scrollTop,h=el.offsetHeight,ch=list.clientHeight,st=list.scrollTop,ns=st;
+ if(!snap){if(top<st||h>ch)ns=Math.max(0,top-4);else if(top+h>st+ch)ns=top+h-ch+4;list.scrollTop=ns;return}
+ if(top<st||h>ch)ns=top;else if(top+h>st+ch)ns=top+h-ch;
+ var k=list.children,i,t;
+ for(i=0;i<k.length;i++){t=k[i].getBoundingClientRect().top-lt+list.scrollTop;if(k[i].offsetHeight&&t>=ns-1){ns=t;break}}
+ /* satır başına hizalamak için listenin sonunda boşluk gerekiyorsa ekle */
+ var mx=list.scrollHeight-ch;if(ns>mx+1){sp=D.createElement('div');sp.className='sp';sp.style.height=Math.ceil(ns-mx)+'px';list.appendChild(sp)}
+ list.scrollTop=Math.max(0,Math.round(ns))}
+
+/* Sayfa ve ekran kapları hiç kaymamalı: odak/klavye kaydırırsa geri al */
+D.addEventListener('scroll',function(e){var t=e.target;
+ if(t===D||t===D.documentElement||t===D.body){if(window.scrollY||window.pageYOffset)window.scrollTo(0,0);return}
+ if(t&&(t.id=='scr'||/(^|\s)scr(\s|$)/.test(t.className||''))&&t.scrollTop)t.scrollTop=0},true);
 
 /* ================= Ağ (Firebase REST) ================= */
 function xhr(m,u,body,cb,type,tmo,prog){var x=new XMLHttpRequest();x.open(m,u,true);x.timeout=tmo||60000;if(prog)x.onprogress=prog;
@@ -120,7 +132,7 @@ function show(id){var a=['auth','home','find','chat'];for(var i=0;i<a.length;i++
 var MN=null;
 function menu(title,items,done){MN={items:items,sel:0,done:done};blurAll();$('mt').textContent=title;ovl='menu';$('menu').className='ov dim';drawMenu()}
 function drawMenu(){var h='',i,it;for(i=0;i<MN.items.length;i++){it=MN.items[i];h+='<div class="'+(i==MN.sel?'on':'')+(it.red?' red':'')+'">'+(MN.done?'<i class="ck'+(it.on?' y':'')+'"></i>':'')+esc(it.t)+'</div>'}
- $('ml').innerHTML=h;var on=$('ml').querySelector('.on');if(on)scrollTo($('ml'),on);sk(MN.done?'Tamam':'',MN.done?(MN.items[MN.sel]&&MN.items[MN.sel].on?'KALDIR':'SEÇ'):'SEÇ','Geri')}
+ $('ml').innerHTML=h;var on=$('ml').querySelector('.on');if(on)scrollTo($('ml'),on,true);sk(MN.done?'Tamam':'',MN.done?(MN.items[MN.sel]&&MN.items[MN.sel].on?'KALDIR':'SEÇ'):'SEÇ','Geri')}
 function closeMenu(){$('menu').className='ov dim hide';ovl=null;MN=null;refresh()}
 function menuKey(k){if(!MN.items.length){if(k=='LSK'||k=='Enter')closeMenu();return}
  if(k=='ArrowUp'||k=='ArrowDown'){MN.sel=(MN.sel+(k=='ArrowUp'?-1:1)+MN.items.length)%MN.items.length;drawMenu()}
@@ -227,7 +239,7 @@ function drawHome(){var L=$('clist'),rows=homeRows(),h=[];
   if(mine&&c.i)tk='<i>'+ticks(c.i,c.cid)+'</i>';picCheck(c.o,c.g);
   h.push('<div class="it'+(i==H.sel?' on':'')+(c.c>0?' new':'')+'">'+avatar(c.n,c.o)+'<div class="cb"><div class="r1">'+(c.g?'<span class="gi">'+ic(P.group,13)+'</span>':'')+'<b>'+esc(c.n)+'</b><small>'+(c.t?short(c.t):'')+'</small></div><div class="r2"><span>'+tk+(LS.getItem('dr_'+c.cid)?'<i class="dr">Taslak:</i> '+esc(LS.getItem('dr_'+c.cid)):esc(who(c))+ico+esc(preview(c)))+'</span>'+(c.c>0?'<i class="bd">'+(c.c>99?'99+':c.c)+'</i>':'')+'</div></div></div>')}
  L.innerHTML=h.join('');
- var on=L.querySelector('.on');scrollTo(L,on||L.firstChild);if(!on)L.scrollTop=0;
+ var on=L.querySelector('.on');scrollTo(L,on||L.firstChild,true);if(!on)L.scrollTop=0;
  blurAll();sk('Seçenekler',H.items.length?'AÇ':'','Kapat')}
 function homeKey(k,e){var rows=homeRows();
  if(k=='ArrowDown'||k=='ArrowUp'){if(rows.length){H.sel=(H.sel+(k=='ArrowUp'?-1:1)+rows.length)%rows.length;drawHome()}e.preventDefault()}
@@ -264,7 +276,7 @@ function drawFind(){var h=[],i;
  for(i=0;i<F.res.length;i++){var u=F.res[i];picCheck(u.uid);h.push('<div class="it'+(i==F.sel?' on':'')+'">'+avatar(u.n,u.uid)+'<div class="cb"><div class="r1"><b>'+esc(u.n)+'</b></div><div class="r2"><span>'+esc(u.p||'')+'</span></div></div></div>')}
  if(!F.res.length)h.push('<p class="hint">'+esc(F.msg||'OK ile adını ya da numarasını yaz (ör. ayşe, 05321234567). Sonuç çıkınca aşağı inip seç.')+'</p>');
  $('rlist').innerHTML=h.join('');$('q').parentNode.className='sbox'+(F.sel<0?' on':'');
- var on=$('rlist').querySelector('.on');if(on)scrollTo($('rlist'),on);else $('rlist').scrollTop=0;
+ var on=$('rlist').querySelector('.on');if(on)scrollTo($('rlist'),on,true);else $('rlist').scrollTop=0;
  if(F.sel<0){if(!ovl)$('q').focus()}else blurAll();
  sk('',F.sel>=0?'SOHBET':'YAZ','Geri')}
 function search(q){q=q.trim();var n=++F.n;F.q=q;var ph=/^[+\d][\d\s()-]{6,}$/.test(q)?normPhone(q):'';

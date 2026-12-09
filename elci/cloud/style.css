@@ -200,3 +200,4 @@ svg{display:block}
 /* taslak */
 .r2 .dr{font-style:normal;color:#c62828;font-weight:bold}
 .it.on .r2 .dr{color:#ffcdd2}
+.sp,#ml div.sp,#clist div.sp,#rlist div.sp{flex:none;border:0;padding:0;margin:0;background:none}
