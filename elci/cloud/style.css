@@ -201,3 +201,32 @@ svg{display:block}
 .r2 .dr{font-style:normal;color:#c62828;font-weight:bold}
 .it.on .r2 .dr{color:#ffcdd2}
 .sp,#ml div.sp,#clist div.sp,#rlist div.sp{flex:none;border:0;padding:0;margin:0;background:none}
+/* ---- 2.2: yazıyor, yanıt, tepki, sabit/sessiz, koyu tema, yazı boyutu ---- */
+#typ{flex:none;height:16px;line-height:16px;padding:0 10px;font-size:11px;font-style:italic;color:#1565C0;background:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rp{flex:none;margin:2px 6px 0;padding:2px 7px;border-left:3px solid #1E88E5;background:#fff;border-radius:4px;font-size:11px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rp b{color:#1565C0;margin-right:5px}#rp span{color:#56708a}
+.q{border-left:3px solid #1E88E5;background:rgba(21,101,192,.08);border-radius:3px;padding:1px 5px;margin:1px 0 3px;font-size:11px;line-height:13px;max-height:28px;overflow:hidden;color:#56708a}
+.q b{display:block;color:#1565C0;font-size:10px}
+.fw{font-size:10px;font-style:italic;color:#7d8b99}
+.rx{clear:both;text-align:right;margin:2px -2px -1px 0;line-height:14px}
+.rx i{display:inline-block;font-style:normal;font-size:11px;background:#eef4fb;border-radius:8px;padding:0 4px;margin-left:2px;box-shadow:0 0 0 1px #dbe5ef}
+.rx i.my{box-shadow:0 0 0 1px #1E88E5}
+.spd{display:inline-block;margin-left:5px;padding:0 3px;border-radius:5px;background:#1E88E5;color:#fff;font-size:9px;line-height:12px}
+.r1 .hi{flex:none;margin-left:3px}.r1 .hi svg{fill:#8fa3b8}.it.on .r1 .hi svg{fill:#e3f0ff}
+body.fs2 .tx,body.fs2 #txt{font-size:17px}body.fs2 .r1 b{font-size:16px}body.fs2 .r2{font-size:14px}body.fs2 #ml div{font-size:16px}body.fs2 .q{font-size:13px;line-height:15px;max-height:32px}
+body.fs0 .tx,body.fs0 #txt{font-size:12px}body.fs0 .r1 b{font-size:13px}body.fs0 .r2{font-size:11px}
+body.dark,body.dark .scr,body.dark .lst,body.dark .form,body.dark #page,body.dark .sheet,body.dark #sk{background:#121a23;color:#dfe8f1}
+body.dark #s-chat{background:#0c131a}
+body.dark .it,body.dark #ml div,body.dark .adw{border-color:#223040}
+body.dark .r2,body.dark .r1 small,body.dark .hint,body.dark .empty{color:#90a4b8}
+body.dark .bb{background:#1e2b38;color:#e3ebf3}body.dark .bb:before{border-top-color:#1e2b38}
+body.dark .me .bb{background:#0f4a7a}body.dark .me .bb:before{border-top-color:#0f4a7a}
+body.dark .meta,body.dark .vm{color:#9fb3c6}
+body.dark .day span{background:#22303f;color:#b8c7d6}body.dark .unr,body.dark #typ{background:rgba(18,26,35,.8);color:#7cc4ff}
+body.dark #inp,body.dark #recui,body.dark #rp,body.dark .sbox input,body.dark .form input{background:#1e2b38;color:#e3ebf3}
+body.dark #txt,body.dark input{color:#e3ebf3}
+body.dark .sheet h4,body.dark .sbox{background:#182431;border-color:#223040}
+body.dark #sk{border-color:#223040}
+body.dark .q,body.dark .rx i{background:rgba(255,255,255,.08);color:#b8c7d6;box-shadow:none}
+body.dark #pc h3,body.dark #pc .ab h2{color:#7cc4ff}
+@media (max-width:180px){#typ{height:12px;line-height:12px;font-size:8px;padding:0 4px}#rp{font-size:8px;line-height:10px;margin:1px 3px 0}.q{font-size:8px;line-height:10px;max-height:20px}.q b{font-size:8px}.rx i{font-size:8px}.fw{font-size:8px}}

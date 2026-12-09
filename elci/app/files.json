@@ -1,0 +1,13 @@
+{
+ "v": "1.2.0",
+ "min": 5,
+ "files": {
+  "app.js": "aacbf68a736f25f976c2eb94eb6b10dccd4ab3b22947667ad4ee1fc38d0f307d",
+  "config.js": "d3aa4b0dcb5f8891b260cec966ad3fb9e30779263fe7a20182a77515776a5de0",
+  "desen.svg": "d3e99f66e4d520f954e006697466e9551b2c0f84e8839f1b3da11bf0cca07874",
+  "index.html": "1ce578df273e2b560974312d15004467c011a04f9e6eedc5613855a62ab4bd18",
+  "logo.svg": "4dd9daaf5248b9cc90c89812184fc64ada5647b9aa54e14eed02d2f083ec65b9",
+  "ogg.js": "408bad0b4b7c1431718df08dc6b3f64f03a7e61f1b1d9c9351cbf80b7efbd4ad",
+  "style.css": "d45e4420771baa5ef0f38af48bb71fc6404208a41d8b4e22a498f9a298d8d135"
+ }
+}

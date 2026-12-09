@@ -1,15 +1,15 @@
 {
  "android": {
-  "surum": "1.1.0",
-  "kod": 4,
+  "surum": "1.2.0",
+  "kod": 5,
   "url": "https://muhammedkilinckaya119-design.github.io/elci/indir/Elci.apk",
-  "notlar": "Grup kurma (kuran kişi yönetici olur)\nDosya gönderme (PDF, belge vb., en fazla 5 MB)\nProfil ve grup fotoğrafı\nBildirime basınca doğrudan sohbete girer\nFotoğraflar KaiOS'ta daha hızlı açılır"
+  "notlar": "Karşı taraf yazıyor / ses kaydediyor / dosya gönderiyor altta görünür\nMesajı düzenle, iki taraftan sil, yanıtla, ilet, tepki ver\nArka arkaya sesli mesajlar sırayla çalar, hız 1x/1.5x/2x\nKonuşarak yaz (sesini yazıya döker)\nNumarayı ara / rehbere kaydet, metni kopyala, konum gönder\nBildirime basınca sohbete girer, yeni sesli mesaj kendiliğinden çalar\nSohbeti sabitle, sessize al, sohbette ara, yazı boyutu, koyu tema\nBu sürümden sonra yenilikler kendiliğinden gelir"
  },
  "web": {
-  "surum": "1.1.0",
-  "notlar": "Grup, dosya gönderme ve profil fotoğrafı eklendi."
+  "surum": "1.2.0",
+  "notlar": "Yazıyor göstergesi, düzenle/sil, yanıtla, ilet, tepki, konuşarak yaz, koyu tema ve daha fazlası."
  },
  "kaios": {
-  "surum": "2.1.2"
+  "surum": "2.2.0"
  }
 }

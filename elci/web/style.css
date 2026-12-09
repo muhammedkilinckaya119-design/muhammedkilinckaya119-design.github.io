@@ -216,3 +216,33 @@ body.web button,body.web .vc,body.web .ph{cursor:pointer}
 .gnew .av svg{fill:#fff}
 .gnew input{flex:1;min-width:0;height:46px;border:0;border-bottom:2px solid #1E88E5;font-size:17px;outline:0;background:transparent;color:#1b2733}
 .pbtn.pri{background:#1E88E5;color:#fff;position:sticky;bottom:10px;box-shadow:0 2px 8px rgba(13,71,161,.3)}
+/* ---- 1.2: yazıyor, yanıt, tepki, sabit/sessiz, koyu tema, yazı boyutu ---- */
+#typ{flex:none;padding:2px 16px 0;font-size:13px;font-style:italic;color:#1565C0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#st.ty{color:#bfe3ff;font-style:italic}
+#rp{flex:none;display:flex;align-items:center;margin:4px 8px 0;padding:4px 4px 4px 10px;border-left:4px solid #1E88E5;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#rp div{flex:1;min-width:0;font-size:13.5px;line-height:18px}
+#rp b{display:block;color:#1565C0;font-size:13px}#rp span{display:block;color:#56708a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rp .ib{width:36px;height:36px;fill:#6b7f93}
+.q{border-left:3px solid #1E88E5;background:rgba(21,101,192,.08);border-radius:4px;padding:3px 8px;margin:1px 0 4px;font-size:13.5px;line-height:17px;max-height:40px;overflow:hidden;color:#56708a;cursor:pointer}
+.q b{display:block;color:#1565C0;font-size:12.5px}
+.fw{font-size:12px;font-style:italic;color:#7d8b99;margin-bottom:1px}
+.rx{clear:both;text-align:right;margin:3px -3px -2px 0;line-height:20px}
+.rx i{display:inline-block;font-style:normal;font-size:14px;background:#eef4fb;border-radius:11px;padding:0 6px;margin-left:3px;box-shadow:0 0 0 1px #dbe5ef}
+.rx i.my{box-shadow:0 0 0 1.5px #1E88E5}
+.spd{display:inline-block;margin-left:8px;padding:0 6px;border-radius:9px;background:#1E88E5;color:#fff;font-size:11px;line-height:17px;cursor:pointer}
+.r1 .hi{flex:none;margin-left:4px}.r1 .hi svg{fill:#8fa3b8}
+body.fs2 .bb{font-size:19px}body.fs2 #txt{font-size:19px}body.fs2 .r1 b{font-size:18px}body.fs2 .r2{font-size:16px}body.fs2 .sheet #ml>div{font-size:18px}body.fs2 .q{font-size:16px;line-height:20px;max-height:46px}
+body.fs0 .bb{font-size:13.5px}body.fs0 #txt{font-size:14.5px}body.fs0 .r1 b{font-size:14px}body.fs0 .r2{font-size:12.5px}
+body.dark,body.dark .scr,body.dark .lst,body.dark #page,body.dark .sheet,body.dark .card{background:#121a23;color:#dfe8f1}
+body.dark #s-chat{background:#0c131a}
+body.dark .it:after{border-color:#223040}body.dark .it:active,body.dark .sheet #ml>div:active{background:#1b2735}
+body.dark .r2,body.dark .r1 small,body.dark .hint,body.dark .empty,body.dark .sheet h4{color:#90a4b8}
+body.dark .bb{background:#1e2b38;color:#e3ebf3}body.dark .bb:before{border-top-color:#1e2b38}
+body.dark .me .bb{background:#0f4a7a}body.dark .me .bb:before{border-top-color:#0f4a7a}
+body.dark .meta,body.dark .vm{color:#9fb3c6}
+body.dark .day span{background:#22303f;color:#b8c7d6}body.dark #typ{color:#7cc4ff}
+body.dark #inp,body.dark #recui,body.dark #rp,body.dark .card input,body.dark .sheet input{background:#1e2b38;color:#e3ebf3}
+body.dark #txt,body.dark input,body.dark textarea{color:#e3ebf3}
+body.dark .q,body.dark .rx i{background:rgba(255,255,255,.08);color:#b8c7d6;box-shadow:none}
+body.dark #pc{color:#c9d6e2}body.dark #pc h3,body.dark #pc .ab h2{color:#7cc4ff}
+body.dark #pane{background:#0c131a;color:#9fb3c6}
