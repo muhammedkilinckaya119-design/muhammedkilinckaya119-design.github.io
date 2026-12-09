@@ -246,8 +246,8 @@ var H={st:null,items:[],online:false,first:true},hb=null;
 function goHome(fresh){closeChat();show('home');blurAll();nat('setActive','');if(RELOAD)return reloadIfIdle();
  if(fresh||!H.st)startHome();
  drawHome()}
-function startHome(){if(H.st)H.st.close();H.first=true;
- H.st=stream('uchats/'+S.uid,'',function(tree){var arr=[],k,i;
+function startHome(){ringBg(false);if(H.st)H.st.close();H.first=true;
+ H.st=stream('uchats/'+S.uid,'',function(tree){var arr=[],k,i;ringSeen(tree&&tree.ring);
   for(k in tree)if(tree[k]&&tree[k].o){tree[k].cid=k;arr.push(tree[k])}
   var pins=jget('pins',[]);arr.sort(function(a,b){var pa=pins.indexOf(a.cid)>=0,pb=pins.indexOf(b.cid)>=0;if(pa!=pb)return pa?-1:1;return(b.t||0)-(a.t||0)});H.items=arr;
   var nt=+LS.getItem('nt')||0,mx=nt;
@@ -301,7 +301,7 @@ function setMyPic(b64){var v=Date.now(),o={};o['pics/'+S.uid]=b64||null;o['users
 function deleteAccount(){busy(true);var o={};o['users/'+S.uid]=null;o['pics/'+S.uid]=null;o['uchats/'+S.uid]=null;o['blocks/'+S.uid]=null;if(S.ph)o['phones/'+S.ph]=null;
  db('PATCH','',o,function(e){if(e){busy(false);return toast('Silinemedi ('+e+')')}
   token(function(t){xhr('POST',IDT+'delete?key='+C.API_KEY,{idToken:t},function(){busy(false);LS.removeItem('wasUser');toast('Hesabın silindi');logout(true)},'application/json')})})}
-function logout(quiet){closeChat();if(H.st)H.st.close();H.st=null;clearInterval(hb);H.items=[];nat('clearSession');
+function logout(quiet){ringStop();closeChat();if(H.st)H.st.close();H.st=null;clearInterval(hb);H.items=[];nat('clearSession');
  ['uid','rt','nm','ph','nt'].forEach(function(k){LS.removeItem(k)});S={uid:null,rt:null,tok:null,exp:0,name:'',ph:''};
  AU.reg=!LS.getItem('wasUser');goAuth()}
 
@@ -334,7 +334,7 @@ $('s-find').querySelector('.back').onclick=function(){goHome()};
 var CH=null,rec=null,playing=null,cache={},recT=0;
 function openChat(o,n,g,play){if(!o||o==S.uid)return;closeChat();g=!!g;
  CH={o:o,g:g,n:n||'',cid:g?o:cidOf(S.uid,o),msgs:{},order:[],known:{},limit:40,pend:[],peer:{},s:{},blocked:false,unreadFrom:null,first:true,jump:true,stick:true,grp:null,re:{},tw:{},all:0,mode:null,autoplay:!!play};
- show('chat');if(wide())drawHome();$('txt').value='';txtSize();drawMode();$('av').outerHTML=avatar(CH.n,o,' id="av"');nat('setActive',CH.cid);
+ show('chat');if(wide())drawHome();$('txt').value='';txtSize();drawMode();$('av').outerHTML=avatar(CH.n,o,' id="av"');nat('setActive',CH.cid);$('bcall').style.display=$('bvid').style.display=g?'none':'';
  drawChat();chatStreams(CH);picCheck(o,g);
  if(!g){peerPoll();CH.pt=setInterval(peerPoll,40000);
   db('GET','blocks/'+S.uid+'/'+o,null,function(e,v){if(CH&&CH.o==o)CH.blocked=!!v})}}
@@ -751,6 +751,7 @@ function groupInfo(){var c=CH;if(!c||!c.g)return;var g=c.grp;if(!g)return toast(
 
 /* ================= Geri tuşu / görünürlük (Android köprüsü) ================= */
 window.elciBack=function(){
+ if(ovl=='call'){if(!CALL)callClose();else toast(CALL.st=='on'?'Kapatmak için kırmızı düğmeye bas':'Kırmızı düğme: reddet / iptal');return true}
  if(!$('busy').classList.contains('hide'))return true;
  if(ovl=='menu'){closeMenu();return true}
  if(ovl=='view'){closeView();return true}
@@ -771,8 +772,8 @@ window.elciOpen=function(cid){if(S.uid&&cid){if(!booted){pendingGo=cid;return}go
 var booted=false,pendingGo=null;
 function setVis(v){if(v==VIS)return;VIS=v;if(!S.uid||!scr||scr=='auth')return;
  if(WEB){if(v){heartbeat();markRead();if(scr=='home'||wide())drawHome()}else{stopRec(false);if(ovl=='cam')camClose()}return}
- if(!v){if(H.st){H.st.close();H.st=null}if(CH){closeStreams(CH);CH.paused=true}clearInterval(hb);stopRec(false);if(ovl=='cam')camClose()}
- else{startHome();if(CH&&CH.paused){var c=CH;c.paused=false;c.readSent=null;chatStreams(c)}
+ if(!v){if(H.st){H.st.close();H.st=null}ringBg(!NATIVE_RING);if(CH){closeStreams(CH);CH.paused=true}clearInterval(hb);stopRec(false);if(ovl=='cam')camClose()}
+ else{startHome();if(PENDRING){var pr=PENDRING;PENDRING=null;onRing(pr)}if(CH&&CH.paused&&!CALL){var c=CH;c.paused=false;c.readSent=null;chatStreams(c)}
   if(scr=='home')drawHome()}}
 window.elciVis=setVis;
 D.addEventListener('visibilitychange',function(){setVis(!D.hidden)});
@@ -781,8 +782,261 @@ function gotoCid(cid,play){if(!cid||!S.uid)return;var g=cid.indexOf('_')<0,o=g?c
  if(CH&&CH.cid==cid){if(scr!='chat')show('chat');if(play){var m=CH.msgs[CH.order[CH.order.length-1]];if(m&&m.k=='a'&&m.f!=S.uid&&!(playing&&playing.id==m.id))openMsg(m.id)}return}
  var it=itemOf(cid);openChat(o,it?it.n:'',g,play)}
 
+
+var PF=WEB?'w':'a',CAN_VIDEO=true,CN=null,NATIVE_RING=!WEB&&(+nat('appCode')||0)>=6,MOBILE=/Android|iPhone|iPad|Mobile/.test(navigator.userAgent);
+function callHidden(){return NATIVE_RING&&!VIS}
+function callPrep(){if(rec)stopRec(false);stopPlay();chatPause();if(ovl=='menu')closeMenu();if(ovl=='page')closePage();if(ovl=='view')closeView();if(ovl=='cam')camClose();blurAll()}
+function callOpen(){$('call').style.display='flex';ovl='call'}
+function callClose(){$('call').style.display='none';$('call').removeAttribute('data-id');ovl=null;chatResume()}
+function cbtn(a,i,cls,l){return '<button class="cb'+(cls?' '+cls:'')+'" data-a="'+a+'" aria-label="'+l+'">'+ic(CP[i],28)+'<span>'+l+'</span></button>'}
+function callBtns(c){var h='';
+ if(c){if(!c.out&&c.st=='ring')h=cbtn('hang','end','red','Reddet')+cbtn('acc',c.v&&CAN_VIDEO?'cam':'call','green','Cevapla');
+  else{h=cbtn('mute',c.muted?'micOff':'mic',c.muted?'on':'',c.muted?'Sesi aç':'Sessiz');
+   if(NATIVE_RING)h+=cbtn('spk','spk',c.spk?'on':'','Hoparlör');
+   if(c.camOn){h+=cbtn('cam',c.camOff?'camOff':'cam',c.camOff?'on':'','Kamera');if(MOBILE)h+=cbtn('flip','flip','','Çevir')}
+   h+=cbtn('hang','end','red',c.st=='on'?'Kapat':'İptal')}}
+ $('cbtn').innerHTML=h}
+function callNative(c){nat('callState',c?JSON.stringify({v:c.v?1:0,spk:c.spk?1:0}):'')}
+function callNotify(on){if(CN){try{CN.close()}catch(e){}CN=null}
+ if(on&&WEB&&D.hidden&&CALL&&window.Notification&&Notification.permission=='granted'){var t=(CALL.v?'Görüntülü':'Sesli')+' arama… Cevaplamak için dokun';
+  try{CN=new Notification(CALL.n||'Elçi',{body:t,tag:'elci-call',requireInteraction:true,icon:'icon-192.png'});CN.onclick=function(){try{window.focus()}catch(e){}CN.close()}}catch(e){}}}
+$('cbtn').onclick=function(e){var b=e.target;while(b&&b!==this&&!b.getAttribute('data-a'))b=b.parentNode;if(!b||b===this)return;var a=b.getAttribute('data-a');
+ if(a=='acc')callAccept();else if(a=='hang')callHang();else if(a=='mute')callMute();else if(a=='spk')callSpk();else if(a=='cam')callCam();else if(a=='flip')callFlip()};
+$('bcall').onclick=function(){callStart(0)};$('bvid').onclick=function(){callStart(1)};
+ANSWER_ID=String(nat('pendingAnswer')||'');
+window.elciAnswer=function(id){ANSWER_ID=String(id||'');if(CALL&&CALL.id==ANSWER_ID){ANSWER_ID='';callAccept()}};
+
+/* ================= Sesli / görüntülü arama =================
+   Android, web ve KaiOS birbirine doğrudan (WebRTC) bağlanır.
+   Cloud Phone WebRTC desteklemediği için onunla görüşmede ses 1 saniyelik parçalar hâlinde,
+   görüntü de sık güncellenen fotoğraflar olarak Firebase üzerinden aktarılır (gecikmeli). */
+var CALL=null,RW=null,HANDLED={},ANSWER_ID='',PENDRING=null,CTONE='',CTONEK='';
+var ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
+var CP={call:'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z',
+ end:'M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08c-.18-.17-.29-.42-.29-.7 0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z',
+ cam:'M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z',
+ camOff:'M21 6.5l-4 4V7c0-.55-.45-1-1-1H9.82L21 17.18V6.5zM3.27 2L2 3.27 4.73 6H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.21 0 .39-.08.54-.18L19.73 21 21 19.73 3.27 2z',
+ mic:'M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z',
+ micOff:'M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3L3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c.91-.13 1.77-.45 2.54-.9L19.73 21 21 19.73 4.27 3z',
+ spk:'M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z',
+ flip:'M20 4h-3.17L15 2H9L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11.5V13H9v2.5L5.5 12 9 8.5V11h6V8.5l3.5 3.5-3.5 3.5z'};
+function rtcOK(){return !!(window.RTCPeerConnection&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)}
+function relayOK(){return !!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)}
+function stopS(s){try{s.getTracks().forEach(function(t){t.stop()})}catch(e){}}
+function peerPF(c){return c.out?(c.i&&c.i.bp)||'':c.ap||''}
+
+/* ---- Gelen aramalar: zil kaydı uchats/<ben>/ring altında durur; sohbet listesi akışı onu zaten getirir
+   (ayrı bağlantı açmayız: tarayıcı aynı sunucuya en fazla 6 bağlantı açar). Liste akışı kapalıyken
+   (KaiOS arka planda) yalnız zil için küçük bir akış açılır. ---- */
+function ringPath(u){return 'uchats/'+u+'/ring'}
+function ringSeen(r){if(r&&r.id)onRing(r)}
+function ringBg(on){if(RW){RW.close();RW=null}if(on&&S.uid)RW=stream(ringPath(S.uid),'',function(t){if(t&&t.id)onRing(t)})}
+function ringStop(){ringBg(false);if(CALL)callHang()}
+function chatPause(){if(CH&&!CH.paused){closeStreams(CH);CH.paused=true;CH.cpause=1}}
+function chatResume(){if(CH&&CH.cpause){CH.cpause=0;if(!D.hidden&&CH.paused){CH.paused=false;CH.readSent=null;chatStreams(CH)}}}
+function onRing(r){if(HANDLED[r.id]||(CALL&&CALL.id==r.id))return;
+ if(CALL){HANDLED[r.id]=1;db('PATCH','calls/'+r.id+'/i',{st:'busy'});db('DELETE',ringPath(S.uid));return}
+ if(callHidden()){PENDRING=r;return}
+ HANDLED[r.id]=1;
+ /* "Telefona ulaştı" işareti; aynı zamanda aramanın eskimiş olup olmadığını sunucu saatiyle anlarız */
+ db('PATCH','calls/'+r.id+'/i',{rr:SV},function(e){
+  db('GET','calls/'+r.id+'/i',null,function(e2,i){
+   if(e||e2||!i||i.st!='ring'||i.b!=S.uid||!i.t||!i.rr||i.rr-i.t>40000){db('DELETE',ringPath(S.uid));return}
+   if(CALL)return db('PATCH','calls/'+r.id+'/i',{st:'busy'});
+   callIncoming(r.id,i)})})}
+function callIncoming(id,i){var n=i.n||'?',k;for(k=0;k<H.items.length;k++)if(H.items[k].cid==i.cid&&!H.items[k].g)n=H.items[k].n||n;
+ var c=CALL={id:id,o:i.a,n:n,cid:i.cid,out:false,v:i.v?1:0,st:'ring',ap:i.ap||'',i:i};
+ callPrep();callUI();ringTone('in');callInfo(c);callNotify(true);
+ c.tmo=setTimeout(function(){if(CALL===c&&c.st=='ring')callFinish("miss")},((C.RING_SEC||45)+5)*1000);
+ if(ANSWER_ID==id){ANSWER_ID='';callAccept()}}
+
+/* ---- Arama başlat ---- */
+function callStart(v){var h=CH;if(!h||h.g)return;if(CALL)return toast('Zaten bir görüşmedesin');
+ if(h.blocked)return toast('Engellediğin kişiyi arayamazsın');
+ if(!rtcOK()&&!relayOK())return toast('Bu telefon arama desteklemiyor',3000);
+ v=v&&CAN_VIDEO?1:0;
+ var id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),c=CALL={id:id,o:h.o,n:h.n,cid:h.cid,out:true,v:v,st:'ring'};
+ callPrep();callUI();callStatus('Aranıyor…');
+ getMedia(v,function(s){if(CALL!==c)return stopS(s);c.ls=s;showLocal();
+   if(c.pendO){var o=c.pendO;c.pendO=null;p2pAnswer(o)}if(c.rl&&!c.rl.r)relayRec()},
+  function(){if(CALL===c){toast('Mikrofon izni verilmedi',3000);callHang()}});
+ db('PUT','calls/'+id+'/i',{a:S.uid,b:c.o,cid:c.cid,n:S.name||'',v:v,st:'ring',ap:PF,t:SV},function(e){if(CALL!==c)return;
+  if(e)return callFinish('fail','Arama yapılamıyor');
+  callInfo(c);
+  db('PUT',ringPath(c.o),{id:id,f:S.uid,n:S.name||'',cid:c.cid,pf:PF,v:v,t:SV},function(e2){if(CALL!==c)return;
+   if(e2){db('PATCH','calls/'+id+'/i',{st:'busy'});return callFinish('busy')}
+   if(c.st=='ring')ringTone('out');
+   c.tmo=setTimeout(function(){if(CALL===c&&c.st=='ring'){db('PATCH','calls/'+id+'/i',{st:'no'});callFinish('no')}},(C.RING_SEC||45)*1000)})})}
+function callInfo(c){c.is=stream('calls/'+c.id+'/i','',function(t){onInfo(c,t)},null,function(){if(CALL===c)callFinish(c.st=='ring'&&!c.out?'miss':'end')})}
+function onInfo(c,t){if(CALL!==c)return;
+ if(!t||!t.st){if(c.seen)callFinish(c.st=='ring'&&!c.out?'miss':'end');return}
+ c.seen=1;c.i=t;
+ if(t.st=='end'||t.st=='red'||t.st=='busy'||t.st=='no')return callFinish(c.st=='ring'&&!c.out?'miss':t.st);
+ if(c.out){
+  if(t.rr&&c.st=='ring'&&!c.rang){c.rang=1;callStatus('Çalıyor…')}
+  if(t.st=='acc'&&c.st=='ring'){c.st='conn';c.m=t.m||'p';clearTimeout(c.tmo);ringTone('');callStatus('Bağlanıyor…');callUI();connTimeout(c);if(c.m=='r')relayStart()}
+  if(c.m=='p'&&t.o&&!c.answered){c.answered=1;if(c.ls)p2pAnswer(t.o);else c.pendO=t.o}}
+ else{
+  if(t.st=='acc'&&c.st=='ring')return callFinish('other');
+  if(c.m=='p'&&t.s&&!c.gotAns&&c.pc){c.gotAns=1;c.pc.setRemoteDescription(new RTCSessionDescription({type:'answer',sdp:t.s})).then(null,function(){callFail('Bağlantı kurulamadı')})}}}
+
+/* ---- Cevapla / reddet / kapat ---- */
+function callAccept(){var c=CALL;if(!c||c.out||c.st!='ring')return;c.st='conn';clearTimeout(c.tmo);ringTone('');callNotify(false);
+ db('DELETE',ringPath(S.uid));
+ c.m=(PF=='c'||c.ap=='c'||!rtcOK())?'r':'p';
+ callStatus('Bağlanıyor…');callUI();connTimeout(c);
+ getMedia(c.v&&CAN_VIDEO,function(s){if(CALL!==c)return stopS(s);c.ls=s;showLocal();
+   db('PATCH','calls/'+c.id+'/i',{st:'acc',m:c.m,bp:PF,at:SV},function(e){if(e&&CALL===c)callFail('Bağlantı kurulamadı')});
+   if(c.m=='r')relayStart();else p2pOffer(c)},
+  function(){if(CALL===c){toast('Mikrofon izni verilmedi',3000);callHang()}})}
+function callHang(){var c=CALL;if(!c)return;
+ if(!c.out&&c.st=='ring'){db('PATCH','calls/'+c.id+'/i',{st:'red'});db('DELETE',ringPath(S.uid));return callFinish('red_me')}
+ db('PATCH','calls/'+c.id+'/i',{st:'end'});callFinish('end_me')}
+function callFail(m){var c=CALL;if(!c)return;db('PATCH','calls/'+c.id+'/i',{st:'end'});callFinish('fail',m)}
+function connTimeout(c){c.ct=setTimeout(function(){if(CALL===c&&c.st!='on')callFail('Bağlantı kurulamadı. İnternetini kontrol et.')},30000)}
+function callFinish(why,msg){var c=CALL;if(!c)return;CALL=null;HANDLED[c.id]=1;
+ clearTimeout(c.tmo);clearTimeout(c.ct);clearTimeout(c.dt);clearInterval(c.ti);clearInterval(c.ft);
+ if(c.rl){clearTimeout(c.rl.tm);try{if(c.rl.r&&c.rl.r.state!='inactive')c.rl.r.stop()}catch(e){}c.rl.q=[]}
+ if(c.is)c.is.close();if(c.xs)c.xs.close();if(c.fs)c.fs.close();
+ if(c.pc)try{c.pc.close()}catch(e){}
+ if(c.ls)stopS(c.ls);
+ ringTone('');callNotify(false);callNative(null);
+ if(c.wl)try{c.wl.unlock()}catch(e){}
+ var rv=$('rv'),ra=$('cra');try{rv.pause();rv.srcObject=null}catch(e){}try{ra.pause();ra.removeAttribute('src')}catch(e){}
+ try{$('lv').srcObject=null}catch(e){}
+ var dur=c.t0?Math.round((Date.now()-c.t0)/1000):0,kind=c.v?'Görüntülü arama':'Sesli arama';
+ if(c.out){
+  if(c.st=='ring')db('DELETE',ringPath(c.o));
+  callLog(c,dur?'📞 '+kind+' · '+mmss(dur):why=='red'?'📞 '+kind+' · reddedildi':why=='busy'?'📞 '+kind+' · meşgul':'📞 Cevapsız '+kind.toLowerCase());
+  setTimeout(function(){db('DELETE','calls/'+c.id)},5000)}
+ var t=msg||(dur?'Arama bitti · '+mmss(dur):why=='red'?'Arama reddedildi':why=='busy'?'Şu an başka bir görüşmede':why=='no'?'Cevap vermedi':why=='miss'?'Cevapsız arama':why=='other'?'Başka cihazda cevaplandı':why=='red_me'?'Reddedildi':'Arama bitti');
+ callStatus(t);$('call').className='end';callBtns(null);
+ setTimeout(function(){if(!CALL)callClose()},why=='red_me'||why=='other'?600:1600)}
+function callLog(c,txt){var o=c.o,cid=c.cid,pre=txt.slice(0,60);if(!cid)return;
+ db('POST','chats/'+cid+'/msgs',{f:S.uid,t:Date.now(),k:'x',x:txt},function(e,d){if(e||!d)return;var id=d.name,u={},b='uchats/'+o+'/'+cid+'/';
+  u['uchats/'+S.uid+'/'+cid]={o:o,n:c.n||'',l:pre,k:'x',d:0,t:SV,f:S.uid,i:id,c:0};
+  u[b+'o']=S.uid;u[b+'n']=S.name||'';u[b+'l']=pre;u[b+'k']='x';u[b+'d']=0;u[b+'t']=SV;u[b+'f']=S.uid;u[b+'i']=id;u[b+'c']={'.sv':{increment:1}};
+  db('PATCH','',u,function(e2){if(e2){u[b+'c']=1;db('PATCH','',u)}})})}
+
+/* ---- Medya ---- */
+function getMedia(v,ok,fail){var md=navigator.mediaDevices;if(!md||!md.getUserMedia)return fail();
+ var a={echoCancellation:true,noiseSuppression:true,autoGainControl:true};
+ md.getUserMedia({audio:a,video:v?{facingMode:'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:15,max:20}}:false}).then(ok,function(){
+  if(v)md.getUserMedia({audio:a}).then(function(s){toast('Kamera açılamadı, yalnız ses',3000);ok(s)},fail);else fail()})}
+function attach(el,s){try{if('srcObject' in el)el.srcObject=s;else if('mozSrcObject' in el)el.mozSrcObject=s;else el.src=URL.createObjectURL(s)}catch(e){}
+ try{var p=el.play();if(p&&p.then)p.then(null,function(){})}catch(e){}}
+function showLocal(){var c=CALL,lv=$('lv');if(!c||!c.ls)return;var has=c.ls.getVideoTracks().length>0;c.camOn=has;
+ if(has)attach(lv,c.ls);callUI()}
+function showRemote(s){var c=CALL;if(!c)return;c.rs=s;attach($('rv'),s);if(s.getVideoTracks&&s.getVideoTracks().length)c.vin=1;callUI()}
+
+/* ---- Doğrudan bağlantı (WebRTC) ---- */
+function mkPC(c){var pc=new RTCPeerConnection({iceServers:ICE});c.pc=pc;
+ if(pc.addTrack)c.ls.getTracks().forEach(function(t){pc.addTrack(t,c.ls)});else pc.addStream(c.ls);
+ if('ontrack' in pc)pc.ontrack=function(e){var s=e.streams&&e.streams[0];if(!s){if(!c.rsx)c.rsx=new MediaStream();c.rsx.addTrack(e.track);s=c.rsx}if(CALL===c)showRemote(s)};
+ else pc.onaddstream=function(e){if(CALL===c)showRemote(e.stream)};
+ pc.oniceconnectionstatechange=function(){if(CALL!==c)return;var s=pc.iceConnectionState;
+  if(s=='connected'||s=='completed'){clearTimeout(c.dt);callOn(c)}
+  else if(s=='failed')callFail('Bağlantı kurulamadı');
+  else if(s=='disconnected'){clearTimeout(c.dt);callStatus('Bağlantı zayıf…');c.dt=setTimeout(function(){if(CALL===c&&pc.iceConnectionState!='connected'&&pc.iceConnectionState!='completed')callFail('Bağlantı koptu')},12000)}};
+ return pc}
+function gather(pc,cb){var done=false,t,t2;function fin(){if(done)return;done=true;clearTimeout(t);clearTimeout(t2);cb(pc.localDescription.sdp)}
+ t=setTimeout(fin,4000);
+ pc.onicecandidate=function(e){if(!e.candidate)return fin();if(/ typ (srflx|relay)/.test(e.candidate.candidate||'')&&!t2)t2=setTimeout(fin,600)}}
+function p2pOffer(c){var pc;try{pc=mkPC(c)}catch(e){return callFail('Bu cihazda görüşme başlatılamadı')}
+ gather(pc,function(sdp){if(CALL===c)db('PATCH','calls/'+c.id+'/i',{o:sdp})});
+ pc.createOffer({offerToReceiveAudio:true,offerToReceiveVideo:!!c.v}).then(function(o){return pc.setLocalDescription(o)}).then(null,function(){callFail('Bağlantı kurulamadı')})}
+function p2pAnswer(sdp){var c=CALL,pc;if(!c)return;try{pc=mkPC(c)}catch(e){return callFail('Bu cihazda görüşme başlatılamadı')}
+ gather(pc,function(s){if(CALL===c)db('PATCH','calls/'+c.id+'/i',{s:s})});
+ pc.setRemoteDescription(new RTCSessionDescription({type:'offer',sdp:sdp})).then(function(){return pc.createAnswer()}).then(function(a){return pc.setLocalDescription(a)}).then(null,function(){callFail('Bağlantı kurulamadı')})}
+function callOn(c){if(c.st=='on')return;c.st='on';c.t0=Date.now();clearTimeout(c.ct);ringTone('');
+ if(!c.spkSet){c.spkSet=1;c.spk=!!c.v}callNative(c);
+ try{if(navigator.requestWakeLock)c.wl=navigator.requestWakeLock('cpu')}catch(e){}
+ c.ti=setInterval(function(){if(CALL===c)callStatus(mmss((Date.now()-c.t0)/1000)+(c.m=='r'?' · gecikmeli':''))},1000);
+ callStatus('0:00'+(c.m=='r'?' · gecikmeli':''));callUI()}
+
+/* ---- Cloud Phone için aktarma (ses parçaları + görüntü kareleri) ---- */
+function relayStart(){var c=CALL;if(!c||c.rl)return;c.rl={n:0,q:[],busy:false,last:-1,pend:0};
+ c.xs=stream('calls/'+c.id+'/x/'+c.o,'',function(t,p){relayIn(c,p)});
+ var pp=peerPF(c);
+ if(c.v&&(pp=='a'||pp=='w'))c.fs=stream('calls/'+c.id+'/f/'+c.o,'',function(t,p){if(CALL===c&&p&&p.path=='/'&&typeof p.data=='string'){$('rimg').src=p.data;if(!c.vin){c.vin=1;callUI()}}});
+ if(c.ls)relayRec();
+ if(c.v&&CAN_VIDEO)relayFrames(c);
+ callOn(c)}
+function relayRec(){var c=CALL;if(!c||!c.rl||!c.ls)return;var rl=c.rl,ms,r,ch=[],as=c.ls.getAudioTracks();if(!as.length||!window.MediaRecorder)return;
+ try{ms=new MediaStream(as)}catch(e){ms=c.ls}
+ try{r=new MediaRecorder(ms,{mimeType:'audio/webm;codecs=opus',audioBitsPerSecond:24000})}catch(e){try{r=new MediaRecorder(ms)}catch(e2){return}}
+ r.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+ r.onstop=function(){if(CALL!==c||!ch.length||c.muted)return;relaySend(c,new Blob(ch,{type:String(ch[0].type||r.mimeType||'audio/ogg').split(';')[0]||'audio/ogg'}))};
+ try{r.start()}catch(e){return}rl.r=r;
+ rl.tm=setTimeout(function(){if(CALL!==c)return;relayRec();try{r.stop()}catch(e){}},1000)}
+function relaySend(c,b){var rl=c.rl;if(rl.pend>3)return; /* ağ yetişmiyorsa eski parçayı at, gecikme birikmesin */
+ rl.pend++;
+ function up(blob){var f=new FileReader();f.onload=function(){var k='k'+(1000000+(++rl.n));
+  db('PUT','calls/'+c.id+'/x/'+S.uid+'/'+k,JSON.stringify(f.result),function(){rl.pend--})};f.onerror=function(){rl.pend--};f.readAsDataURL(blob)}
+ if(b.type=='audio/webm'&&typeof webm2ogg=='function'){var g=new FileReader();g.onload=function(){var o=null;try{o=webm2ogg(new Uint8Array(g.result))}catch(e){o=null}
+   up(o?new Blob([o],{type:'audio/ogg'}):b)};g.onerror=function(){rl.pend--};g.readAsArrayBuffer(b)}
+ else up(b)}
+function relayIn(c,p){if(CALL!==c||!p)return;var d=p.data,k;
+ if(p.path=='/'){if(d&&typeof d=='object'){var ks=Object.keys(d).sort();for(k=0;k<ks.length;k++)relayChunk(c,ks[k],d[ks[k]])}}
+ else if(typeof d=='string')relayChunk(c,p.path.replace(/^\//,''),d)}
+function relayChunk(c,k,s){var rl=c.rl,n=parseInt(k.slice(1),10)||0;db('DELETE','calls/'+c.id+'/x/'+c.o+'/'+k);
+ if(n<=rl.last||typeof s!='string'||s.indexOf('data:')!=0)return;rl.last=n;
+ var i=s.indexOf(','),ty=s.slice(5,i).split(';')[0]||'audio/ogg',bin=atob(s.slice(i+1)),u=new Uint8Array(bin.length),j;
+ for(j=0;j<bin.length;j++)u[j]=bin.charCodeAt(j);
+ rl.q.push(new Blob([u],{type:ty}));while(rl.q.length>4)rl.q.shift();relayPlay(c)}
+function relayPlay(c){var rl=c.rl,a=$('cra');if(CALL!==c||rl.busy||!rl.q.length)return;rl.busy=true;
+ var u=URL.createObjectURL(rl.q.shift());function nx(){a.onended=a.onerror=null;URL.revokeObjectURL(u);rl.busy=false;relayPlay(c)}
+ a.onended=nx;a.onerror=nx;a.src=u;try{var p=a.play();if(p&&p.then)p.then(null,nx)}catch(e){nx()}}
+function relayFrames(c){var cv=D.createElement('canvas'),lv=$('lv'),busy=false;
+ c.ft=setInterval(function(){if(CALL!==c||busy||!c.camOn||c.camOff)return;var vw=lv.videoWidth,vh=lv.videoHeight;if(!vw||!vh)return;
+  var w=176,h=Math.round(w*vh/vw);if(h>240){h=240;w=Math.round(h*vw/vh)}cv.width=w;cv.height=h;
+  try{cv.getContext('2d').drawImage(lv,0,0,w,h)}catch(e){return}var d=cv.toDataURL('image/jpeg',0.5);busy=true;
+  db('PUT','calls/'+c.id+'/f/'+S.uid,JSON.stringify(d),function(){busy=false})},450)}
+
+/* ---- Görüşme sırasında ---- */
+function callMute(){var c=CALL;if(!c||!c.ls)return;c.muted=!c.muted;c.ls.getAudioTracks().forEach(function(t){t.enabled=!c.muted});toast(c.muted?'Mikrofon kapalı':'Mikrofon açık');callUI()}
+function callCam(){var c=CALL;if(!c||!c.ls)return;var vt=c.ls.getVideoTracks()[0];if(!vt)return;c.camOff=!c.camOff;vt.enabled=!c.camOff;callUI()}
+function callSpk(){var c=CALL;if(!c)return;c.spk=!c.spk;callNative(c);toast(c.spk?'Hoparlör açık':'Kulaklık');callUI()}
+function callFlip(){var c=CALL;if(!c||!c.ls)return;var vt=c.ls.getVideoTracks()[0];if(!vt)return;c.face=c.face=='environment'?'user':'environment';vt.stop();
+ navigator.mediaDevices.getUserMedia({video:{facingMode:c.face,width:{ideal:640},height:{ideal:480}}}).then(function(s){if(CALL!==c)return stopS(s);var nt=s.getVideoTracks()[0];
+  if(c.pc&&c.pc.getSenders){var sn=c.pc.getSenders().filter(function(x){return x.track&&x.track.kind=='video'})[0];if(sn&&sn.replaceTrack)sn.replaceTrack(nt)}
+  c.ls.removeTrack(vt);c.ls.addTrack(nt);nt.enabled=!c.camOff;attach($('lv'),c.ls)},function(){toast('Kamera değiştirilemedi')})}
+function callStatus(t){$('cst').textContent=t}
+
+/* ---- Zil sesleri (kod içinde üretilen kısa WAV) ---- */
+function toneUrl(k){var sr=8000,sec=k=='in'?2:4,n=sr*sec,b=new ArrayBuffer(44+n*2),v=new DataView(b),i;
+ function ws(o,s){for(var j=0;j<s.length;j++)v.setUint8(o+j,s.charCodeAt(j))}
+ ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
+ for(i=0;i<n;i++){var t=i/sr,a=0;
+  if(k=='out'){if(t<1)a=Math.sin(2*Math.PI*425*t)*0.3}
+  else if(t<0.35)a=(Math.sin(2*Math.PI*660*t)+Math.sin(2*Math.PI*990*t))*0.22;
+  else if(t>0.45&&t<0.8)a=(Math.sin(2*Math.PI*784*t)+Math.sin(2*Math.PI*1175*t))*0.22;
+  var e=Math.min(1,(t%1)*60,Math.abs((t%1)-(k=='out'?1:t<0.4?0.35:0.8))*60);v.setInt16(44+i*2,Math.round(a*e*32767),true)}
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function ringTone(k){var a=$('ctone');clearInterval(ringTone.vt);if(navigator.vibrate)try{navigator.vibrate(0)}catch(e){}
+ if(!k){try{a.pause()}catch(e){}CTONEK='';return}
+ if(CTONEK==k)return;CTONEK=k;if(!ringTone[k])ringTone[k]=toneUrl(k);a.loop=true;a.src=ringTone[k];
+ try{var p=a.play();if(p&&p.then)p.then(null,function(){})}catch(e){}
+ if(k=='in'&&navigator.vibrate){var vb=function(){try{navigator.vibrate([700,500,700])}catch(e){}};vb();ringTone.vt=setInterval(vb,2400)}}
+
+/* ---- Ekran ---- */
+function callUI(){var c=CALL,e=$('call');if(!c)return;callOpen();
+ if(!callUI.ch){callUI.ch=1;['rv','cra','ctone'].forEach(function(i){try{var m=$(i);if('mozAudioChannelType' in m)m.mozAudioChannelType='content'}catch(x){}})} /* KaiOS: ekran kapanınca da duyulsun */
+ var vid=c.v&&(c.vin||(c.camOn&&!c.camOff&&c.st!='ring'))&&c.st!='ring';
+ e.className=(vid?'vid':'')+(c.vin?' rin':'')+(c.m=='r'?' rly':'')+(c.camOn&&!c.camOff?' lon':'');
+ if(!e.getAttribute('data-id')||e.getAttribute('data-id')!=c.id){e.setAttribute('data-id',c.id);$('cav').innerHTML=avatar(c.n,c.o);$('cname').textContent=c.n;$('rimg').removeAttribute('src')}
+ $('ckind').textContent=c.v?'Görüntülü arama':'Sesli arama';
+ callBtns(c)}
+
+/* Uygulama kapanırken (KaiOS kırmızı tuş vb.) karşı tarafa "bitti" de */
+function callUnload(){var c=CALL;if(!c||!S.tok)return;var u=DB+'/calls/'+c.id+'/i.json?auth='+S.tok+DBQ,b='{"st":"'+(!c.out&&c.st=='ring'?'red':'end')+'"}';
+ try{if(window.fetch)fetch(u,{method:'PATCH',body:b,keepalive:true})}catch(e){}
+ try{var x=new XMLHttpRequest();x.open('PATCH',u,false);x.send(b)}catch(e){}}
+addEventListener('pagehide',callUnload);addEventListener('beforeunload',callUnload);
+
 /* ================= Başlat ================= */
-(function(){var I={hfind:P.search,hmenu:P.dots,newc:P.chat,cmenu:P.dots,bgal:P.clip,bcam:P.cam,rdel:P.trash,vclose:P.close,vsave:P.down,cclose:P.close,cflip:P.flip};
+(function(){var I={hfind:P.search,hmenu:P.dots,newc:P.chat,cmenu:P.dots,bcall:CP.call,bvid:CP.cam,bgal:P.clip,bcam:P.cam,rdel:P.trash,vclose:P.close,vsave:P.down,cclose:P.close,cflip:P.flip};
  for(var k in I)$(k).innerHTML=ic(I[k],k=='newc'?28:24);
  var b=D.querySelectorAll('.back');for(var i=0;i<b.length;i++)b[i].innerHTML=ic(P.back,24)})();
 function boot(){look();$('splash').style.display='none';if(NEEDOPUS)loadScript('recorder.min.js');booted=true;window.elciReady=true;

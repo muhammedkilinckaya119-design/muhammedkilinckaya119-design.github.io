@@ -230,3 +230,22 @@ body.dark #sk{border-color:#223040}
 body.dark .q,body.dark .rx i{background:rgba(255,255,255,.08);color:#b8c7d6;box-shadow:none}
 body.dark #pc h3,body.dark #pc .ab h2{color:#7cc4ff}
 @media (max-width:180px){#typ{height:12px;line-height:12px;font-size:8px;padding:0 4px}#rp{font-size:8px;line-height:10px;margin:1px 3px 0}.q{font-size:8px;line-height:10px;max-height:20px}.q b{font-size:8px}.rx i{font-size:8px}.fw{font-size:8px}}
+
+/* ---- Arama ekranı (2.3) ---- */
+#call{position:absolute;left:0;top:0;right:0;bottom:0;z-index:40;background:#0D47A1;background:linear-gradient(#0D47A1,#062a63);color:#fff;text-align:center;overflow:hidden}
+#rv{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+#call.vid.rin #rv{width:100%;height:100%;opacity:1;object-fit:cover;background:#000}
+#rimg{display:none}
+#call.rly.rin #rimg{display:block;position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#000}
+#lv{display:none}
+#cinfo{position:relative;z-index:1;padding-top:16%}
+#cav .av{width:64px;height:64px;line-height:64px;font-size:28px;margin:0 auto 8px;float:none}
+#cname{display:block;font-size:17px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ckind{display:block;opacity:.8;font-size:12px;margin-top:2px}
+#cst{display:block;margin-top:8px;font-size:15px}
+#call.rin #cinfo{padding:3px 6px 14px;text-align:left;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0))}
+#call.rin #cav,#call.rin #ckind{display:none}
+#call.rin #cname{font-size:13px;display:inline}
+#call.rin #cst{display:inline;font-size:12px;margin:0 0 0 6px}
+#call.end #cst{color:#ffcdd2}
+#cbtn{display:none}
