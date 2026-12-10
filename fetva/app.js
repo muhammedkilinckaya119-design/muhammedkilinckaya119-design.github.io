@@ -9,7 +9,7 @@ function $(i){return D.getElementById(i)}
 var NATIVE=window.FetvaNative||null;                       // Android kabuğu
 var KAI=!NATIVE&&(/KAIOS/i.test(navigator.userAgent)||!!navigator.mozApps&&!!navigator.mozSetMessageHandler);
 var TOUCH=!!NATIVE;
-var VER='1.0.0';
+var VER='1.0.1';
 var DEF_SRV='https://fetvaarsivi.pythonanywhere.com';
 var MAXH=300,TIMEOUT=120000;
 var ERR_RE=/^(Gemini (hatası|şu an çok yoğun|API anahtarı)|Bugünkü ücretsiz Gemini hakkı|Gemini'ye bağlanılamadı|Sunucu Gemini'ye bağlanamadı|Boş cevap geldi|Bu soruya cevap verilemedi)/;
@@ -65,13 +65,16 @@ function parse(html){
   if(k&&!(sm&&/danış/i.test(k))&&!inForm(ks[i]))r.not.push(k)}
  if(!r.say){var bm=/(\d+)\s+video\s+arşiv/i.exec(doc.body.textContent||'');if(bm)r.say=bm[1]}
  var seen={},as=doc.querySelectorAll('a[href]');
- function add(u,t){u=absUrl(u);if(!u||seen[u])return;seen[u]=1;r.kay.push({u:u,t:trim(t)||''})}
+ function add(u,t){u=absUrl(u);if(!u||seen[u])return;seen[u]=1;var k={u:u,t:trim(t)||''};if(isSrc(k))r.kay.push(k)}
  for(i=0;i<as.length;i++)if(!inForm(as[i]))add(as[i].getAttribute('href'),txt(as[i]));
  var um=(r.cevap+'\n'+r.not.join('\n')).match(/https?:\/\/[^\s<>"')\]]+/g)||[];
  for(i=0;i<um.length;i++)add(um[i].replace(/[.,;:]+$/,''),'');
  if(!r.cevap)r.hata=m.join('\n')||'Sunucudan cevap alınamadı.';
  else if(ERR_RE.test(r.cevap)&&r.cevap.length<200){r.hata=r.cevap;r.cevap=''}
  return r}
+/* sitenin kendi linkleri (Yeni konu vb.) kaynak değildir */
+function isSrc(k){var h=String(k.u).replace(/^https?:\/\//i,'').split(/[\/?#]/)[0].toLowerCase();
+ return h!==host().split('/')[0].toLowerCase()&&!/^(yeni konu|yeni soru|ana sayfa|geri)$/i.test(trim(k.t))}
 /* kaynak bağlantısına okunur ad: "YouTube · 12:34" */
 function linkAd(k){var u=k.u,t=k.t;
  var tm=/[?&#]t=(\d+)/.exec(u),z='';if(tm){var n=+tm[1];z=Math.floor(n/3600)?Math.floor(n/3600)+':'+two(Math.floor(n%3600/60))+':'+two(n%60):Math.floor(n/60)+':'+two(n%60)}
@@ -176,7 +179,7 @@ function listen(){if(!NATIVE)return;try{NATIVE.listen()}catch(e){toast('Sesle so
 
 /* cevap ekranı */
 var AN={h:null,sel:-1};
-function openAns(h,fr){if(!h)return;from=fr||'home';AN.h=h;AN.sel=-1;stopSpeak();
+function openAns(h,fr){if(!h)return;if(h.k&&h.k.length){var kk=[];for(var j=0;j<h.k.length;j++)if(isSrc(h.k[j]))kk.push(h.k[j]);if(kk.length!==h.k.length){h.k=kk;saveH()}}from=fr||'home';AN.h=h;AN.sel=-1;stopSpeak();
  var x='';if(h.dq)x+='<div class="small">Devam: '+esc(h.dq)+'</div>';
  x+='<div class="aq">'+esc(h.q)+'</div><div class="ac">'+esc(h.a)+'</div>';
  if(h.k&&h.k.length){x+='<div class="ah">Kaynaklar</div>';

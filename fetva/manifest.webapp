@@ -3,7 +3,7 @@
   "description": "Hocaların video kayıtlarından oluşan fetva arşivine soru sorun. Cevaplar kaynak videolarıyla gelir; sorduğunuz her soru Geçmiş'te saklanır.",
   "launch_path": "/index.html",
   "type": "privileged",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "orientation": "portrait-primary",
   "categories": ["books"],
   "default_locale": "tr-TR",
