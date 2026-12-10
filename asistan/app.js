@@ -14,9 +14,15 @@ var IC={mic:'<svg width="16" height="16" viewBox="0 0 24 24"><path fill="current
  send:'<svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>'};
 
 /* ---------- ayarlar ve sohbet ---------- */
-var SET={key:'',model:'gemini-flash-latest',kisa:1};
+var DEF_MODEL='gemini-3.5-flash-lite',BIG='gemini-3.5-flash';
+var MODELS=[DEF_MODEL,BIG,'gemini-flash-latest','gemini-flash-lite-latest','gemini-pro-latest'];
+var SET={key:'',model:DEF_MODEL,kisa:1};
 try{var s0=JSON.parse(LS.getItem('as.set')||'{}');for(var k0 in s0)SET[k0]=s0[k0]}catch(e){}
 function saveSet(){LS.setItem('as.set',JSON.stringify(SET))}
+/* eski/kapanan model kayıtlıysa yeni varsayılana geç */
+if(MODELS.indexOf(SET.model)<0||SET.model==='gemini-flash-latest'){SET.model=DEF_MODEL;saveSet()}
+/* anahtar adresle gelebilir: .../asistan/#k=ANAHTAR -> cihaza kaydedilir, adres temizlenir */
+try{var hm=/[#&]k=([A-Za-z0-9._\-]+)/.exec(location.hash||'');if(hm){SET.key=decodeURIComponent(hm[1]);saveSet();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}catch(e){}
 var MSG=[];try{MSG=JSON.parse(LS.getItem('as.chat')||'[]')}catch(e){MSG=[]}
 function saveChat(){var a=MSG.filter(function(m){return m.r!=='t'}).slice(-40);try{LS.setItem('as.chat',JSON.stringify(a))}catch(e){}}
 var busy=null; // bekleyen istek {id}
@@ -144,11 +150,15 @@ function errText(e){if(!e)return'Bilinmeyen hata';
  if(e.status===404)return'Model bulunamadı. Ayarlar\'dan modeli değiştir.';
  if(e.status===400)return'İstek kabul edilmedi: '+(e.msg||'').slice(0,160);
  return'Sunucu hatası ('+e.status+'). Biraz sonra tekrar dene.'}
-function gemini(contents,cb){var m=SET.model||'gemini-flash-latest',gc={maxOutputTokens:SET.kisa?600:2048},tc=thinkCfg(m);if(tc)gc.thinkingConfig=tc;
- var body={systemInstruction:{parts:[{text:sysPrompt()}]},contents:contents,generationConfig:gc};
- xpost(API+encodeURIComponent(m)+':generateContent',body,function(e,v){
-  if(e&&e.status===400&&tc&&/thinking/i.test(e.msg)){delete gc.thinkingConfig;return xpost(API+encodeURIComponent(m)+':generateContent',body,function(e2,v2){done(e2,v2)})}
-  done(e,v)});
+function gemini(contents,cb){
+ /* model yoğunsa/kapandıysa bir kez diğer modelle tekrar dene */
+ function run(m,tried){var gc={maxOutputTokens:SET.kisa?600:2048},tc=thinkCfg(m);if(tc)gc.thinkingConfig=tc;
+  var body={systemInstruction:{parts:[{text:sysPrompt()}]},contents:contents,generationConfig:gc},url=API+encodeURIComponent(m)+':generateContent';
+  xpost(url,body,function(e,v){
+   if(e&&e.status===400&&tc&&/thinking/i.test(e.msg)){delete gc.thinkingConfig;return xpost(url,body,after)}
+   after(e,v)});
+  function after(e,v){if(e&&!tried&&(e.status===500||e.status===503||e.status===404||/high demand|overloaded|no longer available|not found/i.test(e.msg||'')))return run(m===DEF_MODEL?BIG:DEF_MODEL,true);done(e,v)}}
+ run(SET.model||DEF_MODEL,false);
  function done(e,v){if(e)return cb(errText(e));var t='';try{var p=v.candidates[0].content.parts;for(var i=0;i<p.length;i++)if(p[i].text&&!p[i].thought)t+=p[i].text}catch(x){}
   if(!t){var fr=v&&v.candidates&&v.candidates[0]&&v.candidates[0].finishReason;return cb(fr==='SAFETY'?'Bu soruya cevap verilemedi.':'Boş cevap geldi, tekrar dene.')}
   cb(null,t)}}
@@ -185,7 +195,6 @@ function act(a){if(a==='new'){MSG=[];busy=null;saveChat();draw();toast('Yeni soh
 
 /* ---------- ayarlar ---------- */
 var ST={sel:0,rows:[],edit:null};
-var MODELS=['gemini-flash-latest','gemini-flash-lite-latest','gemini-2.5-flash','gemini-pro-latest'];
 function openSets(){show('sets');ST.sel=0;ST.edit=null;drawSets()}
 function mask(k){return k?k.slice(0,4)+'…'+k.slice(-4):'girilmedi'}
 function drawSets(){ST.rows=[['key','API anahtarı',mask(SET.key)],['model','Model',SET.model],['kisa','Kısa cevap',SET.kisa?'Açık':'Kapalı']];

@@ -3,7 +3,7 @@
   "description": "Yapay zekâya sesli ya da yazılı soru sor, cevabını oku. Google Gemini ile çalışır; ücretsiz Gemini API anahtarı gerekir. Tuşlu telefonlar için.",
   "launch_path": "/index.html",
   "type": "privileged",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "orientation": "portrait-primary",
   "categories": ["utilities"],
   "default_locale": "tr-TR",
