@@ -1,0 +1,28 @@
+{
+  "name": "Sesli Asistan",
+  "description": "Yapay zekâya sesli ya da yazılı soru sor, cevabını oku. Google Gemini ile çalışır; ücretsiz Gemini API anahtarı gerekir. Tuşlu telefonlar için.",
+  "launch_path": "/index.html",
+  "type": "privileged",
+  "version": "1.0.0",
+  "orientation": "portrait-primary",
+  "categories": ["utilities"],
+  "default_locale": "tr-TR",
+  "locales": {
+    "tr-TR": {
+      "name": "Sesli Asistan",
+      "subtitle": "Sesli yapay zekâ",
+      "description": "Yapay zekâya sesli ya da yazılı soru sor, cevabını oku. Google Gemini ile çalışır."
+    }
+  },
+  "developer": {
+    "name": "Muhammed Şahin Kılınçkaya",
+    "url": "https://muhammedkilinckaya119-design.github.io/asistan/"
+  },
+  "icons": { "56": "/icons/56.png", "84": "/icons/84.png", "112": "/icons/112.png", "128": "/icons/128.png" },
+  "permissions": {
+    "systemXHR": { "description": "Sorunu Google Gemini'ye göndermek için" },
+    "audio-capture": { "description": "Sesli soru kaydı" },
+    "desktop-notification": { "description": "Cevap gelince bildirim" }
+  },
+  "cursor": false
+}

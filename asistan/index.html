@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Sesli Asistan</title>
+<meta name="viewport" content="width=device-width,user-scalable=no">
+<meta name="theme-color" content="#1D3557">
+<link rel="icon" href="icons/112.png">
+<link rel="stylesheet" href="style.css?v=100"></head>
+<body>
+<div id="main">
+ <div id="home" class="scr">
+  <div class="ph"><span>Sesli Asistan</span><small id="hst"></small></div>
+  <div id="chat"></div>
+  <div id="bar"><div id="btn" class="b sel"></div><input id="txt" type="text" placeholder="Yaz ya da OK ile konuş" autocomplete="off"></div>
+  <div id="rec" class="hide"><div id="rdot"></div><div id="rsec">0:00</div><div class="small">Konuşun… Bitince OK<br>İptal: Sağ tuş</div></div>
+ </div>
+ <div id="sets" class="scr hide">
+  <div class="ph"><span>Ayarlar</span></div>
+  <div id="slist" class="lst"></div>
+  <input id="kin" type="text" class="hide" autocomplete="off" spellcheck="false">
+  <div class="pad small" id="shelp"></div>
+ </div>
+ <div id="help" class="scr hide">
+  <div class="ph"><span>Yardım</span></div>
+  <div class="pad txt" id="htext"></div>
+ </div>
+</div>
+<div id="menu" class="hide"><div id="mlist" class="lst"></div></div>
+<div id="toast" class="hide"></div>
+<div id="sk"><span id="skl">Menü</span><span id="skc"></span><span id="skr"></span></div>
+<script src="app.js?v=100"></script>
+</body></html>
