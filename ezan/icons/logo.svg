@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
- <stop offset="0" stop-color="#00A651"/><stop offset=".45" stop-color="#18B85A"/><stop offset=".72" stop-color="#FFC21A"/><stop offset="1" stop-color="#FF7A00"/></linearGradient>
-<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6B0"/><stop offset=".6" stop-color="#FFD000"/><stop offset="1" stop-color="#FF9800"/></radialGradient>
+ <stop offset="0" stop-color="#0E5E3E"/><stop offset=".45" stop-color="#1F7A50"/><stop offset=".74" stop-color="#C9A04A"/><stop offset="1" stop-color="#C47A3A"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FBEBC0"/><stop offset=".6" stop-color="#EDC363"/><stop offset="1" stop-color="#D99A45"/></radialGradient>
 <mask id="hl"><rect width="100" height="100" fill="#fff"/><circle cx="43.4" cy="19" r="8.2" fill="#000"/></mask>
 <clipPath id="cl"><rect width="100" height="100" rx="20"/></clipPath>
 </defs>
 <g clip-path="url(#cl)">
 <rect width="100" height="100" fill="url(#sky)"/>
-<g fill="#FFE36B" opacity=".35"><path d="M50 78L-9.9 81.6L-9.9 74.4z"/><path d="M50 78L-8.8 66.0L-6.9 59.0z"/><path d="M50 78L-3.7 51.2L-0.1 44.9z"/><path d="M50 78L5.1 38.2L10.2 33.1z"/><path d="M50 78L16.9 27.9L23.2 24.3z"/><path d="M50 78L31.0 21.1L38.0 19.2z"/><path d="M50 78L46.4 18.1L53.6 18.1z"/><path d="M50 78L62.0 19.2L69.0 21.1z"/><path d="M50 78L76.8 24.3L83.1 27.9z"/><path d="M50 78L89.8 33.1L94.9 38.2z"/><path d="M50 78L100.1 44.9L103.7 51.2z"/><path d="M50 78L106.9 59.0L108.8 66.0z"/><path d="M50 78L109.9 74.4L109.9 81.6z"/></g>
+<g fill="#F3D98E" opacity=".16"><path d="M50 78L-9.9 81.6L-9.9 74.4z"/><path d="M50 78L-8.8 66.0L-6.9 59.0z"/><path d="M50 78L-3.7 51.2L-0.1 44.9z"/><path d="M50 78L5.1 38.2L10.2 33.1z"/><path d="M50 78L16.9 27.9L23.2 24.3z"/><path d="M50 78L31.0 21.1L38.0 19.2z"/><path d="M50 78L46.4 18.1L53.6 18.1z"/><path d="M50 78L62.0 19.2L69.0 21.1z"/><path d="M50 78L76.8 24.3L83.1 27.9z"/><path d="M50 78L89.8 33.1L94.9 38.2z"/><path d="M50 78L100.1 44.9L103.7 51.2z"/><path d="M50 78L106.9 59.0L108.8 66.0z"/><path d="M50 78L109.9 74.4L109.9 81.6z"/></g>
 <circle cx="50" cy="78" r="34" fill="url(#sun)"/>
-<circle cx="40.5" cy="19" r="10.2" fill="#FFD000" mask="url(#hl)"/>
-<path d="M49.40 19.00L53.18 17.68L53.27 13.67L55.70 16.86L59.53 15.71L57.25 19.00L59.53 22.29L55.70 21.14L53.27 24.33L53.18 20.32z" fill="#FFD000"/>
-<g fill="#06452A">
+<circle cx="40.5" cy="19" r="10.2" fill="#E9BC4F" mask="url(#hl)"/>
+<path d="M49.40 19.00L53.18 17.68L53.27 13.67L55.70 16.86L59.53 15.71L57.25 19.00L59.53 22.29L55.70 21.14L53.27 24.33L53.18 20.32z" fill="#E9BC4F"/>
+<g fill="#0B3A27">
  <rect x="19.3" y="30" width="3.4" height="50"/><path d="M18.900000000000002 30L21 19L23.099999999999998 30z"/><rect x="17.900000000000002" y="35" width="6.199999999999999" height="2"/><rect x="17.900000000000002" y="45" width="6.199999999999999" height="2"/><rect x="17.900000000000002" y="55" width="6.199999999999999" height="2"/><rect x="20.5" y="15" width="1" height="4"/><rect x="77.3" y="30" width="3.4" height="50"/><path d="M76.89999999999999 30L79 19L81.10000000000001 30z"/><rect x="75.89999999999999" y="35" width="6.199999999999999" height="2"/><rect x="75.89999999999999" y="45" width="6.199999999999999" height="2"/><rect x="75.89999999999999" y="55" width="6.199999999999999" height="2"/><rect x="78.5" y="15" width="1" height="4"/>
  <rect x="24" y="64" width="52" height="16"/>
  <path d="M26 64a7.5 7.5 0 0 1 15 0z"/><path d="M59 64a7.5 7.5 0 0 1 15 0z"/>
@@ -23,7 +23,7 @@
  <path d="M29 72a3.2 3.2 0 0 1 6.4 0zM64.6 72a3.2 3.2 0 0 1 6.4 0z"/>
  <rect x="0" y="80" width="100" height="20"/>
 </g>
-<g fill="#FFD000"><rect x="29" y="72" width="2.4" height="5" rx="1.2"/><rect x="33.5" y="72" width="2.4" height="5" rx="1.2"/><rect x="64.1" y="72" width="2.4" height="5" rx="1.2"/><rect x="68.6" y="72" width="2.4" height="5" rx="1.2"/><path d="M47 80v-6.5a3 3 0 0 1 6 0v6.5z"/></g>
-<rect x="0" y="80" width="100" height="2.4" fill="#FFD000"/>
+<g fill="#E9BC4F"><rect x="29" y="72" width="2.4" height="5" rx="1.2"/><rect x="33.5" y="72" width="2.4" height="5" rx="1.2"/><rect x="64.1" y="72" width="2.4" height="5" rx="1.2"/><rect x="68.6" y="72" width="2.4" height="5" rx="1.2"/><path d="M47 80v-6.5a3 3 0 0 1 6 0v6.5z"/></g>
+<rect x="0" y="80" width="100" height="2.4" fill="#E9BC4F"/>
 </g>
 </svg>
