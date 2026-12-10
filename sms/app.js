@@ -147,10 +147,14 @@ function toB64(b,ty,cb){function dataUrl(bl,mt){var g=new FileReader();g.onload=
   if(o)dataUrl(new Blob([o],{type:'audio/ogg'}),'audio/ogg');else dataUrl(b,'audio/webm')};f.readAsArrayBuffer(b)}
 
 /* ---------- Gemini: sesi yazıya dök ---------- */
-var SYS='Sen bir sesli yazma (dikte) aracısın. Gelen sesi, kişinin söylediği gibi Türkçe yazıya dök. '+
- 'Noktalama ve büyük harfleri doğru koy. Kişi "virgül", "nokta", "soru işareti", "ünlem", "yeni satır" derse o işareti koy, kelimeyi yazma. '+
- 'Sadece yazıya dökülmüş metni ver: açıklama, tırnak, başlık ya da "Metin:" gibi ekler yazma, cevap verme, soruyu yanıtlama. '+
- 'Ses boşsa ya da konuşma anlaşılmıyorsa yalnızca [anlaşılmadı] yaz.';
+var SYS='Sen tuşlu telefonda SMS yazdıran bir sesli yazma (dikte) aracısın. Gelen Türkçe sesi dinle ve JSON döndür.\n'+
+ '- "kisi": Kişi mesajın kime gideceğini söylediyse (ör. "Ahmet Kaya\'ya ... yaz", "anneme yaz", "Ali\'ye mesaj at") o ismi YALNIZCA yönelme ekini atarak yaz: "Ahmet Kaya\'ya" -> "Ahmet Kaya", "Ali\'ye" -> "Ali", "anneme" -> "Annem", "Mehmet abiye" -> "Mehmet abi". Kimse söylenmediyse boş bırak.\n'+
+ '- "mesaj": Gönderilecek mesajın kendisi; söylendiği gibi, birinci ağızdan. "yaz", "gönder", "yolla", "mesaj at", "de ki", "diye" gibi komut sözlerini ve kişi adını mesaja katma. Sayıları rakamla yaz (3000 TL). Noktalama ve büyük harfi doğru koy. "virgül", "nokta", "soru işareti", "yeni satır" denirse işaretini koy.\n'+
+ '- "gonder": Kişi "gönder", "yolla" ya da "at" dediyse true, yoksa false.\n'+
+ '- "anlasilmadi": Ses boşsa ya da konuşma anlaşılmıyorsa true.\n'+
+ 'Örnek: "Ahmet Kaya\'ya 3000 TL harcadım yaz gönder" -> {"kisi":"Ahmet Kaya","mesaj":"3000 TL harcadım.","gonder":true,"anlasilmadi":false}. '+
+ 'Örnek: "akşam geliyorum" -> {"kisi":"","mesaj":"Akşam geliyorum.","gonder":false,"anlasilmadi":false}. Soruları yanıtlama, sadece yazıya dök.';
+var SCHEMA={type:'OBJECT',properties:{kisi:{type:'STRING'},mesaj:{type:'STRING'},gonder:{type:'BOOLEAN'},anlasilmadi:{type:'BOOLEAN'}},required:['kisi','mesaj','gonder','anlasilmadi']};
 function thinkCfg(m){if(/gemini-(3|flash-latest|flash-lite-latest)/.test(m))return{thinkingLevel:'minimal'};return null}
 function xpost(url,body,cb){var x;try{x=new XMLHttpRequest({mozSystem:true})}catch(e){x=new XMLHttpRequest()}
  var done=false;function fin(e,v){if(done)return;done=true;cb(e,v)}
@@ -164,7 +168,7 @@ function errText(e){if(!e)return'Bilinmeyen hata';
  if(e.status===429)return'Ücretsiz kullanım sınırı doldu, biraz sonra tekrar deneyin.';
  return'Sunucu hatası ('+e.status+'). Biraz sonra tekrar deneyin.'}
 function gemini(contents,cb){
- function run(m,tried){var gc={maxOutputTokens:800,temperature:0},tc=thinkCfg(m);if(tc)gc.thinkingConfig=tc;
+ function run(m,tried){var gc={maxOutputTokens:800,temperature:0,responseMimeType:'application/json',responseSchema:SCHEMA},tc=thinkCfg(m);if(tc)gc.thinkingConfig=tc;
   var body={systemInstruction:{parts:[{text:SYS}]},contents:contents,generationConfig:gc},url=API+encodeURIComponent(m)+':generateContent';
   xpost(url,body,function(e,v){
    if(e&&e.status===400&&tc&&/thinking/i.test(e.msg)){delete gc.thinkingConfig;return xpost(url,body,after)}
@@ -174,12 +178,43 @@ function gemini(contents,cb){
  function done(e,v){if(e)return cb(errText(e));var t='';try{var p=v.candidates[0].content.parts;for(var i=0;i<p.length;i++)if(p[i].text&&!p[i].thought)t+=p[i].text}catch(x){}
   cb(null,t)}}
 function busy(on){BUSY=on;$('wait').className=on?'':'hide';sk()}
+function parseRes(t){var o=null;t=String(t||'');
+ try{o=JSON.parse(t)}catch(e){var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{o=JSON.parse(t.slice(a,b+1))}catch(e2){o=null}}}
+ if(!o||typeof o!=='object')o={kisi:'',mesaj:t,gonder:false,anlasilmadi:false};
+ o.kisi=trim(o.kisi||'').replace(/['’]\s*$/,'');o.mesaj=trim(String(o.mesaj||'').replace(/^["“]|["”]$/g,''));
+ if(/^\[?anlaşılmadı\]?\.?$/i.test(o.mesaj))o.anlasilmadi=true;
+ return o}
 function transcribe(mt,b64){busy(true);
  gemini([{role:'user',parts:[{inlineData:{mimeType:mt,data:b64}},{text:'Bu sesi yazıya dök.'}]}],function(err,t){busy(false);
   if(err){toast(err,4000);return focusHome()}
-  t=trim(String(t||'').replace(/^["“]|["”]$/g,''));
-  if(!t||/^\[?anlaşılmadı\]?\.?$/i.test(t)){toast('Ses anlaşılmadı, tekrar deneyin',3000);return focusHome()}
-  FOC=1;focusHome();insertText(t,true);toast('Eklendi. Düzeltmek için yazabilirsiniz.')})}
+  var o=parseRes(t);
+  if(o.anlasilmadi||(!o.mesaj&&!o.kisi)){toast('Ses anlaşılmadı, tekrar deneyin',3000);return focusHome()}
+  if(o.kisi){LAST={old:$('msg').value};if(o.mesaj){$('msg').value=o.mesaj}FOC=1;count();return findPerson(o.kisi,o.gonder&&!!o.mesaj)}
+  FOC=1;focusHome();insertText(o.mesaj,true);
+  if(o.gonder&&TO)return send();
+  toast('Eklendi. Düzeltmek için yazabilirsiniz.')})}
+
+/* ---------- söylenen ismi rehberde bul ---------- */
+function lev(a,b){if(a===b)return 0;var m=a.length,n=b.length,i,j,p=[],c;for(j=0;j<=n;j++)p[j]=j;
+ for(i=1;i<=m;i++){c=[i];for(j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));p=c}return p[n]}
+function tokOk(q,c){if(c.indexOf(q)===0)return true;if(q.length>=4&&c.length>=3&&q.indexOf(c)===0&&q.length-c.length<=3)return true;
+ return q.length>=4&&c.length>=4&&lev(q,c.slice(0,q.length+1))<=1||q.length>=4&&lev(q,c)<=1}
+function matchName(spoken){var q=fold(spoken).replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(x){return x}),byName={},list=[],exact=[],i,k;
+ if(!q.length)return[];
+ for(i=0;i<CON.length;i++){var c=CON[i],key=fold(c.n);if(!byName[key]){byName[key]={n:c.n,nums:[]};list.push(byName[key])}byName[key].nums.push(c)}
+ var res=[];
+ for(i=0;i<list.length;i++){var ct=fold(list[i].n).replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(x){return x}),all=true;
+  for(k=0;k<q.length;k++){var hit=false;for(var m=0;m<ct.length;m++)if(tokOk(q[k],ct[m])){hit=true;break}if(!hit){all=false;break}}
+  if(all){res.push(list[i]);if(ct.join(' ')===q.join(' '))exact.push(list[i])}}
+ return exact.length?exact:res}
+function choose(c,thenSend){TO={n:c.n,num:c.num};drawTo();FOC=1;focusHome();count();
+ if(thenSend)return send();
+ toast((c.n||c.num)+' seçildi'+(trim($('msg').value)?'. Göndermek için Sağ tuş':'. Mesajı söyleyin'),3000)}
+function findPerson(name,thenSend){loadContacts(function(){var r=matchName(name),i,j,it=[];
+ if(!r.length){openRehber(thenSend,name,'“'+name+'” rehberde bulunamadı. Listeden seçin ya da numara yazın.');return}
+ for(i=0;i<r.length;i++)for(j=0;j<r[i].nums.length;j++)(function(c){it.push([c.n,function(){choose(c,thenSend)},c.num+(c.ty?' · '+c.ty:'')])})(r[i].nums[j]);
+ if(it.length===1)return choose(r[0].nums[0],thenSend);
+ focusHome();openMenu(r.length>1?'Hangi '+name+'? ('+r.length+' kişi)':r[0].n+': hangi numara?',it)})}
 
 /* ---------- pano (uygulama içi kopyala / yapıştır) ---------- */
 function copyText(t){lset('sms.pano',t);
@@ -213,7 +248,7 @@ function loadContacts(cb){if(CON)return cb();var mc=navigator.mozContacts;CON=[]
   try{c.continue()}catch(e){cb()}};
  c.onerror=function(){toast('Rehbere erişilemedi');cb()}}
 function fold(s){return String(s).toLowerCase().replace(/\u0307/g,'').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c')}
-function openRehber(thenSend){RH.thenSend=!!thenSend;show('rehber');$('rq').value='';RH.sel=0;$('rlist').innerHTML='<div class="it">Rehber yükleniyor…</div>';
+function openRehber(thenSend,q,note){RH.thenSend=!!thenSend;show('rehber');$('rq').value=q||'';RH.sel=0;$('rnote').textContent=note||'';$('rnote').className=note?'':'hide';$('rlist').innerHTML='<div class="it">Rehber yükleniyor…</div>';
  loadContacts(function(){drawRehber();try{$('rq').focus()}catch(e){}})}
 function drawRehber(){var q=trim($('rq').value),f=fold(q),dig=q.replace(/[^0-9+]/g,''),it=[],i,son=lget('sms.son',[]);
  if(dig.length>=3&&/^[0-9+\s()-]+$/.test(q))it.push({n:'',num:dig,lab:'Numara: '+dig});
@@ -288,11 +323,12 @@ function setsKey(k,e){if(ST.edit){if(k==='Enter'){e.preventDefault();saveKey()}e
 function saveKey(){SET.key=$('kin').value.replace(/\s+/g,'');saveSet();ST.edit=null;try{$('kin').blur()}catch(e){}drawSets();toast(SET.key?'Anahtar kaydedildi':'Anahtar silindi')}
 
 /* ---------- yardım ---------- */
-function openHelp(){$('htext').innerHTML='<p><b>Sesli SMS</b> 1.0 – konuşarak SMS yazın.</p>'+
+function openHelp(){$('htext').innerHTML='<p><b>Sesli SMS</b> 1.1 – konuşarak SMS yazın.</p>'+
  '<p><b>OK:</b> konuşmaya başla. Bitince yine <b>OK</b>. Söyledikleriniz yazıya dönüşüp mesaja eklenir. Sonra tuşlarla düzeltebilirsiniz.</p>'+
  '<p>"virgül", "nokta", "soru işareti", "yeni satır" diyerek işaret koyabilirsiniz.</p>'+
  '<p><b>Sağ tuş (Gönder):</b> telefonun Mesajlar uygulaması mesajla birlikte açılır, orada Gönder\'e basın. Mesaj normal SMS olarak gider, SMS paketinizden düşer. Fotoğraf ya da sesli mesaj gönderilmez.</p>'+
  '<p><b>Kime:</b> yukarı ok ile Kime satırına çıkıp OK\'a basın; rehberden seçin ya da numara yazın.</p>'+
+ '<p><b>Sesle kişi seçme:</b> "Ahmet Kaya\'ya 3000 TL harcadım yaz gönder" deyin: Ahmet Kaya rehberden bulunur, mesaj "3000 TL harcadım." olur ve Mesajlar açılır. Aynı isimde birden çok kişi varsa liste çıkar, siz seçersiniz. "gönder" demezseniz sadece hazırlanır.</p>'+
  '<p><b>Kopyala/Yapıştır:</b> Menü\'den. Pano bu uygulamanın içindedir.</p>'+
  '<p><b>SMS sayısı:</b> ğ, ş, ı, ç gibi harfler varsa 1 SMS 70 harftir. Menü > Türkçe harfler: sadeleştir seçilirse 160 harf sığar.</p>';
  show('help');$('help').scrollTop=0}
@@ -322,7 +358,7 @@ D.addEventListener('keydown',function(e){var k=KA[e.key]||e.key;
 });
 $('msg').addEventListener('input',function(){LAST=null;count()});
 $('msg').addEventListener('focus',function(){if(scr==='home'&&!ovl&&FOC!==1){FOC=1;$('to').className='row';sk()}});
-$('rq').addEventListener('input',function(){RH.sel=0;drawRehber()});
+$('rq').addEventListener('input',function(){RH.sel=0;$('rnote').className='hide';drawRehber()});
 
 /* ---------- başlat ---------- */
 var dr=lget('sms.draft',null);if(dr){TO=dr.to||null;$('msg').value=dr.t||''}
