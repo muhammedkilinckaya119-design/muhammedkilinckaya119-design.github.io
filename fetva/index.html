@@ -3,14 +3,14 @@
 <meta name="viewport" content="width=device-width,user-scalable=no">
 <meta name="theme-color" content="#5A3A1E">
 <link rel="icon" href="icons/112.png">
-<link rel="stylesheet" href="style.css?v=101"></head>
+<link rel="stylesheet" href="style.css?v=110"></head>
 <body>
 <div id="main">
  <div id="home" class="scr">
   <div class="ph"><span>Fetva Arşivi</span><small id="hst"></small></div>
   <div id="devam" class="hide"></div>
   <textarea id="q" rows="3" placeholder="Sorunuzu yazın" autocomplete="off"></textarea>
-  <div id="hbtn"><div id="bsor" class="b">Sor</div><div id="bmic" class="b hide">🎤 Sesle sor</div></div>
+  <div id="hbtn"><div id="bsor" class="b">Sor</div><div id="bkon" class="b">Konular</div><div id="bmic" class="b hide">🎤 Sesle sor</div></div>
   <div class="sec" id="slab">Son sorular</div>
   <div id="recent" class="lst"></div>
  </div>
@@ -27,6 +27,19 @@
   <input id="hq" type="text" placeholder="Geçmişte ara…" autocomplete="off">
   <div id="hlist" class="lst"></div>
  </div>
+ <div id="kon" class="scr hide">
+  <div class="ph"><span>Konular</span><small id="kcnt"></small></div>
+  <input id="kq" type="text" placeholder="Başlıklarda ara…" autocomplete="off">
+  <div id="klist" class="lst"></div>
+ </div>
+ <div id="vl" class="scr hide">
+  <div class="ph"><span id="vlt">Videolar</span><small id="vlc"></small></div>
+  <div id="vlist" class="lst"></div>
+ </div>
+ <div id="vid" class="scr hide">
+  <div class="ph"><span>Video</span><small id="vpg"></small></div>
+  <div id="vbody"></div>
+ </div>
  <div id="sets" class="scr hide">
   <div class="ph"><span>Ayarlar</span></div>
   <div id="slist" class="lst"></div>
@@ -41,5 +54,5 @@
 <div id="menu" class="hide"><div id="mlist" class="lst"></div></div>
 <div id="toast" class="hide"></div>
 <div id="sk"><span id="skl">Menü</span><span id="skc"></span><span id="skr"></span></div>
-<script src="app.js?v=101"></script>
+<script src="app.js?v=110"></script>
 </body></html>

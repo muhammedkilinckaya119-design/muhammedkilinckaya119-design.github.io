@@ -9,7 +9,7 @@ function $(i){return D.getElementById(i)}
 var NATIVE=window.FetvaNative||null;                       // Android kabuğu
 var KAI=!NATIVE&&(/KAIOS/i.test(navigator.userAgent)||!!navigator.mozApps&&!!navigator.mozSetMessageHandler);
 var TOUCH=!!NATIVE;
-var VER='1.0.1';
+var VER='1.1.0';
 var DEF_SRV='https://fetvaarsivi.pythonanywhere.com';
 var MAXH=300,TIMEOUT=120000;
 var ERR_RE=/^(Gemini (hatası|şu an çok yoğun|API anahtarı)|Bugünkü ücretsiz Gemini hakkı|Gemini'ye bağlanılamadı|Sunucu Gemini'ye bağlanamadı|Boş cevap geldi|Bu soruya cevap verilemedi)/;
@@ -83,7 +83,7 @@ function linkAd(k){var u=k.u,t=k.t;
 
 /* ---------- ağ ---------- */
 var REQ=null,rid=0;
-window.FETVA_cb=function(id,st,body){var o=REQ;if(!o||String(o.id)!==String(id))return;done(o,+st,body)};
+window.FETVA_cb=function(id,st,body){if(String(id).charAt(0)==='g'){var g=GQ[id];if(g)g(+st,body);return}var o=REQ;if(!o||String(o.id)!==String(id))return;done(o,+st,body)};
 function post(o,body){var url=srv()+'/';
  if(NATIVE){try{NATIVE.post(String(o.id),url,body,TIMEOUT);return}catch(e){}}
  var x;try{x=KAI?new XMLHttpRequest({mozSystem:true}):new XMLHttpRequest()}catch(e){x=new XMLHttpRequest()}
@@ -142,18 +142,18 @@ window.FETVA_heard=function(t){t=trim(t);if(!t)return toast('Ses anlaşılamadı
 
 /* ---------- ekranlar ---------- */
 var scr='home',ovl=null,CTX=null,from='home';
-function show(id){var a=['home','wait','ans','hist','sets','help'];for(var i=0;i<a.length;i++)$(a[i]).className='scr'+(a[i]===id?'':' hide');
+function show(id){var a=['home','wait','ans','hist','sets','help','kon','vl','vid'];for(var i=0;i<a.length;i++)$(a[i]).className='scr'+(a[i]===id?'':' hide');
  if(id!=='ans')stopSpeak();scr=id;if(id==='home')drawHome();sk()}
 function hdr(){$('hst').textContent=SET.say?SET.say+' video':''}
 function fsz(){D.body.className=(TOUCH?'touch ':'')+'f'+SET.fs}
 
 /* ana ekran: odak sırası q, sor, (mic), son sorular */
 var HM={f:0,list:[]};
-function hItems(){var a=['q','sor'];if(NATIVE)a.push('mic');for(var i=0;i<Math.min(H.length,5);i++)a.push(i);return a}
+function hItems(){var a=['q','sor','kon'];if(NATIVE)a.push('mic');for(var i=0;i<Math.min(H.length,5);i++)a.push(i);return a}
 function drawHome(){hdr();var it=hItems();HM.list=it;if(HM.f>=it.length)HM.f=it.length-1;
  var d=$('devam');if(CTX){d.innerHTML='<b>Devam sorusu:</b> '+esc(CTX.q.slice(0,90))+'<br><small>İptal: '+(TOUCH?'Geri':'Sağ tuş')+'</small>';d.className=''}else d.className='hide';
  var cur=it[HM.f];
- $('q').className=cur==='q'?'sel':'';$('bsor').className='b'+(cur==='sor'?' sel':'');
+ $('q').className=cur==='q'?'sel':'';$('bsor').className='b'+(cur==='sor'?' sel':'');$('bkon').className='b'+(cur==='kon'?' sel':'');
  $('bmic').className='b'+(NATIVE?'':' hide')+(cur==='mic'?' sel':'');
  $('q').placeholder=CTX?'Devam sorunuzu yazın':'Sorunuzu yazın';
  var h='';for(var i=0;i<Math.min(H.length,5);i++)h+='<div class="it'+(cur===i?' sel':'')+'" data-i="'+i+'"><small>'+tarih(H[i].t)+'</small>'+esc(H[i].q)+'</div>';
@@ -162,7 +162,7 @@ function drawHome(){hdr();var it=hItems();HM.list=it;if(HM.f>=it.length)HM.f=it.
  $('recent').innerHTML=h;
  if(cur==='q'){if(KAI)try{$('q').focus()}catch(e){}}else try{$('q').blur()}catch(e){}
  var se=$('recent').querySelector('.sel');if(se&&se.scrollIntoView)try{se.scrollIntoView(false)}catch(e){}
- if(cur==='q'||cur==='sor')$('home').scrollTop=0;sk()}
+ if(cur==='q'||cur==='sor'||cur==='kon')$('home').scrollTop=0;sk()}
 function submit(){var q=trim($('q').value).replace(/\s+/g,' ');
  if(q.length<3){toast('Önce sorunuzu yazın');HM.f=0;drawHome();if(!KAI)try{$('q').focus()}catch(e){}return}
  try{$('q').blur()}catch(e){}ask(q.slice(0,600),CTX)}
@@ -174,7 +174,7 @@ function homeKey(k,e){var it=HM.list,cur=it[HM.f],ta=$('q');
   if(cur==='q'){if(KAI){if(trim(ta.value)){e.preventDefault();submit()}return}
    if(TOUCH){e.preventDefault();submit()}return} // Cloud Phone: OK yazı ekranını açar
   e.preventDefault();
-  if(cur==='sor')submit();else if(cur==='mic')listen();else openAns(H[cur],'home')}}
+  if(cur==='sor')submit();else if(cur==='kon')openKon();else if(cur==='mic')listen();else openAns(H[cur],'home')}}
 function listen(){if(!NATIVE)return;try{NATIVE.listen()}catch(e){toast('Sesle sorma açılamadı')}}
 
 /* cevap ekranı */
@@ -202,6 +202,114 @@ function openLink(u){
 function share(h){var t=h.q+'\n\n'+h.a;
  if(NATIVE){try{NATIVE.share(t)}catch(e){}return}
  if(KAI)try{new window.MozActivity({name:'new',data:{type:'websms/sms',number:'',body:t.slice(0,600)}})}catch(e){toast('SMS açılamadı')}}
+
+/* ---------- konular (yapay zekâ kullanmaz, hak harcamaz) ---------- */
+var GQ={},gid=0;
+function api(path,params,cb){
+ if(!SET.kod){toast('Önce erişim kodunu girin',3000);openSets('kod');return false}
+ var id='g'+(++gid),url=srv()+path,body='kod='+enc(SET.kod);
+ for(var p in params)if(params.hasOwnProperty(p))body+='&'+p+'='+enc(params[p]);
+ GQ[id]=function(st,t){if(!GQ[id])return;delete GQ[id];var r=null;try{r=JSON.parse(t)}catch(e){}
+  if(st===200&&r&&!r.hata)return cb(null,r);
+  cb(r&&r.hata?r.hata:st===-1?'Sunucu zamanında cevap vermedi. Tekrar deneyin.':!st?'Sunucuya bağlanılamadı. İnternet bağlantısını kontrol edin.':
+   st===404?'Sunucuda Konular bölümü yok: sunucudaki app.py dosyasının yenisi yüklenmeli.':'Sunucu '+st+' hatası verdi.')};
+ if(NATIVE){try{NATIVE.post(id,url,body,30000);return true}catch(e){}}
+ var x;try{x=KAI?new XMLHttpRequest({mozSystem:true}):new XMLHttpRequest()}catch(e){x=new XMLHttpRequest()}
+ x.open('POST',url,true);x.timeout=30000;
+ x.setRequestHeader('Content-Type','application/x-www-form-urlencoded');
+ x.onload=function(){var f=GQ[id];if(f)f(x.status,x.responseText)};
+ x.onerror=function(){var f=GQ[id];if(f)f(0,'')};x.ontimeout=function(){var f=GQ[id];if(f)f(-1,'')};
+ x.send(body);return true}
+function hataHtml(m){return'<div class="err">'+esc(m)+'</div><div class="none">Tekrar denemek için '+(TOUCH?'buraya dokunun':'OK\'a basın')+'</div>'}
+
+/* konu listesi: sel -1 = arama kutusu */
+var KN={sel:0,rows:null,err:'',yuk:false};
+function openKon(){$('kq').value='';show('kon');if(!KN.rows&&!KN.yuk)loadKon();else drawKon()}
+function loadKon(){KN.err='';KN.yuk=true;drawKon();
+ if(!api('/api/konular',{},function(e,r){KN.yuk=false;if(e){KN.err=e}else{KN.rows=r.k||[];KN.err='';if(KN.sel<0&&!trim($('kq').value))KN.sel=0;
+   if(r.say&&String(r.say)!==SET.say){SET.say=String(r.say);saveSet();hdr()}}
+  if(scr==='kon')drawKon()}))KN.yuk=false}
+function drawKon(){var h='',r=KN.rows||[],i;
+ if(KN.sel>=r.length)KN.sel=r.length-1;if(KN.sel<-1)KN.sel=-1;
+ $('kcnt').textContent=SET.say?SET.say+' video':'';
+ $('kq').className=KN.sel<0?'sel':'';
+ if(KN.yuk)h='<div class="none">Yükleniyor…</div>';
+ else if(KN.err)h=hataHtml(KN.err);
+ else{for(i=0;i<r.length;i++)h+='<div class="it'+(i===KN.sel?' sel':'')+'" data-i="'+i+'"><small>'+r[i][2]+'</small>'+esc(r[i][1])+'</div>';
+  if(r.length)h+='<div class="none">Bir video birden fazla konuda görünebilir. Yukarıdaki kutuya yazıp başlıklarda arayabilirsiniz.</div>'}
+ $('klist').innerHTML=h;
+ if(KN.sel<0){if(KAI)try{$('kq').focus()}catch(e){}}else{try{$('kq').blur()}catch(e){}var s=$('klist').querySelector('.sel');if(s&&s.scrollIntoView)try{s.scrollIntoView(false)}catch(e){}}
+ sk()}
+function konAra(){var q=trim($('kq').value);if(q.length<2){toast('Aramak için en az 2 harf yazın');return}
+ try{$('kq').blur()}catch(e){}openVL({ara:q},'"'+q+'"')}
+function konKey(k,e){var n=KN.rows?KN.rows.length:0;
+ if(k==='ArrowDown'){e.preventDefault();if(KN.sel<n-1){KN.sel++;drawKon()}return}
+ if(k==='ArrowUp'){if(KN.sel<0)return;e.preventDefault();KN.sel--;drawKon();return}
+ if(k==='Enter'){
+  if(KN.sel<0){if(KAI||TOUCH){e.preventDefault();if(trim($('kq').value))konAra();else if(n){KN.sel=0;drawKon()}}return}
+  e.preventDefault();konSec()}}
+function konSec(){if(KN.err||!KN.rows){loadKon();return}var r=KN.rows[KN.sel];if(r)openVL({k:r[0]},r[1])}
+
+/* video listesi */
+var VL={q:null,ad:'',rows:[],top:0,s:0,devam:false,sel:0,err:'',yuk:false,tok:0};
+function openVL(q,ad){VL.q=q;VL.ad=ad;VL.rows=[];VL.top=0;VL.s=0;VL.devam=false;VL.sel=0;show('vl');loadVL(0)}
+function loadVL(s){var tok=++VL.tok,p={s:s};for(var k in VL.q)if(VL.q.hasOwnProperty(k))p[k]=VL.q[k];
+ VL.err='';VL.yuk=true;drawVL();
+ if(!api('/api/konular',p,function(e,r){if(tok!==VL.tok)return;VL.yuk=false;
+  if(e)VL.err=e;else{VL.rows=VL.rows.concat(r.v||[]);VL.top=r.top||0;VL.s=r.s||0;VL.devam=!!r.devam}
+  if(scr==='vl')drawVL()}))VL.yuk=false}
+function vlN(){return VL.rows.length+(VL.devam&&!VL.yuk?1:0)}
+function drawVL(){var h='',i,n=vlN();if(VL.sel>=n)VL.sel=n-1;if(VL.sel<0)VL.sel=0;
+ $('vlt').textContent=VL.ad;$('vlc').textContent=VL.top?VL.top+' video':'';
+ for(i=0;i<VL.rows.length;i++){var v=VL.rows[i];h+='<div class="it'+(i===VL.sel?' sel':'')+'" data-i="'+i+'">'+esc(v[1])+'</div>'}
+ if(VL.devam&&!VL.yuk)h+='<div class="it more'+(VL.sel===VL.rows.length?' sel':'')+'" data-i="'+VL.rows.length+'">Daha fazla ('+(VL.top-VL.rows.length)+' video daha)</div>';
+ if(VL.yuk)h+='<div class="none">Yükleniyor…</div>';
+ else if(VL.err)h+=hataHtml(VL.err);
+ else if(!VL.rows.length)h='<div class="none">'+(VL.q&&VL.q.ara?'Başlığında bu kelimeler geçen video yok.':'Bu konuda video yok.')+'</div>';
+ $('vlist').innerHTML=h;var s=$('vlist').querySelector('.sel');if(s&&s.scrollIntoView)try{s.scrollIntoView(false)}catch(e){}
+ sk()}
+function vlSec(){if(VL.yuk)return;if(VL.err){VL.err='';loadVL(VL.rows.length?VL.s+1:0);return}
+ if(VL.sel===VL.rows.length&&VL.devam){loadVL(VL.s+1);return}
+ var v=VL.rows[VL.sel];if(v)openVid(v[0],0)}
+function vlKey(k,e){var n=vlN();
+ if(k==='ArrowDown'){e.preventDefault();if(VL.sel<n-1){VL.sel++;drawVL()}return}
+ if(k==='ArrowUp'){e.preventDefault();if(VL.sel>0){VL.sel--;drawVL()}return}
+ if(k==='Enter'){e.preventDefault();vlSec()}}
+
+/* video ekranı: tam metin, sayfa sayfa */
+var VD={n:-1,v:null,sel:-1,btn:[],err:'',yuk:false,tok:0};
+function openVid(n,s){VD.n=n;VD.sel=-1;show('vid');loadVid(s)}
+function loadVid(s){var tok=++VD.tok;VD.err='';VD.yuk=true;drawVid();
+ if(!api('/api/v/'+VD.n,{s:s},function(e,r){if(tok!==VD.tok)return;VD.yuk=false;
+  if(e)VD.err=e;else{VD.v=r;VD.sel=-1}
+  if(scr==='vid'){drawVid();$('vid').scrollTop=0}}))VD.yuk=false}
+function drawVid(){var v=VD.v,x='';VD.btn=[];
+ if(VD.yuk){$('vbody').innerHTML='<div class="none">Yükleniyor…</div>';$('vpg').textContent='';sk();return}
+ if(VD.err||!v||v.n!==VD.n){$('vbody').innerHTML=hataHtml(VD.err||'Video açılamadı.');$('vpg').textContent='';sk();return}
+ $('vpg').textContent=v.sn>1?(v.s+1)+'/'+v.sn:'';
+ x+='<div class="aq">'+esc(v.baslik)+'</div><div class="small">'+esc(v.hoca)+(v.tarih?' · '+esc(v.tarih):'')+'</div>';
+ x+='<div class="ah">Konuşmanın yazısı'+(v.sn>1?' ('+(v.s+1)+'/'+v.sn+')':'')+'</div>';
+ x+='<div class="ac">'+esc(v.metin||'(Bu videonun yazısı yok)')+'</div>';
+ if(v.s+1<v.sn)VD.btn.push(['ileri','Devamı ▶ ('+(v.s+2)+'/'+v.sn+')']);
+ if(v.s>0)VD.btn.push(['geri','◀ Önceki bölüm']);
+ VD.btn.push(['sor','? Bu konuda soru sor']);
+ if(v.url)VD.btn.push(['yt','▶ YouTube\'da aç']);
+ for(var i=0;i<VD.btn.length;i++)x+='<a class="src'+(i===VD.sel?' sel':'')+'" href="#" data-i="'+i+'">'+esc(VD.btn[i][1])+'</a>';
+ x+='<div class="ak">'+FOOT+'</div>';
+ $('vbody').innerHTML=x;sk()}
+function vidSel(){var s=$('vbody').querySelectorAll('.src');for(var i=0;i<s.length;i++)s[i].className='src'+(i===VD.sel?' sel':'');
+ if(VD.sel>=0&&s[VD.sel]&&s[VD.sel].scrollIntoView)try{s[VD.sel].scrollIntoView(false)}catch(e){}sk()}
+function vidAct(i){var b=VD.btn[i],v=VD.v;if(!b||!v)return;
+ if(b[0]==='ileri')loadVid(v.s+1);
+ else if(b[0]==='geri')loadVid(v.s-1);
+ else if(b[0]==='yt')openLink(v.url);
+ else if(b[0]==='sor'){CTX=null;$('q').value=v.baslik;HM.f=0;show('home');if(TOUCH)try{$('q').focus()}catch(e){}
+  toast('Soruyu düzenleyip Sor\'a basın',3000)}}
+function vidKey(k,e){var a=$('vid'),n=VD.btn.length,bot=a.scrollTop+a.clientHeight>=a.scrollHeight-4;
+ if(k==='ArrowDown'){e.preventDefault();if(VD.sel>=0||bot&&n){if(VD.sel<n-1){VD.sel++;vidSel()}else a.scrollTop+=40}else a.scrollTop+=Math.round(a.clientHeight*0.6);return}
+ if(k==='ArrowUp'){e.preventDefault();if(VD.sel>0){VD.sel--;vidSel()}else if(VD.sel===0){VD.sel=-1;vidSel();a.scrollTop-=40}else a.scrollTop-=Math.round(a.clientHeight*0.6);return}
+ if(k==='Enter'){e.preventDefault();if(VD.yuk)return;if(VD.err){loadVid(VD.v&&VD.v.n===VD.n?VD.v.s:0);return}
+  if(VD.sel>=0)vidAct(VD.sel);else if(VD.v&&VD.v.s+1<VD.v.sn)loadVid(VD.v.s+1)}}
 
 /* geçmiş */
 var HS={sel:-1,rows:[]};
@@ -257,6 +365,7 @@ $('kin').addEventListener('change',function(){if(ST.edit&&!KAI)saveEdit()});
 function openHelp(){$('htext').innerHTML='<p><b>Fetva Arşivi</b> '+VER+'</p>'+
  '<p>Sorunuzu yazın, <b>Sor</b>\'a basın. Sunucu, hocaların video kayıtlarından oluşan arşivde arar ve bulduğu kayıtlara dayanarak cevap verir. Cevabın altında kaynak videolar listelenir.</p>'+
  '<p><b>Devam sorusu:</b> Cevap ekranında '+(TOUCH?'"Devam sor"a dokunun':'OK\'a basın')+'; yeni sorunuz önceki soruyla birlikte gönderilir.</p>'+
+ '<p><b>Konular:</b> Ana ekrandaki <b>Konular</b> düğmesinden (ya da Menü &gt; Konular) arşivdeki videoları konu konu gezebilir, başlıklarda arayabilir, bir videonun konuşmasının tamamını okuyabilirsiniz. Bu bölüm günlük soru hakkını harcamaz.</p>'+
  '<p><b>Geçmiş:</b> Sorduğunuz her soru ve cevabı bu cihazda saklanır (en çok '+MAXH+'). Menü &gt; Geçmiş\'ten arayıp tekrar açabilir, silebilirsiniz.</p>'+
  (canSpeak()||NATIVE?'<p><b>Sesli okuma:</b> Cevap ekranında Menü &gt; Sesli oku.</p>':'')+
  (NATIVE?'<p><b>Sesle sorma:</b> Ana ekranda 🎤 düğmesi.</p>':'')+
@@ -273,7 +382,9 @@ function openMenu(){var a=[];
   if(KAI||NATIVE)a.push(['paylas',KAI?'SMS ile gönder':'Paylaş']);
   a.push(['sil1','Geçmişten sil'],['hist','Geçmiş'])}
  else if(scr==='hist'){if(HS.sel>=0)a.push(['silh','Bu kaydı sil']);a.push(['yeni','Yeni soru']);if(H.length)a.push(['silt','Tüm geçmişi sil'])}
- else{a.push(['yeni','Yeni soru']);if(CTX)a.push(['ctx','Devam sorusunu iptal et']);a.push(['hist','Geçmiş ('+H.length+')'],['sets','Ayarlar'],['help','Hakkında'])}
+ else if(scr==='vid'&&VD.v&&!VD.yuk&&!VD.err){a.push(['vsor','Bu konuda soru sor']);if(VD.v.url)a.push(['vyt','YouTube\'da aç']);a.push(['kon','Konular'],['yeni','Yeni soru'])}
+ else if(scr==='kon'||scr==='vl'){a.push(['kyen','Listeyi yenile'],['yeni','Yeni soru'],['hist','Geçmiş ('+H.length+')'])}
+ else{a.push(['yeni','Yeni soru']);if(CTX)a.push(['ctx','Devam sorusunu iptal et']);a.push(['kon','Konular'],['hist','Geçmiş ('+H.length+')'],['sets','Ayarlar'],['help','Hakkında'])}
  M.items=a;M.sel=0;ovl='menu';drawMenu();$('menu').className='';sk()}
 function drawMenu(){var h='';for(var i=0;i<M.items.length;i++)h+='<div class="it'+(i===M.sel?' sel':'')+'" data-i="'+i+'">'+M.items[i][1]+'</div>';$('mlist').innerHTML=h}
 function closeMenu(){ovl=null;$('menu').className='hide';sk()}
@@ -284,6 +395,10 @@ function act(a){
  if(a==='yeni'){CTX=null;$('q').value='';HM.f=0;show('home');if(TOUCH)try{$('q').focus()}catch(e){}}
  else if(a==='ctx'){CTX=null;drawHome()}
  else if(a==='hist')openHist();
+ else if(a==='kon')openKon();
+ else if(a==='kyen'){if(scr==='kon'){KN.rows=null;loadKon()}else if(VL.q){VL.rows=[];VL.sel=0;loadVL(0)}}
+ else if(a==='vsor'){var bi=-1;for(var j=0;j<VD.btn.length;j++)if(VD.btn[j][0]==='sor')bi=j;vidAct(bi)}
+ else if(a==='vyt'){if(VD.v)openLink(VD.v.url)}
  else if(a==='sets')openSets();
  else if(a==='help')openHelp();
  else if(a==='oku')speak(AN.h);
@@ -299,12 +414,15 @@ function act(a){
 function sk(){var l='Menü',c='',r=KAI?'':'Çıkış';
  if(ovl==='menu'){l='';c='SEÇ';r='Kapat'}
  else if(scr==='home'){var cur=HM.list[HM.f];
-  c=cur==='q'?(KAI?(trim($('q').value)?'SOR':''):TOUCH?'SOR':'YAZ'):cur==='sor'?'SOR':cur==='mic'?'KONUŞ':'AÇ';
+  c=cur==='q'?(KAI?(trim($('q').value)?'SOR':''):TOUCH?'SOR':'YAZ'):cur==='sor'?'SOR':cur==='kon'?'AÇ':cur==='mic'?'KONUŞ':'AÇ';
   if(CTX)r='İptal';else if(TOUCH)r=''}
  else if(scr==='wait'){l='';c=W.err?'TEKRAR':'';r=W.err?'Geri':'İptal'}
  else if(scr==='ans'){c=AN.sel>=0?'AÇ':'DEVAM SOR';r='Geri'}
  else if(scr==='hist'){c=HS.sel<0?(KAI?(HS.rows.length?'LİSTE':''):TOUCH?'':'ARA'):'AÇ';r='Geri'}
  else if(scr==='sets'){l='';c=ST.edit?'KAYDET':'SEÇ';r=ST.edit?'Vazgeç':'Geri'}
+ else if(scr==='kon'){c=KN.yuk?'':KN.err?'TEKRAR':KN.sel<0?(trim($('kq').value)?'ARA':(KAI&&KN.rows&&KN.rows.length?'LİSTE':TOUCH?'':'YAZ')):'AÇ';r='Geri'}
+ else if(scr==='vl'){c=VL.yuk?'':VL.err?'TEKRAR':VL.sel===VL.rows.length&&VL.devam?'DAHA':VL.rows.length?'AÇ':'';r='Geri'}
+ else if(scr==='vid'){c=VD.yuk?'':VD.err?'TEKRAR':VD.sel>=0?'SEÇ':VD.v&&VD.v.s+1<VD.v.sn?'DEVAMI':'';r='Geri'}
  else{l='';r='Geri'}
  $('skl').textContent=l;$('skc').textContent=c;$('skr').textContent=r}
 
@@ -318,6 +436,8 @@ function goBack(){if(ovl==='menu')return closeMenu();
  if(scr==='sets'&&ST.edit){ST.edit=null;try{$('kin').blur()}catch(e){}return drawSets()}
  if(scr==='wait'){cancelReq();return show('home')}
  if(scr==='ans'){if(from==='hist'){show('hist');return drawHist()}return show('home')}
+ if(scr==='vid'){VD.tok++;VD.yuk=false;if(VL.q){show('vl');return drawVL()}show('kon');return drawKon()}
+ if(scr==='vl'){VL.tok++;VL.yuk=false;show('kon');return drawKon()}
  if(scr!=='home')return show('home');
  if(CTX){CTX=null;drawHome()}}
 /* Android geri tuşu: işlendiyse true */
@@ -339,17 +459,23 @@ addEventListener('keydown',function(e){var k=e.key;
  else if(scr==='ans')ansKey(k,e);
  else if(scr==='hist')histKey(k,e);
  else if(scr==='sets')setsKey(k,e);
+ else if(scr==='kon')konKey(k,e);
+ else if(scr==='vl')vlKey(k,e);
+ else if(scr==='vid')vidKey(k,e);
  else if(scr==='help'){if(k==='ArrowDown'){$('help').scrollTop+=40;e.preventDefault()}else if(k==='ArrowUp'){$('help').scrollTop-=40;e.preventDefault()}}
  sync()});
 function key(k){var ev={key:k,repeat:false,preventDefault:function(){}};
  if(k==='RSK'){if(!atRoot()){goBack();sync()}return}
  if(ovl==='menu'){menuKey(k);sync();return}
  if(k==='LSK'){if(scr!=='wait'&&!(scr==='sets'&&ST.edit))openMenu();sync();return}
- if(scr==='home'){if(k==='Enter'){var c=HM.list[HM.f];if(c==='q'||c==='sor')submit();else if(c==='mic')listen();else openAns(H[c],'home')}}
+ if(scr==='home'){if(k==='Enter'){var c=HM.list[HM.f];if(c==='q'||c==='sor')submit();else if(c==='kon')openKon();else if(c==='mic')listen();else openAns(H[c],'home')}}
  else if(scr==='wait'){if(W.err)retry()}
  else if(scr==='ans')ansKey(k,ev);
  else if(scr==='hist'){if(HS.sel>=0)openAns(H[HS.rows[HS.sel]],'hist')}
  else if(scr==='sets'){if(ST.edit)saveEdit();else setsAct(ST.rows[ST.sel][0])}
+ else if(scr==='kon'){if(KN.sel<0&&trim($('kq').value))konAra();else if(KN.sel>=0||KN.err)konSec()}
+ else if(scr==='vl')vlSec();
+ else if(scr==='vid')vidKey(k,ev);
  sync()}
 
 /* ---------- dokunma / fare ---------- */
@@ -359,6 +485,14 @@ $('skc').onclick=function(){if($('skc').textContent)key('Enter')};
 $('skr').onclick=function(){if($('skr').textContent)key('RSK')};
 $('bsor').onclick=function(){HM.f=HM.list.indexOf('sor');submit()};
 $('bmic').onclick=function(){listen()};
+$('bkon').onclick=function(){openKon();sync()};
+$('klist').onclick=function(e){if(KN.err||!KN.rows){loadKon();return}var i=idx(e,'it');if(i>=0){KN.sel=i;drawKon();konSec()}sync()};
+$('kq').addEventListener('input',function(){if(KN.sel>=0){KN.sel=-1;drawKon()}else sk()});
+$('kq').addEventListener('focus',function(){if(scr==='kon'&&KN.sel>=0){KN.sel=-1;drawKon()}});
+/* Cloud Phone yazı ekranı onaylanınca: ara */
+$('kq').addEventListener('change',function(){if(!KAI&&!TOUCH&&scr==='kon'&&trim($('kq').value))konAra()});
+$('vlist').onclick=function(e){if(VL.err){vlSec();return}var i=idx(e,'it');if(i>=0){VL.sel=i;drawVL();vlSec()}sync()};
+$('vbody').onclick=function(e){if(e.preventDefault)e.preventDefault();if(VD.err){vidKey('Enter',{preventDefault:function(){}});return}var i=idx(e,'src');if(i>=0){VD.sel=i;vidSel();vidAct(i)}sync()};
 $('q').addEventListener('focus',function(){if(scr==='home'&&HM.list[HM.f]!=='q'){HM.f=0;drawHome()}});
 $('q').addEventListener('input',function(){sk()});
 /* Cloud Phone yazı ekranı onaylanınca 'change' gelir: Sor düğmesine geç */
@@ -372,7 +506,7 @@ $('slist').onclick=function(e){var i=idx(e,'it');if(i>=0&&!ST.edit){ST.sel=i;dra
 $('mlist').onclick=function(e){var i=idx(e,'it');if(i>=0){var a=M.items[i][0];closeMenu();act(a)}sync()};
 $('abody').onclick=function(e){var i=idx(e,'src');if(e.preventDefault)e.preventDefault();if(i>=0&&AN.h)openLink(AN.h.k[i].u)};
 
-window.FETVA={parse:parse,linkAd:linkAd,get H(){return H},SET:SET,fold:fold,KAI:KAI,
+window.FETVA={api:api,KN:KN,VL:VL,VD:VD,parse:parse,linkAd:linkAd,get H(){return H},SET:SET,fold:fold,KAI:KAI,
  state:function(){return{scr:scr,ovl:ovl,f:HM.list[HM.f],ctx:CTX,sel:AN.sel,hs:HS.sel,err:W.err,req:!!REQ}}};
 fsz();show('home');sayiAl();
 if(!SET.kod)setTimeout(function(){toast('İlk kullanım: Menü > Ayarlar\'dan erişim kodunu girin',4000)},700);

@@ -3,13 +3,13 @@ html,body{height:100%;background:#F7F2EA;color:#2B1D10;font-family:"Open Sans",A
 .hide{display:none!important}
 #main{position:absolute;top:0;left:0;right:0;bottom:26px;overflow:hidden}
 .scr{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}
-#home,#ans,#sets,#help{overflow-y:auto}
-#hist{display:flex;flex-direction:column}#hlist{flex:1;overflow-y:auto}
+#home,#ans,#sets,#help,#vid{overflow-y:auto}
+#hist,#kon,#vl{display:flex;flex-direction:column}#hlist,#klist,#vlist{flex:1;overflow-y:auto}
 .ph{background:#5A3A1E;color:#fff;font-weight:bold;padding:4px 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center;height:28px;position:sticky;top:0;z-index:2}
 .ph span{white-space:nowrap;overflow:hidden}
 .ph small{font-weight:normal;font-size:11px;color:#EBD9C0;white-space:nowrap;margin-left:6px}
 #q{display:block;width:calc(100% - 12px);margin:6px 6px 4px;padding:5px 7px;font-size:15px;line-height:19px;font-family:inherit;border:2px solid #CDB89A;border-radius:4px;background:#fff;color:#2B1D10;resize:none;outline:none}
-#q.sel,#hq.sel,#kin{border-color:#E0A93B}
+#q.sel,#hq.sel,#kq.sel,#kin{border-color:#E0A93B}
 #hbtn{display:flex;margin:0 6px 6px}
 .b{flex:1;text-align:center;padding:6px 4px;border-radius:4px;background:#EADCC8;color:#5A3A1E;font-weight:bold;border:2px solid transparent;cursor:pointer}
 .b+.b{margin-left:6px}
@@ -20,13 +20,13 @@ html,body{height:100%;background:#F7F2EA;color:#2B1D10;font-family:"Open Sans",A
 .lst .it small{float:right;color:#8A7258;font-size:12px;margin-left:6px}
 .lst .it.sel{background:#5A3A1E;color:#fff}.lst .it.sel small{color:#EBD9C0}
 .lst .none{padding:10px;color:#8A7258;font-size:12px;text-align:center;white-space:normal}
-#hq{display:block;width:calc(100% - 12px);margin:6px;padding:5px 7px;font-size:14px;border:2px solid #CDB89A;border-radius:4px;background:#fff;outline:none}
+#hq,#kq{display:block;width:calc(100% - 12px);margin:6px;padding:5px 7px;font-size:14px;border:2px solid #CDB89A;border-radius:4px;background:#fff;outline:none}
 #kin{display:block;width:calc(100% - 12px);margin:6px;padding:5px;font-size:14px;border:2px solid #E0A93B;border-radius:4px}
 #wbox{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 10px}
 .spin{width:30px;height:30px;border:4px solid #EADCC8;border-top-color:#5A3A1E;border-radius:50%;animation:r 1s linear infinite;margin:10px 0 12px}
 @keyframes r{to{transform:rotate(360deg)}}
 #wq{font-weight:bold;margin-bottom:8px;line-height:18px;word-wrap:break-word;max-width:100%}
-#abody{padding:6px 8px 10px}
+#abody,#vbody{padding:6px 8px 10px}
 .aq{font-weight:bold;color:#5A3A1E;margin-bottom:6px;line-height:18px;word-wrap:break-word}
 .ac{white-space:pre-wrap;line-height:19px;word-wrap:break-word;background:#fff;border-left:3px solid #A9C79A;padding:5px 7px;margin-bottom:8px}
 .ah{font-size:11px;font-weight:bold;color:#5A3A1E;text-transform:uppercase;margin:4px 0 3px}
@@ -53,6 +53,8 @@ body.touch .lst .it{padding:13px 12px;font-size:16px}
 body.touch #q{font-size:17px;line-height:23px;margin:10px 10px 8px;width:calc(100% - 20px)}
 body.touch #hbtn{margin:0 10px 10px}body.touch .b{padding:12px 6px;font-size:16px}
 body.touch .ac{font-size:16px;line-height:23px}body.touch .src{font-size:14px;padding:10px}
-body.touch #hq,body.touch #kin{font-size:16px;padding:9px;margin:10px;width:calc(100% - 20px)}
+body.touch #hq,body.touch #kq,body.touch #kin{font-size:16px;padding:9px;margin:10px;width:calc(100% - 20px)}
 body.touch #toast{bottom:62px;font-size:15px}
 body.touch.f2 .ac,body.touch.f2 #q{font-size:19px;line-height:26px}
+.lst .it.more{text-align:center;color:#5A3A1E;font-weight:bold;background:#F2E8DA}
+.lst .it.more.sel{background:#5A3A1E;color:#fff}
