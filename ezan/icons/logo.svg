@@ -1,7 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<rect width="100" height="100" rx="22" fill="#0E3B3A"/>
-<circle cx="50" cy="50" r="40" fill="none" stroke="#D9A94E" stroke-width="3"/>
-<path d="M58 20a24 24 0 1 0 0 44a19 19 0 1 1 0-44z" fill="#D9A94E"/>
-<g fill="#F3EBDD"><rect x="61" y="44" width="5" height="34" rx="1"/><path d="M60.5 44l3-8 3 8z"/>
-<path d="M40 78v-10a12 12 0 0 1 24 0v10z" opacity=".9"/></g>
+<rect width="100" height="100" rx="20" fill="#0E3B3A"/>
+<path d="M62 12a11 11 0 1 0 0 20a8.6 8.6 0 1 1 0-20z" fill="#D9A94E"/>
+<g fill="#F3EBDD">
+ <rect x="7.8" y="40" width="2.4" height="38"/><path d="M7.5 40L9 31L10.5 40z"/><rect x="6.699999999999999" y="44" width="4.6" height="1.6"/><rect x="6.699999999999999" y="53" width="4.6" height="1.6"/><rect x="14.6" y="27" width="2.8" height="51"/><path d="M14.299999999999999 27L16 18L17.7 27z"/><rect x="13.5" y="31" width="5" height="1.6"/><rect x="13.5" y="40" width="5" height="1.6"/><rect x="13.5" y="49" width="5" height="1.6"/><rect x="21.7" y="34" width="2.6" height="44"/><path d="M21.4 34L23 25L24.6 34z"/><rect x="20.599999999999998" y="38" width="4.800000000000001" height="1.6"/><rect x="20.599999999999998" y="47" width="4.800000000000001" height="1.6"/>
+ <rect x="89.8" y="40" width="2.4" height="38"/><path d="M89.5 40L91 31L92.5 40z"/><rect x="88.7" y="44" width="4.6" height="1.6"/><rect x="88.7" y="53" width="4.6" height="1.6"/><rect x="82.6" y="27" width="2.8" height="51"/><path d="M82.3 27L84 18L85.7 27z"/><rect x="81.5" y="31" width="5" height="1.6"/><rect x="81.5" y="40" width="5" height="1.6"/><rect x="81.5" y="49" width="5" height="1.6"/><rect x="75.7" y="34" width="2.6" height="44"/><path d="M75.4 34L77 25L78.6 34z"/><rect x="74.60000000000001" y="38" width="4.800000000000001" height="1.6"/><rect x="74.60000000000001" y="47" width="4.800000000000001" height="1.6"/>
+ <rect x="27" y="62" width="46" height="16"/>
+ <path d="M29 62a7 7 0 0 1 14 0z"/><path d="M57 62a7 7 0 0 1 14 0z"/>
+ <rect x="35" y="53" width="30" height="9"/>
+ <path d="M33 57a8 6.5 0 0 1 14-3h6a8 6.5 0 0 1 14 3z"/>
+ <path d="M37 53a13 13 0 0 1 26 0z"/>
+ <rect x="49.4" y="35.5" width="1.2" height="5"/><circle cx="50" cy="35" r="1.1"/>
+ <rect x="20" y="70" width="60" height="8"/>
+ <path d="M24 70a3 3 0 0 1 6 0zM70 70a3 3 0 0 1 6 0z"/>
+</g>
+<g fill="#0E3B3A"><rect x="31" y="70" width="2.4" height="5" rx="1.2"/><rect x="36" y="70" width="2.4" height="5" rx="1.2"/><rect x="61.6" y="70" width="2.4" height="5" rx="1.2"/><rect x="66.6" y="70" width="2.4" height="5" rx="1.2"/><path d="M47 78v-6a3 3 0 0 1 6 0v6z"/></g>
+<rect x="6" y="78" width="88" height="2.2" rx="1" fill="#D9A94E"/>
 </svg>
