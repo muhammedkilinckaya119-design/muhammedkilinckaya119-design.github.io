@@ -1,0 +1,479 @@
+{
+ "fps": 24,
+ "total": 241.85769230769228,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "dur": 21.81153846153846,
+   "music": "night",
+   "amb": "rainOut",
+   "cues": [
+    [
+     "thunder",
+     0.8
+    ]
+   ],
+   "musicStopAtEnd": false,
+   "lines": [
+    {
+     "who": "ANLATICI",
+     "text": "Bazı geceler sıradandır. Bazıları ise bir ömrün başlangıcıdır.",
+     "start": 4.5,
+     "end": 10.36923076923077,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANLATICI",
+     "text": "O gece mahallede yağmur hiç durmadı.",
+     "start": 10.81923076923077,
+     "end": 14.68846153846154,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANLATICI",
+     "text": "Küçük bir evin penceresinde tek bir ışık yanıyordu.",
+     "start": 15.13846153846154,
+     "end": 20.161538461538463,
+     "ezan": false,
+     "hit": false
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "start": 21.81153846153846,
+   "dur": 26.769230769230766,
+   "music": "night",
+   "amb": "rainIn",
+   "cues": [
+    [
+     "clock",
+     0
+    ]
+   ],
+   "musicStopAtEnd": false,
+   "lines": [
+    {
+     "who": "ANLATICI",
+     "text": "Evin babası kapının önünde bir aşağı bir yukarı yürüyor, dudaklarından dualar dökülüyordu.",
+     "start": 23.01153846153846,
+     "end": 31.034615384615385,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANLATICI",
+     "text": "Dört yaşındaki kızı ise babasının paçasını tutmuş, uykulu gözlerle soruyordu.",
+     "start": 31.48461538461538,
+     "end": 38.50769230769231,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ABLA",
+     "text": "Babacım, kardeşim ne zaman gelecek?",
+     "start": 38.957692307692305,
+     "end": 42.75,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "BABACIM",
+     "text": "Az kaldı kızım. Allah'ın izniyle az kaldı.",
+     "start": 43.199999999999996,
+     "end": 47.530769230769224,
+     "ezan": false,
+     "hit": false
+    }
+   ]
+  },
+  {
+   "id": "s02b",
+   "start": 48.58076923076923,
+   "dur": 14.376923076923077,
+   "music": "hope",
+   "amb": "rainIn",
+   "cues": [
+    [
+     "cry",
+     0.2
+    ]
+   ],
+   "musicStopAtEnd": false,
+   "lines": [
+    {
+     "who": "ANLATICI",
+     "text": "Ve o ses geldi. Bir bebeğin ilk ağlayışı…",
+     "start": 51.78076923076923,
+     "end": 56.03461538461538,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANLATICI",
+     "text": "Bütün evi dolduran, bütün yorgunluğu silen bir ses.",
+     "start": 56.48461538461538,
+     "end": 61.50769230769231,
+     "ezan": false,
+     "hit": false
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "start": 62.957692307692305,
+   "dur": 30.876923076923074,
+   "music": "warm",
+   "amb": "rainSoft",
+   "cues": [],
+   "musicStopAtEnd": false,
+   "lines": [
+    {
+     "who": "ANNECİM",
+     "text": "Bak… Oğlumuz.",
+     "start": 63.957692307692305,
+     "end": 66.3576923076923,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "BABACIM",
+     "text": "Elhamdülillah… Ya Rabbi, sana hamd olsun.",
+     "start": 66.8076923076923,
+     "end": 71.06153846153846,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ABLA",
+     "text": "Ne kadar küçük… Adı ne olacak?",
+     "start": 71.51153846153846,
+     "end": 74.91923076923077,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "BABACIM",
+     "text": "Adı Yusuf olsun. Yusuf Peygamber gibi…",
+     "start": 75.36923076923077,
+     "end": 79.3923076923077,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "BABACIM",
+     "text": "Kuyuya atılsa da ümidini kesmeyen, zindana düşse de dürüstlüğünü bozmayan biri olsun.",
+     "start": 79.84230769230768,
+     "end": 87.48076923076923,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANNECİM",
+     "text": "Yusuf… Güzel isim. Allah adıyla yaşatsın.",
+     "start": 87.93076923076923,
+     "end": 92.18461538461538,
+     "ezan": false,
+     "hit": false
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "start": 93.83461538461538,
+   "dur": 17.02692307692308,
+   "music": "morning",
+   "amb": "birds",
+   "cues": [
+    [
+     "door",
+     0.3
+    ]
+   ],
+   "musicStopAtEnd": false,
+   "lines": [
+    {
+     "who": "ANLATICI",
+     "text": "Ertesi sabah mahallenin hocası geldi.",
+     "start": 95.33461538461538,
+     "end": 99.28076923076922,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANLATICI",
+     "text": "Ak sakallı, ağır başlı, az konuşan bir adamdı.",
+     "start": 99.73076923076923,
+     "end": 104.36923076923077,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "HOCA",
+     "text": "Hayırlı olsun evladım. Getir bakalım şu yavruyu.",
+     "start": 104.81923076923076,
+     "end": 109.61153846153846,
+     "ezan": false,
+     "hit": false
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "start": 110.86153846153846,
+   "dur": 25.715384615384615,
+   "music": "holy",
+   "amb": "birdsSoft",
+   "cues": [],
+   "musicStopAtEnd": false,
+   "lines": [
+    {
+     "who": "ANLATICI",
+     "text": "Hoca bebeği kucağına aldı.",
+     "start": 111.86153846153846,
+     "end": 114.96153846153845,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANLATICI",
+     "text": "Sağ kulağına ezanı, sol kulağına kameti okudu.",
+     "start": 115.41153846153846,
+     "end": 120.05,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "HOCA",
+     "text": "",
+     "start": 120.5,
+     "end": 129.5,
+     "ezan": true,
+     "hit": false
+    },
+    {
+     "who": "HOCA",
+     "text": "Senin adın Yusuf… Senin adın Yusuf… Senin adın Yusuf.",
+     "start": 129.95,
+     "end": 135.12692307692308,
+     "ezan": false,
+     "hit": false
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "start": 136.57692307692307,
+   "dur": 32.511538461538464,
+   "music": "prophecy",
+   "amb": "none",
+   "cues": [
+    [
+     "heart",
+     0
+    ]
+   ],
+   "musicStopAtEnd": true,
+   "lines": [
+    {
+     "who": "ANLATICI",
+     "text": "Hoca bebeği geri vermeden önce onun yüzüne uzun uzun baktı.",
+     "start": 137.77692307692305,
+     "end": 143.4153846153846,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANLATICI",
+     "text": "Sonra kaşları çatıldı.",
+     "start": 143.8653846153846,
+     "end": 146.6576923076923,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "BABACIM",
+     "text": "Hocam? Bir şey mi var?",
+     "start": 147.1076923076923,
+     "end": 149.89999999999998,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "HOCA",
+     "text": "Bu çocuk… çok farklı.",
+     "start": 150.35,
+     "end": 153.0653846153846,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "BABACIM",
+     "text": "Nasıl yani?",
+     "start": 153.51538461538462,
+     "end": 155.9153846153846,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "HOCA",
+     "text": "Böyle çocukların ortası olmaz evladım.",
+     "start": 156.3653846153846,
+     "end": 160.3884615384615,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "HOCA",
+     "text": "Ya çok âlim olur… ya da çok zâlim.",
+     "start": 160.83846153846153,
+     "end": 165.83846153846153,
+     "ezan": false,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "id": "s05b",
+   "start": 169.08846153846153,
+   "dur": 21.076923076923077,
+   "music": "warm",
+   "amb": "birdsSoft",
+   "cues": [],
+   "musicStopAtEnd": false,
+   "lines": [
+    {
+     "who": "ANNECİM",
+     "text": "Hocam, Allah korusun…",
+     "start": 169.88846153846154,
+     "end": 172.60384615384615,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "HOCA",
+     "text": "Korkma kızım. Hangisi olacağını Allah'tan sonra siz belirleyeceksiniz.",
+     "start": 173.05384615384614,
+     "end": 179.53846153846152,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "HOCA",
+     "text": "Ona merhameti öğretin. Adaleti öğretin.",
+     "start": 179.98846153846154,
+     "end": 184.08846153846153,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "HOCA",
+     "text": "Ve iyiliği… Hele iyiliği hiç bırakmasın.",
+     "start": 184.53846153846152,
+     "end": 188.7153846153846,
+     "ezan": false,
+     "hit": false
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "start": 190.1653846153846,
+   "dur": 15.965384615384616,
+   "music": "mystery",
+   "amb": "birdsSoft",
+   "cues": [],
+   "musicStopAtEnd": false,
+   "lines": [
+    {
+     "who": "ANLATICI",
+     "text": "Hoca kapıdan çıkarken kendi kendine mırıldandı.",
+     "start": 191.36538461538458,
+     "end": 196.08076923076922,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANLATICI",
+     "text": "Kimse duymadı. Ama biz duyduk.",
+     "start": 196.5307692307692,
+     "end": 199.93846153846152,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "HOCA",
+     "text": "Hocam haklıymış… Demek vakti geldi.",
+     "start": 200.3884615384615,
+     "end": 204.18076923076922,
+     "ezan": false,
+     "hit": false
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "start": 206.1307692307692,
+   "dur": 27.72692307692308,
+   "music": "night2",
+   "amb": "nightIn",
+   "cues": [],
+   "musicStopAtEnd": false,
+   "lines": [
+    {
+     "who": "ANLATICI",
+     "text": "O gece Babacım uzun süre seccadesinden kalkmadı.",
+     "start": 207.6307692307692,
+     "end": 212.4230769230769,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANLATICI",
+     "text": "Yalnızca tek bir şey diledi:",
+     "start": 212.8730769230769,
+     "end": 216.12692307692305,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "BABACIM",
+     "text": "Ya Rabbi… oğlumu zalimlerden eyleme.",
+     "start": 216.57692307692304,
+     "end": 220.57692307692304,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANLATICI",
+     "text": "Ve henüz hiçbiri bilmiyordu…",
+     "start": 221.02692307692305,
+     "end": 224.2807692307692,
+     "ezan": false,
+     "hit": false
+    },
+    {
+     "who": "ANLATICI",
+     "text": "Bu duanın kabul olması için Yusuf'un nelerden geçmesi gerekecekti.",
+     "start": 224.7307692307692,
+     "end": 230.9076923076923,
+     "ezan": false,
+     "hit": false
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "start": 233.85769230769228,
+   "dur": 8,
+   "music": "end",
+   "amb": "none",
+   "cues": [],
+   "musicStopAtEnd": false,
+   "lines": []
+  }
+ ]
+}

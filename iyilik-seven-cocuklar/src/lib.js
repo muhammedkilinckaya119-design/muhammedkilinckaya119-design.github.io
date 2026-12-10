@@ -5,6 +5,8 @@
 const W = 1920, H = 1080;
 const LINE = '#2a1d2e';
 let CUR_SKIN = '#ffe0cc';
+// Animasyon durumu: video motoru her karede doldurur. Boşsa statik çizim yapılır.
+const ANIM = { t: null, speaker: null, cam: null, noSub: false };
 
 // ---------- yardımcılar ----------
 let DEFS = new Map();
@@ -148,6 +150,15 @@ function head(o) {
   const erx = rx * (o.eyeRf ?? 0.2), ery = ry * (o.eyeRyf ?? 0.28);
   const hair = HAIR[o.hair || 'none'];
   CUR_SKIN = skin;
+  if (ANIM.t !== null) {
+    const seed = o.seed || 0;
+    const ph = (ANIM.t + seed * 0.37) % 3.9;
+    if (ph < 0.13 && ['open', 'wide', 'teary', 'half', 'sleepy'].includes(o.eyes || 'open')) o = Object.assign({}, o, { eyes: 'closed' });
+    if (o.who && ANIM.speaker === o.who) {
+      const m = Math.sin(ANIM.t * 15 + seed) + 0.5 * Math.sin(ANIM.t * 23 + seed * 2);
+      o = Object.assign({}, o, { mouth: m > 0.2 ? 'open' : (m > -0.6 ? 'o' : (o.mouth === 'frown' ? 'frown' : 'flat')) });
+    }
+  }
   let s = `<g>`;
   if (!o.noBack) s += hair.back(rx, ry, o.hairColor);
   s += `<ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="${skin}"/>`;
@@ -227,9 +238,11 @@ function figure(o) {
   s += armSvg(-1) + armSvg(1);
   if (o.held) s += o.held(P);
   // baş
-  s += `<g transform="translate(0,${P.headY}) rotate(${o.tilt || 0},0,${P.ry * 0.9})">`;
+  const seed = Math.round(o.x || 0) % 97;
+  const bob = ANIM.t !== null ? Math.sin(ANIM.t * 2.1 + seed) * 2.2 : 0;
+  s += `<g transform="translate(0,${n(P.headY + bob)}) rotate(${o.tilt || 0},0,${P.ry * 0.9})">`;
   if (o.head.hair === 'girl') s += HAIR.girl.back(P.rx, P.ry, o.head.hairColor);
-  s += head(Object.assign({ rx: P.rx, ry: P.ry, skin: sk }, o.head, { noBack: true, hair: o.head.hair === 'girl' ? 'girlFront' : o.head.hair }));
+  s += head(Object.assign({ rx: P.rx, ry: P.ry, skin: sk, who: o.who, seed }, o.head, { noBack: true, hair: o.head.hair === 'girl' ? 'girlFront' : o.head.hair }));
   s += '</g>';
   if (o.front) s += o.front(P);
   s += '</g></g>';
@@ -246,7 +259,7 @@ function baby(o) {
   s += `<path d="M-6,-20 Q22,6 66,-6 M2,24 Q30,0 62,18" fill="none" stroke="${bl2}" stroke-width="3" stroke-linecap="round"/>`;
   s += `<circle cx="-30" cy="-2" r="33" fill="${bl}" stroke="${bl2}" stroke-width="3"/>`;
   s += `<g transform="translate(-30,0)">` + head({
-    rx: 25, ry: 24, skin: '#ffe6d6', eyes: o.eyes || 'closed', eyeColor: '#c98a2b', brows: 'none',
+    rx: 25, ry: 24, skin: '#ffe6d6', seed: 41, who: o.who, eyes: o.eyes || 'closed', eyeColor: '#c98a2b', brows: 'none',
     mouth: o.mouth || 'smile', mouthSf: 0.09, mouthYf: 0.5, eyeRf: 0.24, eyeRyf: 0.3, eyeYf: 0.12, blushOp: 0.55, hair: 'none',
   }) + `<path d="M-6,-22 q4,-10 10,-4 q-2,-8 6,-6" fill="none" stroke="#2b1d18" stroke-width="3.5" stroke-linecap="round"/></g>`;
   s += '</g>';
@@ -281,27 +294,29 @@ function subtitle(speaker, text, color = '#ffd36b') {
 }
 
 function frame(body, sub) {
+  if (ANIM.cam) { const c = ANIM.cam; body = `<g transform="translate(${W / 2},${H / 2}) scale(${c.z}) translate(${-c.x},${-c.y})">${body}</g>`; }
+  if (ANIM.noSub) sub = '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${defsSvg()}${body}${sub || ''}</svg>`;
 }
 
 // ---------- karakterler (seri boyunca sabit) ----------
 const CAST = {
   babacim: (o) => figure(Object.assign({
-    prop: 'adult', top: '#4f6f8f', sleeve: '#4f6f8f', pants: '#3a3f4f', shoes: '#2e2420',
+    who: 'BABACIM', prop: 'adult', top: '#4f6f8f', sleeve: '#4f6f8f', pants: '#3a3f4f', shoes: '#2e2420',
     topDetail: (P) => `<path d="M-14,${P.shY} L0,${P.shY + 26} L14,${P.shY}" fill="none" stroke="#3c5a77" stroke-width="5" stroke-linejoin="round"/><circle cx="0" cy="${P.shY + 48}" r="4" fill="#3c5a77"/><circle cx="0" cy="${P.shY + 75}" r="4" fill="#3c5a77"/>`,
   }, o, { head: Object.assign({ hair: 'father', hairColor: '#2b211c', eyeColor: '#7a4e2a' }, o.head || {}) })),
   annecim: (o) => figure(Object.assign({
-    prop: 'adult', robe: true, top: '#b78fb3', sleeve: '#b78fb3', shoes: '#5a3a46',
+    who: 'ANNECİM', prop: 'adult', robe: true, top: '#b78fb3', sleeve: '#b78fb3', shoes: '#5a3a46',
     topDetail: (P, hipY, botW) => `<path d="M${-botW / 2 + 8},${hipY - 30} Q0,${hipY - 18} ${botW / 2 - 8},${hipY - 30}" fill="none" stroke="#9c739a" stroke-width="4"/>`,
   }, o, { head: Object.assign({ hair: 'mother', hairColor: '#7fae95', eyeColor: '#5d7a3a', browColor: '#4a3328' }, o.head || {}) })),
   abla4: (o) => figure(Object.assign({
-    prop: 'child4', top: '#ff9fc0', sleeve: '#ff9fc0', pants: '#ff9fc0', shoes: '#ffffff',
+    who: 'ABLA', prop: 'child4', top: '#ff9fc0', sleeve: '#ff9fc0', pants: '#ff9fc0', shoes: '#ffffff',
     topDetail: (P) => `<path d="M-8,${P.shY + 20} l3,7 7,1 -5,5 1,7 -6,-3 -6,3 1,-7 -5,-5 7,-1Z" fill="#fff3a6"/>`,
   }, o, { head: Object.assign({ hair: 'girl', hairColor: '#6b3f2a', eyeColor: '#8a5a2b', eyeRf: 0.25, eyeRyf: 0.33, eyeYf: 0.18, browsOnTop: true, browYf: 1.5, browThick: 3.2, browColor: '#4a2a1c' }, o.head || {}) })),
   hoca: (o) => figure(Object.assign({
-    prop: 'adult', robe: true, top: '#5d5a4f', sleeve: '#5d5a4f', shoes: '#2b2420',
+    who: 'HOCA', prop: 'adult', robe: true, top: '#5d5a4f', sleeve: '#5d5a4f', shoes: '#2b2420',
     topDetail: (P, hipY) => `<path d="M-22,${P.shY + 2} L-6,${hipY} M22,${P.shY + 2} L6,${hipY}" stroke="#4a473e" stroke-width="5"/><path d="M-16,${P.shY} L0,${P.shY + 20} L16,${P.shY}" fill="#e9e3d3"/>`,
   }, o, { head: Object.assign({ hair: 'hoca', eyeColor: '#6f8796', browColor: '#d9d3c6', browThick: 9, blushOp: 0.25, eyeRf: 0.17, eyeRyf: 0.22, wrinkles: true }, o.head || {}) })),
 };
 
-module.exports = { W, H, LINE, resetDefs, def, defsSvg, rng, n, mix, linGrad, radGrad, eye, head, figure, baby, rain, vignette, subtitle, frame, CAST, PROP };
+module.exports = { ANIM, W, H, LINE, resetDefs, def, defsSvg, rng, n, mix, linGrad, radGrad, eye, head, figure, baby, rain, vignette, subtitle, frame, CAST, PROP };

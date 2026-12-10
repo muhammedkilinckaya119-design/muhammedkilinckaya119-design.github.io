@@ -57,7 +57,7 @@ function calligFrame(x, y, w, h) {
 }
 
 // ---------------- SAHNE 1: Yağmurlu gece, dış çekim ----------------
-function s01(t) {
+function s01(t, v = {}) {
   L.resetDefs();
   let b = `<rect width="${W}" height="${H}" fill="${linGrad('sky1', [[0, '#070f24'], [0.7, '#1d2e55'], [1, '#2a3d66']])}"/>`;
   const r = rng(3);
@@ -91,14 +91,14 @@ function s01(t) {
   b += rain(1, 420, t, { op: 0.32 });
   b += vignette(0.6);
   // başlık
-  b += `<g font-family="DejaVu Sans, sans-serif"><text x="110" y="150" font-size="34" fill="#9fb6e0" letter-spacing="6">İYİLİK SEVEN ÇOCUKLAR</text>
+  b += `<g opacity="${v.titleOp ?? 1}" font-family="DejaVu Sans, sans-serif"><text x="110" y="150" font-size="34" fill="#9fb6e0" letter-spacing="6">İYİLİK SEVEN ÇOCUKLAR</text>
     <text x="110" y="250" font-size="96" font-weight="bold" fill="#fff4d6">1. Bölüm: O Gece</text>
     <rect x="112" y="278" width="220" height="6" rx="3" fill="#ffcf6b"/></g>`;
   return frame(b, subtitle('ANLATICI', 'O gece mahallede yağmur hiç durmadı…', '#9fd0ff'));
 }
 
 // ---------------- SAHNE 2: Koridorda bekleyiş ----------------
-function s02(t) {
+function s02(t, v = {}) {
   L.resetDefs();
   let b = roomBG({ key: 2, wall: '#4a3a57', wall2: '#3a2c45', wains: '#3a2b33', floor: '#4b352b', floorLine: '#3d2a22', pat: '#ffd9a0', patOp: 0.06 });
   // tavan lambası ışığı
@@ -119,9 +119,10 @@ function s02(t) {
   b += `<line x1="640" y1="250" x2="640" y2="205" stroke="#2a1d2e" stroke-width="6" stroke-linecap="round" transform="rotate(${-30} 640 250)"/>`;
   b += `<line x1="640" y1="250" x2="640" y2="196" stroke="#b33" stroke-width="3" stroke-linecap="round" transform="rotate(${ang} 640 250)"/>`;
   // Babacım: endişeli, ellerini dua için açmış
-  b += CAST.babacim({ x: 950, y: 930, s: 1.55, tilt: -4, arms: { l: [-30, -140], r: [30, -140] }, head: { brows: 'worried', mouth: 'flat' } });
+  if (v.cry) b += lightPool(255, 600, 420, 520, '#ffe7a3', 0.35 + 0.15 * Math.sin(t * 3), 'cry');
+  b += CAST.babacim({ x: 950, y: 930, s: 1.55, tilt: v.cry ? -10 : -4 + Math.sin(t * 0.9) * 3, arms: { l: [-30, -140], r: [30, -140] }, head: v.cry ? { eyes: 'teary', brows: 'raised', mouth: 'o' } : { brows: 'worried', mouth: 'flat' } });
   // Abla: uykulu, babasının paçasını tutuyor
-  b += CAST.abla4({ x: 825, y: 945, s: 1.35, tilt: 6, arms: { l: [-30, -40], r: [52, -56] }, head: { eyes: 'sleepy', brows: 'worried', mouth: 'o' } });
+  b += CAST.abla4({ x: 825, y: 945, s: 1.35, tilt: v.cry ? -8 : 6, arms: { l: [-30, -40], r: [52, -56] }, head: v.cry ? { eyes: 'wide', brows: 'raised', mouth: 'o' } : { eyes: 'sleepy', brows: 'worried', mouth: 'o' } });
   b += teddy(785, 900, 1.15);
   b += vignette(0.45);
   return frame(b, subtitle('ABLA', 'Babacım, kardeşim ne zaman gelecek?', '#ffa7c4'));
@@ -157,13 +158,13 @@ function bedFront(night) {
 }
 
 // ---------------- SAHNE 3: Doğum, "Adı Yusuf olsun" ----------------
-function s03(t) {
+function s03(t, v = {}) {
   L.resetDefs();
   let b = bedroom(false, t, 3);
   b += CAST.annecim({ x: 1300, y: 930, s: 1.45, shadow: false, tilt: -5, arms: { l: [-30, -128], r: [34, -130] }, head: { eyes: 'happy', brows: 'worried', mouth: 'smile' },
     held: () => baby({ x: 2, y: -150, s: 1.0, rot: -8 }) });
   b += bedFront(false);
-  b += CAST.babacim({ x: 830, y: 960, s: 1.5, tilt: 6, arms: { l: [-24, -150], r: [26, -150] }, head: { eyes: 'teary', brows: 'worried', mouth: 'open' } });
+  b += CAST.babacim({ x: 830, y: 960, s: 1.5, tilt: 6, arms: { l: [-24, -150], r: [26, -150] }, head: { eyes: 'teary', brows: 'worried', mouth: 'smile' } });
   b += CAST.abla4({ x: 560, y: 975, s: 1.3, tilt: 8, arms: { l: [-36, -70], r: [30, -60] }, head: { eyes: 'wide', brows: 'raised', mouth: 'o' } });
   b += teddy(520, 920, 1.0);
   // sıcak parıltılar
@@ -196,7 +197,7 @@ function livingRoom(t, key) {
 }
 
 // ---------------- SAHNE 4: Hoca kapıda ----------------
-function s04(t) {
+function s04(t, v = {}) {
   L.resetDefs();
   let b = livingRoom(t, 4);
   b += CAST.annecim({ x: 560, y: 900, s: 1.35, arms: { l: [-30, -128], r: [34, -130] }, head: { eyes: 'open', mouth: 'smile' },
@@ -209,7 +210,7 @@ function s04(t) {
 }
 
 // ---------------- SAHNE 5: Ezan ----------------
-function s05(t) {
+function s05(t, v = {}) {
   L.resetDefs();
   let b = livingRoom(t, 5);
   // pencereden ışık huzmeleri
@@ -231,7 +232,7 @@ function s05(t) {
 }
 
 // ---------------- SAHNE 6: Kehanet (yakın çekim) ----------------
-function s06(t) {
+function s06(t, v = {}) {
   L.resetDefs();
   let b = `<rect width="${W}" height="${H}" fill="${linGrad('dark6', [[0, '#1d1630'], [1, '#0d0a18']])}"/>`;
   b += lightPool(960, 420, 700, 560, '#e7c27a', 0.28, 'spot6');
@@ -245,7 +246,7 @@ function s06(t) {
 }
 
 // ---------------- SAHNE 7: Hoca giderken fısıldar ----------------
-function s07(t) {
+function s07(t, v = {}) {
   L.resetDefs();
   let b = `<rect width="${W}" height="${H}" fill="${linGrad('sky7', [[0, '#a9d8f5'], [1, '#e8f5fb']])}"/>`;
   b += `<circle cx="1650" cy="160" r="70" fill="#fff4c2" opacity="0.9"/>`;
@@ -273,7 +274,7 @@ function s07(t) {
 }
 
 // ---------------- SAHNE 8: Babacım gece duada ----------------
-function s08(t) {
+function s08(t, v = {}) {
   L.resetDefs();
   let b = bedroom(true, t, 8);
   // uyuyan Annecim (yatakta, başı yastıkta)
@@ -298,4 +299,36 @@ function s08(t) {
   return frame(b, subtitle('ANLATICI', '“Ya Rabbi… oğlumu zalimlerden eyleme.”', '#9fd0ff'));
 }
 
+
+// ---------------- SAHNE 5b: Hoca ailesine nasihat ediyor ----------------
+function s05b(t, v = {}) {
+  L.resetDefs();
+  let b = livingRoom(t, 55);
+  b += CAST.abla4({ x: 300, y: 930, s: 1.25, arms: { l: [-36, -45], r: [34, -45] }, head: { eyes: 'open', brows: 'worried', mouth: 'flat' } });
+  b += CAST.annecim({ x: 560, y: 920, s: 1.4, arms: { l: [-30, -128], r: [34, -130] }, head: { eyes: v.calm ? 'open' : 'teary', brows: 'worried', mouth: v.calm ? 'smile' : 'frown' },
+    held: () => baby({ x: 2, y: -140, s: 0.95, rot: -8 }) });
+  b += CAST.babacim({ x: 880, y: 935, s: 1.5, tilt: 4, arms: { l: [-40, -70], r: [50, -75] }, head: { eyes: 'open', brows: 'worried', mouth: 'flat' } });
+  b += CAST.hoca({ x: 1300, y: 935, s: 1.55, tilt: -4, arms: { l: [-40, -150], r: [58, -80] }, head: { eyes: v.calm ? 'open' : 'half', brows: v.calm ? 'neutral' : 'serious', mouth: 'smile' },
+    front: () => `<circle cx="-40" cy="-150" r="13" fill="#ffe0cc"/>` });
+  b += vignette(0.25, '#2a140a');
+  return frame(b, '');
+}
+
+// ---------------- KAPANIŞ ----------------
+function sEnd(t, v = {}) {
+  L.resetDefs();
+  let b = `<rect width="${W}" height="${H}" fill="${linGrad('endbg', [[0, '#1a1430'], [1, '#07060f']])}"/>`;
+  b += lightPool(960, 430, 700, 380, '#ffcf6b', 0.18 + 0.05 * Math.sin(t * 2), 'end');
+  const r = rng(77);
+  for (let i = 0; i < 60; i++) { const x = r() * W, y = (r() * H - t * (10 + r() * 30) + H) % H; b += `<circle cx="${n(x)}" cy="${n(y)}" r="${n(1 + r() * 3)}" fill="#fff3c4" opacity="${n(0.2 + r() * 0.6)}"/>`; }
+  b += `<g font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+    <text x="960" y="380" font-size="104" font-weight="bold" fill="#fff4d6" letter-spacing="4">İYİLİK SEVEN ÇOCUKLAR</text>
+    <text x="960" y="470" font-size="58" fill="#ffcf6b" font-style="italic">Gizemli Yetenekler</text>
+    <rect x="760" y="510" width="400" height="5" rx="2.5" fill="#ffcf6b" opacity="0.7"/>
+    <text x="960" y="640" font-size="44" fill="#d6cfe8">Sonraki bölüm: <tspan font-weight="bold" fill="#fff">2. Bölüm — Ablacım</tspan></text>
+    <text x="960" y="760" font-size="38" fill="#9fb6e0">Abone olmayı ve beğenmeyi unutmayın</text></g>`;
+  return frame(b, '');
+}
+
 exports.scenes = { 'sahne01-yagmurlu-gece': s01, 'sahne02-bekleyis': s02, 'sahne03-adi-yusuf': s03, 'sahne04-hoca-kapida': s04, 'sahne05-ezan': s05, 'sahne06-kehanet': s06, 'sahne07-hocanin-fisiltisi': s07, 'sahne08-gece-duasi': s08 };
+exports.extra = { s05b, sEnd };
