@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Sesli SMS</title>
+<meta name="viewport" content="width=device-width,user-scalable=no">
+<meta name="theme-color" content="#0B6E4F">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="main">
+ <div id="home" class="scr">
+  <div class="ph"><span>Sesli SMS</span><small id="cnt"></small></div>
+  <div id="to" class="row"><span class="lb">Kime:</span><span id="tov"></span></div>
+  <textarea id="msg" placeholder="OK'a basıp konuşun ya da yazın…"></textarea>
+  <div id="rec" class="hide"><div id="rdot"></div><div id="rsec">0:00</div><div class="small">Konuşun… Bitince OK<br>İptal: Sağ tuş</div></div>
+  <div id="wait" class="hide"><div class="spin"></div><div>Yazıya dökülüyor…</div></div>
+  <div id="sent" class="hide"><div class="box"><b>Mesaj gönderildi mi?</b><br><br>OK: mesajı temizle<br>Sağ tuş: metni koru</div></div>
+ </div>
+ <div id="rehber" class="scr hide">
+  <div class="ph"><span>Kime?</span></div>
+  <input id="rq" type="text" placeholder="İsim ya da numara" autocomplete="off">
+  <div id="rlist" class="lst"></div>
+ </div>
+ <div id="sets" class="scr hide">
+  <div class="ph"><span>Ayarlar</span></div>
+  <div id="slist" class="lst"></div>
+  <input id="kin" type="text" class="hide" autocomplete="off" spellcheck="false">
+  <div class="pad small" id="shelp"></div>
+ </div>
+ <div id="help" class="scr hide">
+  <div class="ph"><span>Yardım</span></div>
+  <div class="pad txt" id="htext"></div>
+ </div>
+</div>
+<div id="menu" class="hide"><div id="mlist" class="lst"></div></div>
+<div id="toast" class="hide"></div>
+<div id="sk"><span id="skl">Menü</span><span id="skc"></span><span id="skr"></span></div>
+<script src="app.js"></script>
+</body></html>

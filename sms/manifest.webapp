@@ -1,0 +1,28 @@
+{
+  "name": "Sesli SMS",
+  "description": "Konuşarak SMS yazın: söyledikleriniz yazıya dönüşür, düzeltip normal SMS olarak gönderirsiniz. Rehberden kişi seçme, kopyala-yapıştır, kayıtlı metinler. Fotoğraf ve sesli mesaj göndermez. Sesi yazıya dökmek için ücretsiz Google Gemini anahtarı gerekir.",
+  "launch_path": "/index.html",
+  "type": "privileged",
+  "version": "1.0.0",
+  "orientation": "portrait-primary",
+  "categories": ["utilities"],
+  "default_locale": "tr-TR",
+  "locales": {
+    "tr-TR": {
+      "name": "Sesli SMS",
+      "subtitle": "Konuşarak SMS yaz",
+      "description": "Konuşarak SMS yazın, normal SMS olarak gönderin."
+    }
+  },
+  "developer": {
+    "name": "Muhammed Şahin Kılınçkaya",
+    "url": "https://muhammedkilinckaya119-design.github.io/"
+  },
+  "icons": { "56": "/icons/56.png", "84": "/icons/84.png", "112": "/icons/112.png", "128": "/icons/128.png" },
+  "permissions": {
+    "systemXHR": { "description": "Sesi yazıya dökmek için Google Gemini'ye göndermek" },
+    "audio-capture": { "description": "Konuşarak mesaj yazmak için ses kaydı" },
+    "contacts": { "access": "readonly", "description": "Mesajın gideceği kişiyi rehberden seçmek için" }
+  },
+  "cursor": false
+}
