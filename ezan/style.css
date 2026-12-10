@@ -1,0 +1,60 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0E3B3A;color:#F3EBDD;font-family:"Open Sans",Arial,sans-serif;font-size:14px;overflow:hidden}
+.hide{display:none!important}
+#main{position:absolute;top:0;left:0;right:0;bottom:26px;overflow:hidden}
+.scr{position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden}
+#top{background:#0A2B2A;text-align:center;padding:4px 4px 6px;border-bottom:2px solid #D9A94E}
+#loc{font-size:13px;color:#D9A94E;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nlab{font-size:13px;margin-top:1px}
+#cd{font-size:34px;font-weight:bold;letter-spacing:1px;line-height:38px;font-family:Arial,sans-serif}
+.ker{font-size:12px;margin-top:3px;padding:2px 4px;border-radius:4px;background:#14504E;color:#F3EBDD}
+.ker.on{background:#B23A2E;color:#fff;font-weight:bold}
+#dates{display:flex;justify-content:space-between;font-size:11px;padding:3px 6px;color:#CFC3AE;background:#0C3332}
+#vl{padding:2px 0}
+.vr{display:flex;justify-content:space-between;padding:3px 10px;font-size:15px;border-bottom:1px solid #15494A}
+.vr b{font-weight:bold}
+.vr.sub{font-size:12px;color:#BFB39E;padding:1px 10px 2px 22px}
+.vr.now{background:#D9A94E;color:#0A2B2A;font-weight:bold}
+.vr.next{background:#14504E}
+.card{margin:6px 5px;padding:6px 7px;background:#12484A;border-left:3px solid #D9A94E;border-radius:3px}
+.card h3{font-size:11px;color:#D9A94E;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px}
+.card p{font-size:13px;line-height:17px}
+.card .ref{font-size:11px;color:#CFC3AE;margin-top:3px;text-align:right;font-style:italic}
+.card.sel{outline:2px solid #F3EBDD}
+.small{font-size:11px;color:#BFB39E}
+#dst{padding:4px 8px 8px;text-align:center}
+.pad{padding:6px 8px}
+.txt p{margin-bottom:6px;font-size:12px;line-height:16px}
+.ph{background:#0A2B2A;color:#D9A94E;font-weight:bold;padding:5px 8px;font-size:15px;border-bottom:2px solid #D9A94E;position:sticky;top:0;z-index:2}
+#q{display:block;width:calc(100% - 10px);margin:5px;padding:4px 6px;font-size:14px;border:1px solid #D9A94E;border-radius:3px;background:#F3EBDD;color:#0A2B2A}
+.lst .it{padding:7px 10px;border-bottom:1px solid #15494A;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lst .it small{float:right;color:#BFB39E;font-size:12px}
+.lst .it.sel{background:#D9A94E;color:#0A2B2A}
+.lst .it.sel small{color:#0A2B2A}
+#menu{position:absolute;left:0;right:0;bottom:26px;background:#0A2B2A;border-top:2px solid #D9A94E;max-height:85%;overflow-y:auto;z-index:5}
+#busy{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(5,25,24,.85);z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
+#btext{font-size:14px}
+#toast{position:absolute;left:8px;right:8px;bottom:34px;background:#F3EBDD;color:#0A2B2A;padding:6px 8px;border-radius:4px;font-size:13px;z-index:8;text-align:center}
+#sk{position:absolute;left:0;right:0;bottom:0;height:26px;background:#061E1D;display:flex;align-items:center;font-size:13px;font-weight:bold;padding:0 6px}
+#sk span{flex:1;white-space:nowrap;overflow:hidden}
+#skc{text-align:center;flex:1.3!important}#skr{text-align:right}
+table{border-collapse:collapse;width:100%}
+#itab td,#itab th{font-size:11px;padding:3px 1px;text-align:center;border-bottom:1px solid #15494A;white-space:nowrap}
+#itab th{color:#D9A94E;position:sticky;top:30px;background:#0E3B3A}
+#itab tr.tod td{background:#D9A94E;color:#0A2B2A;font-weight:bold}
+#itab tr.sel td{outline:1px solid #F3EBDD}
+#itab tr.rmz td:first-child{color:#E8C77E}
+/* Küçük ekran (Cloud Phone 128x160) */
+@media (max-width:180px){
+ html,body{font-size:12px}
+ #cd{font-size:24px;line-height:28px}
+ .vr{font-size:12px;padding:2px 5px}.vr.sub{font-size:10px;padding-left:12px}
+ .card p{font-size:11px;line-height:14px}
+ #itab td,#itab th{font-size:9px}
+ .lst .it{font-size:12px;padding:5px 6px}
+ #sk{font-size:11px;height:22px}#main{bottom:22px}#menu{bottom:22px}
+}
+/* Yatay / geniş ekran */
+@media (min-width:400px){
+ body{max-width:420px;margin:0 auto;position:relative}
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Vakitname</title>
+<meta name="viewport" content="width=device-width,user-scalable=no">
+<meta name="theme-color" content="#0E3B3A">
+<link rel="icon" href="icons/112.png">
+<link rel="stylesheet" href="style.css?v=100"></head>
+<body>
+<div id="main">
+ <div id="home" class="scr">
+  <div id="top">
+   <div id="loc">—</div>
+   <div id="nlab">&nbsp;</div>
+   <div id="cd">--:--:--</div>
+   <div id="ker" class="ker hide"></div>
+  </div>
+  <div id="dates"><span id="mil"></span><span id="hic"></span></div>
+  <div id="vl"></div>
+  <div id="cards"></div>
+  <div id="dst" class="small"></div>
+ </div>
+ <div id="pick" class="scr hide">
+  <div class="ph" id="ptitle">İl seçin</div>
+  <input id="q" type="text" placeholder="Ara…" autocomplete="off">
+  <div id="plist" class="lst"></div>
+ </div>
+ <div id="imsak" class="scr hide">
+  <div class="ph" id="ititle">İmsakiye</div>
+  <div id="itab"></div>
+ </div>
+ <div id="sets" class="scr hide">
+  <div class="ph">Ayarlar</div>
+  <div id="slist" class="lst"></div>
+  <p class="small pad">Değiştirmek için seçip Orta tuşa basın.</p>
+ </div>
+ <div id="about" class="scr hide">
+  <div class="ph">Hakkında</div>
+  <div class="pad txt" id="atext"></div>
+ </div>
+</div>
+<div id="menu" class="hide"><div id="mlist" class="lst"></div></div>
+<div id="busy" class="hide"><div id="btext">Yükleniyor…</div></div>
+<div id="toast" class="hide"></div>
+<div id="sk"><span id="skl">Menü</span><span id="skc"></span><span id="skr"></span></div>
+<script src="icerik.js?v=100"></script>
+<script src="app.js?v=100"></script>
+</body></html>
