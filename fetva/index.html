@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Fetva Arşivi</title>
+<meta name="viewport" content="width=device-width,user-scalable=no">
+<meta name="theme-color" content="#5A3A1E">
+<link rel="icon" href="icons/112.png">
+<link rel="stylesheet" href="style.css?v=100"></head>
+<body>
+<div id="main">
+ <div id="home" class="scr">
+  <div class="ph"><span>Fetva Arşivi</span><small id="hst"></small></div>
+  <div id="devam" class="hide"></div>
+  <textarea id="q" rows="3" placeholder="Sorunuzu yazın" autocomplete="off"></textarea>
+  <div id="hbtn"><div id="bsor" class="b">Sor</div><div id="bmic" class="b hide">🎤 Sesle sor</div></div>
+  <div class="sec" id="slab">Son sorular</div>
+  <div id="recent" class="lst"></div>
+ </div>
+ <div id="wait" class="scr hide">
+  <div class="ph"><span>Fetva Arşivi</span></div>
+  <div id="wbox"><div class="spin"></div><div id="wq"></div><div class="small" id="wt">Arşivde aranıyor…</div></div>
+ </div>
+ <div id="ans" class="scr hide">
+  <div class="ph"><span>Cevap</span><small id="adate"></small></div>
+  <div id="abody"></div>
+ </div>
+ <div id="hist" class="scr hide">
+  <div class="ph"><span>Geçmiş</span><small id="hcnt"></small></div>
+  <input id="hq" type="text" placeholder="Geçmişte ara…" autocomplete="off">
+  <div id="hlist" class="lst"></div>
+ </div>
+ <div id="sets" class="scr hide">
+  <div class="ph"><span>Ayarlar</span></div>
+  <div id="slist" class="lst"></div>
+  <input id="kin" type="text" class="hide" autocomplete="off" spellcheck="false">
+  <div class="pad small" id="shelp"></div>
+ </div>
+ <div id="help" class="scr hide">
+  <div class="ph"><span>Hakkında</span></div>
+  <div class="pad txt" id="htext"></div>
+ </div>
+</div>
+<div id="menu" class="hide"><div id="mlist" class="lst"></div></div>
+<div id="toast" class="hide"></div>
+<div id="sk"><span id="skl">Menü</span><span id="skc"></span><span id="skr"></span></div>
+<script src="app.js?v=100"></script>
+</body></html>

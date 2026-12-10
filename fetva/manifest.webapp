@@ -1,0 +1,27 @@
+{
+  "name": "Fetva Arşivi",
+  "description": "Hocaların video kayıtlarından oluşan fetva arşivine soru sorun. Cevaplar kaynak videolarıyla gelir; sorduğunuz her soru Geçmiş'te saklanır.",
+  "launch_path": "/index.html",
+  "type": "privileged",
+  "version": "1.0.0",
+  "orientation": "portrait-primary",
+  "categories": ["books"],
+  "default_locale": "tr-TR",
+  "locales": {
+    "tr-TR": {
+      "name": "Fetva Arşivi",
+      "subtitle": "Soru sor, kaynağıyla cevap al",
+      "description": "Hocaların video kayıtlarından oluşan fetva arşivine soru sorun. Cevaplar kaynak videolarıyla gelir; sorduğunuz her soru Geçmiş'te saklanır."
+    }
+  },
+  "developer": {
+    "name": "Muhammed Şahin Kılınçkaya",
+    "url": "https://muhammedkilinckaya119-design.github.io/fetva/"
+  },
+  "icons": { "56": "/icons/56.png", "84": "/icons/84.png", "112": "/icons/112.png", "128": "/icons/128.png" },
+  "permissions": {
+    "systemXHR": { "description": "Soruları fetva arşivi sunucusuna göndermek için" },
+    "desktop-notification": { "description": "Cevap gelince haber vermek için" }
+  },
+  "cursor": false
+}
