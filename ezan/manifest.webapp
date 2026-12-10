@@ -1,5 +1,5 @@
 {
-  "name": "Vakitname",
+  "name": "Ezan Vakti Türkiye",
   "description": "Namaz vakitleri, sonraki vakte geri sayım, kerahat vakitleri ve imsakiye. Türkiye'nin bütün il ve ilçeleri, Diyanet verisi. Her gün bir âyet, bir hadis ve Mahmud Efendi Hazretleri'nden bir söz. Vakitler yılda bir kez indirilir, internetsiz çalışır.",
   "launch_path": "/index.html",
   "type": "privileged",
@@ -9,7 +9,7 @@
   "default_locale": "tr-TR",
   "locales": {
     "tr-TR": {
-      "name": "Vakitname",
+      "name": "Ezan Vakti Türkiye",
       "subtitle": "Namaz vakitleri",
       "description": "Namaz vakitleri, sonraki vakte geri sayım, kerahat vakitleri ve imsakiye. Türkiye'nin bütün il ve ilçeleri, Diyanet verisi."
     }

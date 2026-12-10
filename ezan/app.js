@@ -1,4 +1,4 @@
-/* Vakitname – namaz vakitleri (KaiOS 2.5 + Cloud Phone). ES5.
+/* Ezan Vakti Türkiye – namaz vakitleri (KaiOS 2.5 + Cloud Phone). ES5.
    Veri: Diyanet İşleri Başkanlığı yıllık namaz vakti tabloları; sunucudaki ilçe dosyası
    yılda bir kez indirilir (bkz. needFetch). Bütün saatler Türkiye saatiyle (UTC+3) hesaplanır,
    telefonun saat dilimi ne olursa olsun.
@@ -243,7 +243,7 @@ function setsKey(k,e){var n=ST.rows.length;if(k==='ArrowDown'){ST.sel=(ST.sel+1)
 
 /* ---------- hakkında ---------- */
 function openAbout(){var r=dataRange();
- $('atext').innerHTML='<p><b>Vakitname</b> 1.0 – namaz vakitleri, imsakiye ve kerahat vakitleri.</p>'+
+ $('atext').innerHTML='<p><b>Ezan Vakti Türkiye</b> 1.0 – namaz vakitleri, imsakiye ve kerahat vakitleri.</p>'+
  '<p>Vakitler: Diyanet İşleri Başkanlığı\'nın ilçe ilçe yayımladığı yıllık namaz vakti tabloları. Telefona yılda bir kez indirilir; internet olmadan da çalışır.</p>'+
  '<p>Henüz yayımlanmamış yılın vakitleri Diyanet\'in tablosuna göre hesaplanır (en fazla 1 dk fark olabilir); resmî tablo yayımlanınca bir kez yenilenir.</p>'+
  '<p>Kerahat: güneş doğduktan sonra '+SET.gunes+' dk, öğleden önce '+SET.ogle+' dk, akşamdan önce '+SET.ikindi+' dk (Ayarlar\'dan değişir).</p>'+
