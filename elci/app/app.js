@@ -195,7 +195,7 @@ function aktarPage(){aktGA();var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}
   '<p style="font-size:13.5px;color:#6b7f93">Açılan pencerede <b>WhatsApp › Media</b> klasörüne gir, alttaki <b>Bu klasörü kullan</b>\'a dokun, sonra <b>İzin ver</b> de. Alt klasörler (WhatsApp Audio, Voice Notes) de taranır; kendi gönderdiklerin (Sent) taranmaz.</p>'+
   '<h3>2. Grup</h3>'+(gs.length?gb:'<p>Henüz grubun yok. Menü › Yeni grup ile "Sohbetler" adında bir grup kur ve dinleyecek herkesi ekle.</p>')+
   '<h3>3. Kısa kayıtlar</h3><button class="pbtn" data-act="aktMin">'+mn+' dakikadan kısalar gönderilmez (değiştir)</button>'+
-  '<h3>Durum</h3><p>'+(j.on?'<b>Açık ✓</b> Saatte bir kontrol ediliyor.':'Kapalı')+(j.run?'<br><b>Şu an kontrol ediliyor…</b>':'')+'</p>'+
+  '<h3>Durum</h3><p>'+(j.on?'<b>Açık ✓</b> Saatte bir kontrol ediliyor.':'Kapalı')+(j.run?'<br><b>Şu an çalışıyor:</b> '+esc(j.step||'…'):'')+'</p>'+
   '<p style="font-size:13.5px;color:#6b7f93">Son: '+esc(j.log||'henüz çalışmadı')+'</p>'+
   (j.on?'<button class="pbtn" data-act="aktOff">Aktarımı kapat</button>':'<button class="pbtn pri" data-act="aktOn">Aktarımı aç</button>')+
   (ready?'<button class="pbtn" data-act="aktNow">Şimdi kontrol et</button>':'')+

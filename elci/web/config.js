@@ -1,5 +1,5 @@
 var CONFIG = {
-  VERSION: "1.4.0",
+  VERSION: "1.4.1",
   DB_URL: "https://elci-c6abe-default-rtdb.europe-west1.firebasedatabase.app",
   API_KEY: "AIzaSyASEhSv9Aq3VlSH7b2d9vcAjOqDeQn4jvc",
   EMAIL_DOMAIN: "elci.app",
