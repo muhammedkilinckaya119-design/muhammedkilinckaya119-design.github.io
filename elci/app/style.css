@@ -272,3 +272,6 @@ body.dark #pane{background:#0c131a;color:#9fb3c6}
 #cbtn .cb.red{background:#e53935}
 #cbtn .cb.green{background:#43a047}
 #bcall,#bvid{fill:#fff}
+
+#ronote{flex:1;margin:4px 6px;padding:12px;border-radius:12px;background:rgba(255,255,255,.85);color:#4a5d70;text-align:center;font-size:15px}
+body.dark #ronote{background:#1d2a36;color:#a9bccd}

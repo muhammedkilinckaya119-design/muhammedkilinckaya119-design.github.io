@@ -249,3 +249,5 @@ body.dark #pc h3,body.dark #pc .ab h2{color:#7cc4ff}
 #call.rin #cst{display:inline;font-size:12px;margin:0 0 0 6px}
 #call.end #cst{color:#ffcdd2}
 #cbtn{display:none}
+
+#ronote{flex:1;margin:0 3px;padding:4px;border-radius:8px;background:rgba(255,255,255,.85);color:#4a5d70;text-align:center;font-size:12px}

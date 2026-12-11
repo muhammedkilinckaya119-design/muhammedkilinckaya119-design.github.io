@@ -1,13 +1,13 @@
 {
- "v": "1.4.6",
+ "v": "1.4.7",
  "min": 5,
  "files": {
-  "app.js": "a35a615fd077becf7b80e17fc0024ec1487677912892cb2ab8dd2fcf4c76842b",
-  "config.js": "89edafe4394424f2ca6dce6a17b4174342f495fc7fa5234fb94e5947d9f96053",
+  "app.js": "570fbd019616b0bfbbbb1468f2a8b28e9cbe7707dd5db31d981e5cb5d05328d8",
+  "config.js": "8970015ffa2619b8f5c386ab58b3ac0a98fc26b9e04daf82a5d69f174b8b8aa6",
   "desen.svg": "d3e99f66e4d520f954e006697466e9551b2c0f84e8839f1b3da11bf0cca07874",
-  "index.html": "082bf85c378ff806c1d0671cfb3b09d4c03137403bbcb6f05526acab62ba9bee",
+  "index.html": "17da32fb37814678c325f8c33ce7286afc1160f87991ee8fb26b289328c8e14b",
   "logo.svg": "4dd9daaf5248b9cc90c89812184fc64ada5647b9aa54e14eed02d2f083ec65b9",
   "ogg.js": "408bad0b4b7c1431718df08dc6b3f64f03a7e61f1b1d9c9351cbf80b7efbd4ad",
-  "style.css": "da4bcc3c1f320ac9c5d8a8f50e12a5a5617b75d313fb4bc25ff43c77dd374627"
+  "style.css": "cbe7220eceabbda44ee831573f16cbcb2096719b215e9c4a0cc990a8aa7e1768"
  }
 }
