@@ -195,6 +195,9 @@ function aktarPage(){aktGA();var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}
   '<p style="font-size:13.5px;color:#6b7f93">Açılan pencerede <b>WhatsApp › Media</b> klasörüne gir, alttaki <b>Bu klasörü kullan</b>\'a dokun, sonra <b>İzin ver</b> de. Alt klasörler (WhatsApp Audio, Voice Notes) de taranır; kendi gönderdiklerin (Sent) taranmaz.</p>'+
   '<h3>2. Grup</h3>'+(gs.length?gb:'<p>Henüz grubun yok. Menü › Yeni grup ile "Sohbetler" adında bir grup kur ve dinleyecek herkesi ekle.</p>')+
   '<h3>3. Kısa kayıtlar</h3><button class="pbtn" data-act="aktMin">'+mn+' dakikadan kısalar gönderilmez (değiştir)</button>'+
+  '<h3>4. Eski kayıtlar</h3><p>'+(j.since>1?'<b>'+esc(new Date(j.since).toLocaleDateString('tr-TR'))+'</b> tarihinden sonra inen kayıtlar gönderilir.':j.since==1?'Klasördeki <b>bütün</b> kayıtlar gönderilir.':'Aktarım açıldığı andan sonra inenler gönderilir.')+'</p>'+
+  '<button class="pbtn" data-act="aktB3">Son 3 günü gönder</button><button class="pbtn" data-act="aktB10">Son 10 günü gönder</button><button class="pbtn" data-act="aktBA">Hepsini gönder</button>'+
+  '<p style="font-size:13.5px;color:#6b7f93">Önceden gönderilenler tekrar gitmez. Her sohbet birkaç dakikada hazırlanır; çoksa sırayla gider (elle kontrol ettiğinde hepsi, saatlik kontrolde 6 tane). Uygulama açık ve tablet şarjda kalsın.</p>'+
   '<h3>Durum</h3><p>'+(j.on?'<b>Açık ✓</b> Saatte bir kontrol ediliyor.':'Kapalı')+(j.run?'<br><b>Şu an çalışıyor:</b> '+esc(j.step||'…'):'')+'</p>'+
   '<p style="font-size:13.5px;color:#6b7f93">'+(j.logs?esc(j.logs).replace(/\n/g,'<br>'):'Son: '+esc(j.log||'henüz çalışmadı'))+'</p>'+'<p style="font-size:13.5px;color:#6b7f93">Grupta duran kayıt: '+(j.np||0)+(j.lp?' · son gönderim '+esc(new Date(j.lp).toLocaleString('tr-TR'))+'':'')+(j.ver?' · sürüm '+esc(j.ver):'')+'</p>'+
   (j.on?'<button class="pbtn" data-act="aktOff">Aktarımı kapat</button>':'<button class="pbtn pri" data-act="aktOn">Aktarımı aç</button>')+
@@ -202,8 +205,10 @@ function aktarPage(){aktGA();var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}
   '<p style="font-size:13.5px;color:#6b7f93">Dikkat: Klasördeki '+mn+' dakikadan uzun <b>her</b> ses kaydı gönderilir. Pil ayarlarında Elçi için kısıtlama olmamalı.</p>'+
   '<button class="pbtn" data-act="close">Kapat</button>');
  clearTimeout(AKT.t);if(j.run)AKT.t=setTimeout(function(){if(ovl=='page'&&$('pt').textContent=='Sohbet aktarımı')aktarPage()},3000)}
-function aktGA(){GA.aktKl=aktGA_aktKl;GA.aktMin=aktGA_aktMin;GA.aktOn=aktGA_aktOn;GA.aktOff=aktGA_aktOff;GA.aktNow=aktGA_aktNow}
+function aktGA(){GA.aktB3=function(){aktBack(3)};GA.aktB10=function(){aktBack(10)};GA.aktBA=function(){aktBack(-1)};GA.aktKl=aktGA_aktKl;GA.aktMin=aktGA_aktMin;GA.aktOn=aktGA_aktOn;GA.aktOff=aktGA_aktOff;GA.aktNow=aktGA_aktNow}
 window.elciAktar=function(m){if(m)toast(m,3000);if(ovl=='page'&&$('pt').textContent=='Sohbet aktarımı')aktarPage()};
+function aktBack(d){var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}catch(e){}
+ nat('aktarAyar',JSON.stringify({back:d}));if(j.on){nat('aktarSimdi');toast((d<0?'Bütün':'Son '+d+' günün')+' kayıtları sırayla gönderiliyor…',3500)}else toast('Kaydedildi. Aktarımı açınca gönderilir.',3500);setTimeout(aktarPage,800)}
 function aktGA_aktKl(){nat('aktarKlasor')};
 function aktGA_aktMin(){var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}catch(e){}var m=Math.round((j.min||1200)/60),n=m==20?30:m==30?10:20;nat('aktarAyar',JSON.stringify({min:n*60}));aktarPage()};
 function aktGA_aktOn(){var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}catch(e){}
