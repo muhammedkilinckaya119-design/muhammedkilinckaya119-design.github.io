@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elçi BB testi</title>
+<style>body{font-family:sans-serif;font-size:16px;margin:6px;background:#fff;color:#000}h1{font-size:18px;margin:4px 0}li{margin:3px 0}.ok{color:#070}.no{color:#b00}.w{color:#a60}#v{font-size:13px;color:#555;word-wrap:break-word}</style>
+</head><body>
+<h1>Elçi BlackBerry testi</h1>
+<p id="js" class="no">JavaScript çalışmıyor</p>
+<ol id="r"></ol>
+<p id="v"></p>
+<p>Bitince ekranın fotoğrafını gönder.</p>
+<script type="text/javascript">
+var R=document.getElementById('r');
+document.getElementById('js').className='ok';document.getElementById('js').innerHTML='JavaScript çalışıyor';
+function add(t,c){var li=document.createElement('li');li.className=c;li.innerHTML=t;R.appendChild(li);return li}
+function yes(b){return b?'var':'YOK'}
+try{
+ add('JSON: '+yes(typeof JSON!='undefined'&&JSON.parse),typeof JSON!='undefined'?'ok':'no');
+ add('ES5: '+yes(!!(Object.keys&&Array.prototype.forEach&&Function.prototype.bind)),Object.keys&&Function.prototype.bind?'ok':'w');
+ var ls=false;try{localStorage.setItem('t','1');ls=localStorage.getItem('t')=='1'}catch(e){}
+ add('Kayıt (localStorage): '+yes(ls),ls?'ok':'no');
+ var a=null;try{a=document.createElement('audio')}catch(e){}
+ if(a&&a.canPlayType){var f=[['Opus/Ogg','audio/ogg; codecs="opus"'],['MP3','audio/mpeg'],['AAC/M4A','audio/mp4'],['AMR','audio/amr'],['WAV','audio/wav']];
+  for(var i=0;i<f.length;i++){var c=a.canPlayType(f[i][1]);add('Ses '+f[i][0]+': '+(c?c:'hayır'),c?'ok':'no')}}
+ else add('Ses (audio): YOK','no');
+ add('Ekran: '+screen.width+'x'+screen.height+' / pencere '+(window.innerWidth||0)+'x'+(window.innerHeight||0),'ok');
+}catch(e){add('Hata: '+e.message,'no')}
+document.getElementById('v').innerHTML=navigator.userAgent;
+function net(name,method,url,body){var li=add(name+': deneniyor…','w'),done=false,x;
+ try{x=new XMLHttpRequest()}catch(e){li.innerHTML=name+': XHR YOK';li.className='no';return}
+ var t=setTimeout(function(){if(done)return;done=true;try{x.abort()}catch(e){}li.innerHTML=name+': ZAMAN AŞIMI';li.className='no'},25000);
+ x.onreadystatechange=function(){if(x.readyState!=4||done)return;done=true;clearTimeout(t);
+  var ok=x.status>0;li.innerHTML=name+': '+(ok?'BAĞLANDI ('+x.status+')':'BAĞLANAMADI (0)');li.className=ok?'ok':'no'};
+ try{x.open(method,url,true);if(body)x.setRequestHeader('Content-Type','application/json');x.send(body||null)}catch(e){done=true;clearTimeout(t);li.innerHTML=name+': HATA '+e.message;li.className='no'}}
+net('Elçi veritabanı','GET','https://elci-c6abe-default-rtdb.europe-west1.firebasedatabase.app/.json');
+net('Elçi giriş sunucusu','POST','https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=AIzaSyASEhSv9Aq3VlSH7b2d9vcAjOqDeQn4jvc','{"email":"test@elci.app","password":"x","returnSecureToken":true}');
+net('Site','GET','https://muhammedkilinckaya119-design.github.io/elci/surum.json');
+</script>
+</body></html>
