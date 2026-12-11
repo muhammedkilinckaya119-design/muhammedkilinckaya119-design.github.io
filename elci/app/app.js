@@ -196,7 +196,7 @@ function aktarPage(){aktGA();var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}
   '<h3>2. Grup</h3>'+(gs.length?gb:'<p>Henüz grubun yok. Menü › Yeni grup ile "Sohbetler" adında bir grup kur ve dinleyecek herkesi ekle.</p>')+
   '<h3>3. Kısa kayıtlar</h3><button class="pbtn" data-act="aktMin">'+mn+' dakikadan kısalar gönderilmez (değiştir)</button>'+
   '<h3>Durum</h3><p>'+(j.on?'<b>Açık ✓</b> Saatte bir kontrol ediliyor.':'Kapalı')+(j.run?'<br><b>Şu an çalışıyor:</b> '+esc(j.step||'…'):'')+'</p>'+
-  '<p style="font-size:13.5px;color:#6b7f93">Son: '+esc(j.log||'henüz çalışmadı')+'</p>'+
+  '<p style="font-size:13.5px;color:#6b7f93">'+(j.logs?esc(j.logs).replace(/\n/g,'<br>'):'Son: '+esc(j.log||'henüz çalışmadı'))+'</p>'+'<p style="font-size:13.5px;color:#6b7f93">Grupta duran kayıt: '+(j.np||0)+(j.lp?' · son gönderim '+esc(new Date(j.lp).toLocaleString('tr-TR'))+'':'')+(j.ver?' · sürüm '+esc(j.ver):'')+'</p>'+
   (j.on?'<button class="pbtn" data-act="aktOff">Aktarımı kapat</button>':'<button class="pbtn pri" data-act="aktOn">Aktarımı aç</button>')+
   (ready?'<button class="pbtn" data-act="aktNow">Şimdi kontrol et</button>':'')+
   '<p style="font-size:13.5px;color:#6b7f93">Dikkat: Klasördeki '+mn+' dakikadan uzun <b>her</b> ses kaydı gönderilir. Pil ayarlarında Elçi için kısıtlama olmamalı.</p>'+

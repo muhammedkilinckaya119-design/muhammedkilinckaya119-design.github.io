@@ -1,9 +1,9 @@
 {
- "v": "1.4.3",
+ "v": "1.4.4",
  "min": 5,
  "files": {
-  "app.js": "6cb8763ac59c929d7af6a789b2c89045512f4933bdcd6607488ab783ecbd18b2",
-  "config.js": "a03afd17c081477fd78041a08a4b31b1e510caeb54f556c27003e5bafd435dae",
+  "app.js": "ea23c77c90387143f9c590e9faed42267406ef7affcf74acd3a34ac80b4ca994",
+  "config.js": "26133af1f60d8cf779e9d215b81ea4dccb36e280e3daa16d2dc794ad8540cff8",
   "desen.svg": "d3e99f66e4d520f954e006697466e9551b2c0f84e8839f1b3da11bf0cca07874",
   "index.html": "082bf85c378ff806c1d0671cfb3b09d4c03137403bbcb6f05526acab62ba9bee",
   "logo.svg": "4dd9daaf5248b9cc90c89812184fc64ada5647b9aa54e14eed02d2f083ec65b9",
