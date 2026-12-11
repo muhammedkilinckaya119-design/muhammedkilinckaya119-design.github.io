@@ -1,15 +1,15 @@
 {
  "android": {
-  "surum": "1.4.7",
-  "kod": 14,
+  "surum": "1.4.8",
+  "kod": 15,
   "url": "https://muhammedkilinckaya119-design.github.io/elci/indir/Elci.apk",
-  "notlar": "Ses seviyesi ayarı (1-10): kısık gelen sesli mesajları yükseltir (Menü → Ses seviyesi)\nGrup yöneticisi \"yalnızca yönetici mesaj gönderebilir\" ayarını açabilir, istediği üyelere yazma izni verebilir\nSohbet aktarımı: tarihi eksik kalan eski sohbetler yeniden eşleştirilir\nSohbet aktarımı: her sohbetin üstüne tarih yazılır; Gemini anahtarı girilirse yeni sohbetlere konu listesi de eklenir\nSohbet aktarımı: eski kayıtları da gönder (son 3 gün / 10 gün / hepsi), sırayla eskiden yeniye\nSohbet aktarımı: gönderilen sohbetler artık tuşlu telefonlarda (KaiOS) da çalar, uzun kayıtlar 30 dakikalık parçalara bölünür\nSohbet aktarımı: hangi adımda olduğu (küçültülüyor %, gönderiliyor) ekranda görünür, tarama daha hızlı\nSohbet aktarımı (tablet): WhatsApp'tan inen uzun ses kayıtlarını saatte bir bir Elçi grubuna otomatik gönderir\nÜcretsiz sesli ve görüntülü arama\nUygulama kapalıyken de arama çalar (kilit ekranında açılır)\nGörüşmede hoparlör / kulaklık, sessiz, kamera çevir\nKarşı taraf yazıyor / ses kaydediyor / dosya gönderiyor altta görünür\nMesajı düzenle, iki taraftan sil, yanıtla, ilet, tepki ver\nArka arkaya sesli mesajlar sırayla çalar, hız 1x/1.5x/2x\nKonuşarak yaz, konum gönder, sabitle, sessize al, koyu tema"
+  "notlar": "Sohbet kartı: her sohbet tek kutuda; tarih, süre ve konular küçük kutucuklarda, sesi tek parça halinde içinde çalar\nSes çalarken # sesi yükseltir, * kısar (çalma durmaz)\nSes seviyesi ayarı (1-10): kısık gelen sesli mesajları yükseltir (Menü → Ses seviyesi)\nGrup yöneticisi \"yalnızca yönetici mesaj gönderebilir\" ayarını açabilir, istediği üyelere yazma izni verebilir\nSohbet aktarımı: tarihi eksik kalan eski sohbetler yeniden eşleştirilir\nSohbet aktarımı: her sohbetin üstüne tarih yazılır; Gemini anahtarı girilirse yeni sohbetlere konu listesi de eklenir\nSohbet aktarımı: eski kayıtları da gönder (son 3 gün / 10 gün / hepsi), sırayla eskiden yeniye\nSohbet aktarımı: gönderilen sohbetler artık tuşlu telefonlarda (KaiOS) da çalar, uzun kayıtlar 30 dakikalık parçalara bölünür\nSohbet aktarımı: hangi adımda olduğu (küçültülüyor %, gönderiliyor) ekranda görünür, tarama daha hızlı\nSohbet aktarımı (tablet): WhatsApp'tan inen uzun ses kayıtlarını saatte bir bir Elçi grubuna otomatik gönderir\nÜcretsiz sesli ve görüntülü arama\nUygulama kapalıyken de arama çalar (kilit ekranında açılır)\nGörüşmede hoparlör / kulaklık, sessiz, kamera çevir\nKarşı taraf yazıyor / ses kaydediyor / dosya gönderiyor altta görünür\nMesajı düzenle, iki taraftan sil, yanıtla, ilet, tepki ver\nArka arkaya sesli mesajlar sırayla çalar, hız 1x/1.5x/2x\nKonuşarak yaz, konum gönder, sabitle, sessize al, koyu tema"
  },
  "web": {
   "surum": "1.4.0",
   "notlar": "Sesli ve görüntülü arama eklendi."
  },
  "kaios": {
-  "surum": "2.3.0"
+  "surum": "2.4.1"
  }
 }
