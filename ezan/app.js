@@ -243,7 +243,7 @@ function setsKey(k,e){var n=ST.rows.length;if(k==='ArrowDown'){ST.sel=(ST.sel+1)
 
 /* ---------- hakkında ---------- */
 function openAbout(){var r=dataRange();
- $('atext').innerHTML='<p><b>Ezan Vakti Türkiye</b> 1.0 – namaz vakitleri, imsakiye ve kerahat vakitleri.</p>'+
+ $('atext').innerHTML='<p><b>Ezan Vakti Türkiye</b> 1.0.1 – namaz vakitleri, imsakiye ve kerahat vakitleri.</p>'+
  '<p>Vakitler: Diyanet İşleri Başkanlığı\'nın ilçe ilçe yayımladığı yıllık namaz vakti tabloları. Telefona yılda bir kez indirilir; internet olmadan da çalışır.</p>'+
  '<p>Henüz yayımlanmamış yılın vakitleri Diyanet\'in tablosuna göre hesaplanır (en fazla 1 dk fark olabilir); resmî tablo yayımlanınca bir kez yenilenir.</p>'+
  '<p>Kerahat: güneş doğduktan sonra '+SET.gunes+' dk, öğleden önce '+SET.ogle+' dk, akşamdan önce '+SET.ikindi+' dk (Ayarlar\'dan değişir).</p>'+
@@ -255,12 +255,33 @@ function openAbout(){var r=dataRange();
 function nextEvents(){var out=[],t=dayNo(),now=nowMs();
  for(var d=0;d<3&&out.length<4;d++){var T=dayTimes(t+d);if(!T)break;
   for(var i=0;i<6;i++){var at=(t+d)*864e5+T[i]*6e4-TZ;
-   if(SET.uyari){var w=at-SET.uyari*6e4;if(w>now+5e3)out.push({at:w,i:i,w:SET.uyari})}
-   if(SET.bildir&&at>now+5e3)out.push({at:at,i:i,w:0})}}
+   if(SET.uyari){var w=at-SET.uyari*6e4;if(w>now+5e3)out.push({at:w,i:i,w:SET.uyari,loc:LOC&&LOC.id})}
+   if(SET.bildir&&at>now+5e3)out.push({at:at,i:i,w:0,loc:LOC&&LOC.id})}}
  out.sort(function(a,b){return a.at-b.at});return out.slice(0,4)}
+/* Alarmları sırayla kur: aynı anda iki schedule() çalışırsa (ayar art arda değişince, uygulama
+   alarmla açılınca) biri ötekinin kurduğu alarmları göremeyip sahipsiz bırakıyordu; o alarmlar
+   ayar kapalıyken de çalıyordu. Kurulan alarm numaraları ayrıca saklanır, getAll başarısız olsa
+   da silinir. */
+var SCH={run:false,again:false};
 function schedule(){var A=navigator.mozAlarms;if(!A||!KAI)return;
- try{var rq=A.getAll();rq.onsuccess=function(){var l=rq.result||[];for(var i=0;i<l.length;i++)try{A.remove(l[i].id)}catch(e){}
-  var ev=nextEvents();for(var j=0;j<ev.length;j++)try{A.add(new Date(ev[j].at+(window.EZAN_SHIFT?-window.EZAN_SHIFT:0)),'honorTimezone',ev[j])}catch(e){}}}catch(e){}}
+ if(SCH.run){SCH.again=true;return}SCH.run=true;
+ var over=false,guard=setTimeout(fin,15000);
+ function fin(){if(over)return;over=true;clearTimeout(guard);SCH.run=false;if(SCH.again){SCH.again=false;schedule()}}
+ function clear(l){var seen={},old=[];try{old=JSON.parse(LS.getItem('ezan.alarms')||'[]')}catch(e){}
+  for(var i=0;i<l.length;i++)old.push(l[i].id);
+  for(var j=0;j<old.length;j++){var id=old[j];if(id===undefined||id===null||seen[id])continue;seen[id]=1;try{A.remove(id)}catch(e){}}
+  LS.setItem('ezan.alarms','[]')}
+ function add(){var ev=nextEvents(),left=ev.length,ids=[];if(!left)return fin();
+  function one(){if(--left>0)return;LS.setItem('ezan.alarms',JSON.stringify(ids));fin()}
+  for(var j=0;j<ev.length;j++)(function(e){try{var r=A.add(new Date(e.at+(window.EZAN_SHIFT?-window.EZAN_SHIFT:0)),'honorTimezone',e);
+   r.onsuccess=function(){if(r.result!==undefined)ids.push(r.result);one()};r.onerror=one}catch(er){one()}})(ev[j])}
+ function go(l){if(over)return;clear(l);add()}
+ try{var rq=A.getAll();rq.onsuccess=function(){go(rq.result||[])};rq.onerror=function(){go([])}}catch(e){go([])}}
+/* Çalan alarm şu anki ayarlara uyuyor mu? Kapalı ayar, değişmiş uyarı süresi, başka ilçe ya da
+   saati çoktan geçmiş (eski) alarm sessizce yok sayılır. */
+function alarmOk(d){if(d.w){if(!SET.uyari||SET.uyari!==d.w)return false}else if(!SET.bildir)return false;
+ if(d.loc&&LOC&&d.loc!==LOC.id)return false;
+ if(d.at&&Math.abs(nowMs()-d.at)>15*6e4)return false;return true}
 var toneU=null;
 function tone(){if(toneU)return toneU;var sr=8000,n=sr*1.2,b=new ArrayBuffer(44+n*2),v=new DataView(b);
  function w(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}
@@ -268,6 +289,7 @@ function tone(){if(toneU)return toneU;var sr=8000,n=sr*1.2,b=new ArrayBuffer(44+
  for(var i=0;i<n;i++){var t=i/sr,f=t<0.4?660:t<0.8?880:660,env=Math.min(1,(0.4-t%0.4)*20)*Math.min(1,(t%0.4)*40);v.setInt16(44+i*2,Math.sin(2*Math.PI*f*t)*12000*env,true)}
  toneU=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));return toneU}
 function onAlarm(m){var d=m&&m.data||{},T=dayTimes(dayNo()),title,body;var i=d.i||0;
+ if(!alarmOk(d))return schedule();
  if(d.w){title=VN[i]+' vaktine '+d.w+' dk';body=(LOC?LOC.n+' · ':'')+VN[i]+' '+(T?hm(T[i]):'')}
  else{title=VN[i]+(i===1?' doğdu':' vakti girdi');body=(LOC?LOC.n+' · ':'')+(T?hm(T[i]):'')+(i===1?' · '+SET.gunes+' dk kerahat':'')}
  try{var n=new Notification(title,{body:body,icon:'/icons/56.png',tag:'vakit'});n.onclick=function(){try{n.close()}catch(e){}}}catch(e){}
