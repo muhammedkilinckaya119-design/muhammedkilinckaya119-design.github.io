@@ -198,14 +198,18 @@ function aktarPage(){aktGA();var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}
   '<h3>4. Eski kayıtlar</h3><p>'+(j.since>1?'<b>'+esc(new Date(j.since).toLocaleDateString('tr-TR'))+'</b> tarihinden sonra inen kayıtlar gönderilir.':j.since==1?'Klasördeki <b>bütün</b> kayıtlar gönderilir.':'Aktarım açıldığı andan sonra inenler gönderilir.')+'</p>'+
   '<button class="pbtn" data-act="aktB3">Son 3 günü gönder</button><button class="pbtn" data-act="aktB10">Son 10 günü gönder</button><button class="pbtn" data-act="aktBA">Hepsini gönder</button>'+
   '<p style="font-size:13.5px;color:#6b7f93">Önceden gönderilenler tekrar gitmez. Her sohbet birkaç dakikada hazırlanır; çoksa sırayla gider (elle kontrol ettiğinde hepsi, saatlik kontrolde 6 tane). Uygulama açık ve tablet şarjda kalsın.</p>'+
+  '<h3>5. Tarih ve konular</h3><p>Her sohbetin üstüne tarihi yazılır.'+(j.gkey?' <b>Konular da çıkarılır ✓</b> (Gemini anahtarı …'+esc(j.gkeyEnd||'')+')':' Konuların da yazılması için Gemini anahtarı girin.')+'</p>'+
+  '<input id="aktKey" type="password" autocomplete="off" placeholder="Gemini API anahtarı" style="width:100%;box-sizing:border-box;padding:10px;font-size:15px;margin:4px 0">'+
+  '<button class="pbtn" data-act="aktKey">Anahtarı kaydet</button>'+(j.gkey?'<button class="pbtn" data-act="aktKeyDel">Anahtarı sil (yalnız tarih)</button>':'')+
+  '<p style="font-size:13.5px;color:#6b7f93">Anahtar yalnız bu tablette saklanır. Ses kaydı konuları çıkarmak için Google Gemini\'ye gönderilir; konular otomatik çıkarılır, hata olabilir.</p>'+
   '<h3>Durum</h3><p>'+(j.on?'<b>Açık ✓</b> Saatte bir kontrol ediliyor.':'Kapalı')+(j.run?'<br><b>Şu an çalışıyor:</b> '+esc(j.step||'…'):'')+'</p>'+
   '<p style="font-size:13.5px;color:#6b7f93">'+(j.logs?esc(j.logs).replace(/\n/g,'<br>'):'Son: '+esc(j.log||'henüz çalışmadı'))+'</p>'+'<p style="font-size:13.5px;color:#6b7f93">Grupta duran kayıt: '+(j.np||0)+(j.lp?' · son gönderim '+esc(new Date(j.lp).toLocaleString('tr-TR'))+'':'')+(j.ver?' · sürüm '+esc(j.ver):'')+'</p>'+
   (j.on?'<button class="pbtn" data-act="aktOff">Aktarımı kapat</button>':'<button class="pbtn pri" data-act="aktOn">Aktarımı aç</button>')+
   (ready?'<button class="pbtn" data-act="aktNow">Şimdi kontrol et</button>':'')+
   '<p style="font-size:13.5px;color:#6b7f93">Dikkat: Klasördeki '+mn+' dakikadan uzun <b>her</b> ses kaydı gönderilir. Pil ayarlarında Elçi için kısıtlama olmamalı.</p>'+
   '<button class="pbtn" data-act="close">Kapat</button>');
- clearTimeout(AKT.t);if(j.run)AKT.t=setTimeout(function(){if(ovl=='page'&&$('pt').textContent=='Sohbet aktarımı')aktarPage()},3000)}
-function aktGA(){GA.aktB3=function(){aktBack(3)};GA.aktB10=function(){aktBack(10)};GA.aktBA=function(){aktBack(-1)};GA.aktKl=aktGA_aktKl;GA.aktMin=aktGA_aktMin;GA.aktOn=aktGA_aktOn;GA.aktOff=aktGA_aktOff;GA.aktNow=aktGA_aktNow}
+ clearTimeout(AKT.t);if(j.run)AKT.t=setTimeout(function re(){if(ovl!='page'||$('pt').textContent!='Sohbet aktarımı')return;var k=$('aktKey');if(k&&(D.activeElement===k||k.value)){AKT.t=setTimeout(re,3000);return}aktarPage()},3000)}
+function aktGA(){GA.aktKey=function(){var e=$('aktKey'),v=e&&e.value.replace(/\s+/g,'');if(!v||v.length<20)return toast('Anahtarı yapıştırın',3000);nat('aktarAyar',JSON.stringify({gkey:v}));toast('Anahtar kaydedildi. Yeni sohbetlere konular eklenecek.',3500);aktarPage()};GA.aktKeyDel=function(){nat('aktarAyar',JSON.stringify({gkey:''}));toast('Anahtar silindi');aktarPage()};GA.aktB3=function(){aktBack(3)};GA.aktB10=function(){aktBack(10)};GA.aktBA=function(){aktBack(-1)};GA.aktKl=aktGA_aktKl;GA.aktMin=aktGA_aktMin;GA.aktOn=aktGA_aktOn;GA.aktOff=aktGA_aktOff;GA.aktNow=aktGA_aktNow}
 window.elciAktar=function(m){if(m)toast(m,3000);if(ovl=='page'&&$('pt').textContent=='Sohbet aktarımı')aktarPage()};
 function aktBack(d){var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}catch(e){}
  nat('aktarAyar',JSON.stringify({back:d}));if(j.on){nat('aktarSimdi');toast((d<0?'Bütün':'Son '+d+' günün')+' kayıtları sırayla gönderiliyor…',3500)}else toast('Kaydedildi. Aktarımı açınca gönderilir.',3500);setTimeout(aktarPage,800)}
