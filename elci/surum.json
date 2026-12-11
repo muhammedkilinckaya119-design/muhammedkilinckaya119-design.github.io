@@ -1,7 +1,7 @@
 {
  "android": {
-  "surum": "1.4.2",
-  "kod": 9,
+  "surum": "1.4.3",
+  "kod": 10,
   "url": "https://muhammedkilinckaya119-design.github.io/elci/indir/Elci.apk",
   "notlar": "Sohbet aktarımı: gönderilen sohbetler artık tuşlu telefonlarda (KaiOS) da çalar, uzun kayıtlar 30 dakikalık parçalara bölünür\nSohbet aktarımı: hangi adımda olduğu (küçültülüyor %, gönderiliyor) ekranda görünür, tarama daha hızlı\nSohbet aktarımı (tablet): WhatsApp'tan inen uzun ses kayıtlarını saatte bir bir Elçi grubuna otomatik gönderir\nÜcretsiz sesli ve görüntülü arama\nUygulama kapalıyken de arama çalar (kilit ekranında açılır)\nGörüşmede hoparlör / kulaklık, sessiz, kamera çevir\nKarşı taraf yazıyor / ses kaydediyor / dosya gönderiyor altta görünür\nMesajı düzenle, iki taraftan sil, yanıtla, ilet, tepki ver\nArka arkaya sesli mesajlar sırayla çalar, hız 1x/1.5x/2x\nKonuşarak yaz, konum gönder, sabitle, sessize al, koyu tema"
  },
