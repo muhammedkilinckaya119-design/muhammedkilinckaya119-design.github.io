@@ -158,7 +158,7 @@ function show(id){var a=['auth','home','find','chat'];for(var i=0;i<a.length;i++
 
 /* ---- Alt menü ---- */
 var MN=null;
-function menu(title,items){MN={items:items};blurAll();$('mt').textContent=title;$('mt').className=title?'':'hide';
+function menu(title,items){items=items.filter(function(x){return!!x});MN={items:items};blurAll();$('mt').textContent=title;$('mt').className=title?'':'hide';
  var h='';for(var i=0;i<items.length;i++)h+='<div data-i="'+i+'"'+(items[i].red?' class="red"':'')+'>'+esc(items[i].t)+'</div>';
  $('ml').innerHTML=h;$('menu').className='ov dim';ovl='menu'}
 function closeMenu(){$('menu').className='ov dim hide';ovl=$('page').className=='ov'?'page':$('view').className=='ov'?'view':null;MN=null}
@@ -179,6 +179,38 @@ $('pc').addEventListener('click',function(e){var k=e.target.closest('[data-pk]')
  var b=e.target.closest('[data-act]');if(!b)return;var a=b.getAttribute('data-act');
  if(GA[a])return GA[a]();
  if(a=='bat'){nat('battery');closePage()}else if(a=='ntf'){closePage();try{var r=Notification.requestPermission(function(x){toast(x=='granted'?'Bildirimler açıldı':'Bildirim izni verilmedi')});if(r&&r.then)r.then(function(x){toast(x=='granted'?'Bildirimler açıldı':'Bildirim izni verilmedi')})}catch(e){}}else if(a=='close')closePage()});
+/* ================= Sohbet aktarımı (tablet, yalnız Android) ================= */
+var AKT={t:null};
+function aktarPage(){aktGA();var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}catch(e){}
+ var gs=H.items.filter(function(c){return c.g}),gn='',i,gb='';
+ for(i=0;i<gs.length;i++){if(gs[i].cid==j.gid)gn=gs[i].n;
+  (function(c,k){GA['aktG'+k]=function(){nat('aktarAyar',JSON.stringify({gid:c.cid}));toast('Grup: '+c.n);aktarPage()}})(gs[i],i);
+  gb+='<button class="pbtn'+(gs[i].cid==j.gid?' pri':'')+'" data-act="aktG'+i+'">'+esc(gs[i].n)+(gs[i].cid==j.gid?' ✓':'')+'</button>'}
+ var mn=Math.round((j.min||1200)/60),ready=j.hasTree&&gn;
+ page('Sohbet aktarımı',
+  '<p>Bu tablette seçtiğin klasöre yeni inen <b>'+mn+' dakikadan uzun</b> ses kayıtları <b>saatte bir</b> kontrol edilir, küçültülür ve seçtiğin Elçi grubuna sesli mesaj olarak gönderilir. Yeni kayıt yoksa hiçbir şey gönderilmez, aynı kayıt iki kez gönderilmez. Gönderilenler '+(j.keep||10)+' gün sonra sunucudan silinir.</p>'+
+  (j.opus?'':'<p><b>Uyarı:</b> Bu cihazda Android 10 veya üstü yok; yalnızca WhatsApp sesli mesajları (.opus) küçültülmeden gönderilebilir.</p>')+
+  '<h3>1. Klasör</h3><p>'+(j.hasTree?'<b>'+esc(j.tree||'seçildi')+'</b> ✓':'Seçilmedi')+'</p>'+
+  '<button class="pbtn" data-act="aktKl">'+(j.hasTree?'Klasörü değiştir':'Klasör seç')+'</button>'+
+  '<p style="font-size:13.5px;color:#6b7f93">Açılan pencerede <b>WhatsApp › Media</b> klasörüne gir, alttaki <b>Bu klasörü kullan</b>\'a dokun, sonra <b>İzin ver</b> de. Alt klasörler (WhatsApp Audio, Voice Notes) de taranır; kendi gönderdiklerin (Sent) taranmaz.</p>'+
+  '<h3>2. Grup</h3>'+(gs.length?gb:'<p>Henüz grubun yok. Menü › Yeni grup ile "Sohbetler" adında bir grup kur ve dinleyecek herkesi ekle.</p>')+
+  '<h3>3. Kısa kayıtlar</h3><button class="pbtn" data-act="aktMin">'+mn+' dakikadan kısalar gönderilmez (değiştir)</button>'+
+  '<h3>Durum</h3><p>'+(j.on?'<b>Açık ✓</b> Saatte bir kontrol ediliyor.':'Kapalı')+(j.run?'<br><b>Şu an kontrol ediliyor…</b>':'')+'</p>'+
+  '<p style="font-size:13.5px;color:#6b7f93">Son: '+esc(j.log||'henüz çalışmadı')+'</p>'+
+  (j.on?'<button class="pbtn" data-act="aktOff">Aktarımı kapat</button>':'<button class="pbtn pri" data-act="aktOn">Aktarımı aç</button>')+
+  (ready?'<button class="pbtn" data-act="aktNow">Şimdi kontrol et</button>':'')+
+  '<p style="font-size:13.5px;color:#6b7f93">Dikkat: Klasördeki '+mn+' dakikadan uzun <b>her</b> ses kaydı gönderilir. Pil ayarlarında Elçi için kısıtlama olmamalı.</p>'+
+  '<button class="pbtn" data-act="close">Kapat</button>');
+ clearTimeout(AKT.t);if(j.run)AKT.t=setTimeout(function(){if(ovl=='page'&&$('pt').textContent=='Sohbet aktarımı')aktarPage()},3000)}
+function aktGA(){GA.aktKl=aktGA_aktKl;GA.aktMin=aktGA_aktMin;GA.aktOn=aktGA_aktOn;GA.aktOff=aktGA_aktOff;GA.aktNow=aktGA_aktNow}
+window.elciAktar=function(m){if(m)toast(m,3000);if(ovl=='page'&&$('pt').textContent=='Sohbet aktarımı')aktarPage()};
+function aktGA_aktKl(){nat('aktarKlasor')};
+function aktGA_aktMin(){var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}catch(e){}var m=Math.round((j.min||1200)/60),n=m==20?30:m==30?10:20;nat('aktarAyar',JSON.stringify({min:n*60}));aktarPage()};
+function aktGA_aktOn(){var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}catch(e){}
+ if(!j.hasTree)return toast('Önce klasör seç',3000);if(!j.gid)return toast('Önce grup seç',3000);
+ nat('aktarAyar',JSON.stringify({on:true}));nat('aktarSimdi');toast('Aktarım açıldı, kontrol ediliyor…',3000);setTimeout(aktarPage,800)};
+function aktGA_aktOff(){nat('aktarAyar',JSON.stringify({on:false}));toast('Aktarım kapatıldı');aktarPage()};
+function aktGA_aktNow(){var j={};try{j=JSON.parse(nat('aktarDurum')||'{}')}catch(e){}if(!j.on)return toast('Önce aktarımı aç',3000);nat('aktarSimdi');toast('Kontrol ediliyor…');setTimeout(aktarPage,800)};
 function about(){page('Hakkında','<div class="ab"><img src="logo.svg" alt=""><h2>Elçi</h2><small>'+(WEB?'Web':'Android')+' sürümü '+esc(C.VERSION||'1.0')+(nat('appVersion')?' · uygulama '+esc(nat('appVersion')):'')+'</small></div>'+
  '<p>Eskiden insanlar haberlerini güvercinlerle uzaklara ulaştırırdı. Elçi de bu geleneği sürdürüyor: sesini, yazını ve fotoğrafını sevdiklerine ulaştıran mavi güvercin.</p>'+
  '<p>Bu uygulama, KaiOS tuşlu telefonlardaki Elçi ile aynı hesapları ve sohbetleri kullanır. Tuşlu telefondan gelen sesli mesajlar burada, buradan gönderilenler orada dinlenebilir.</p>'+
@@ -280,7 +312,8 @@ longPress($('clist'),'.it',function(r){var c=itemOf(r.getAttribute('data-cid'));
   {t:muted(c.cid)?'Sesi aç (bildirimler açık)':'Sessize al (bildirim yok)',f:function(){toast(toggleList('mute',c.cid)?'Sessize alındı':'Sesi açıldı');drawHome()}},
   {t:'Listeden kaldır',red:true,f:function(){confirmBox(c.n+' sohbeti listeden kaldırılsın mı? (Mesajlar silinmez)','Kaldır',function(){db('DELETE','uchats/'+S.uid+'/'+c.cid)})}}])});
 $('newc').onclick=$('hfind').onclick=function(){goFind()};
-$('hmenu').onclick=function(){menu('',[{t:'Yeni sohbet',f:goFind},{t:'Yeni grup',f:newGroup},{t:'Profilim',f:profile},{t:'Görünüm (yazı boyutu, koyu tema)',f:lookMenu},{t:'Bildirim ayarları',f:function(){notifHelp(true)}},{t:'Güncellemeleri denetle',f:function(){nat('codeCheck');checkUpdate(true)}},{t:'Hakkında',f:about},{t:'Gizlilik',f:privacy},
+$('hmenu').onclick=function(){menu('',[{t:'Yeni sohbet',f:goFind},{t:'Yeni grup',f:newGroup},{t:'Profilim',f:profile},{t:'Görünüm (yazı boyutu, koyu tema)',f:lookMenu},{t:'Bildirim ayarları',f:function(){notifHelp(true)}},
+ (!WEB&&nat('aktarDurum')?{t:'Sohbet aktarımı (tablet)',f:function(){aktarPage()}}:null),{t:'Güncellemeleri denetle',f:function(){nat('codeCheck');checkUpdate(true)}},{t:'Hakkında',f:about},{t:'Gizlilik',f:privacy},
  {t:'Çıkış yap',red:true,f:function(){confirmBox('Çıkış yapılsın mı?','Çıkış yap',function(){logout()})}}])};
 function lookMenu(){var fs=LS.getItem('fs')||'1',fn={'0':'Küçük','1':'Normal','2':'Büyük'};
  menu('Görünüm',[{t:'Yazı boyutu: '+fn[fs]+' (değiştir)',f:function(){LS.setItem('fs',fs=='0'?'1':fs=='1'?'2':'0');look();lookMenu()}},
